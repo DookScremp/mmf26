@@ -23,6 +23,16 @@
       padding: 0;
     }
 
+/* Hide the Install App button once running as an installed home-screen app */
+@media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui) {
+  .install-btn,
+  [data-install-btn],
+  #installAppBtn {
+    display: none !important;
+  }
+}
+
+    
     :root {
       /* MMF.com.au Sun-Washed Sand & Editorial Ink Palette */
       --bg-sand: #F6EFE2;
@@ -2388,6 +2398,27 @@
           (label ? '<span class="now-context">' + escapeHtml(label) + '</span>' : '');
         return div;
       }
+
+      function updateInstallButtonVisibility() {
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.matchMedia('(display-mode: fullscreen)').matches ||
+    window.matchMedia('(display-mode: minimal-ui)').matches ||
+    window.navigator.standalone === true;
+
+  const installButtons = document.querySelectorAll(
+    '.install-btn, [data-install-btn], #installAppBtn'
+  );
+
+  installButtons.forEach((btn) => {
+    btn.style.display = isStandalone ? 'none' : '';
+  });
+}
+
+// Run on load and whenever display mode changes
+updateInstallButtonVisibility();
+window.matchMedia('(display-mode: standalone)').addEventListener('change', updateInstallButtonVisibility);
+
 
       function renderSchedule() {
         const feed = document.getElementById('scheduleFeed');
