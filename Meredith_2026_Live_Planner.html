@@ -1,0 +1,2726 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#5E231D">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Meredith 2026">
+  <title>Meredith 2026 — Interactive Lineup &amp; Live Planner</title>
+
+  <!-- Google Fonts for retro poster slab-serif & clean UI legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            poster: {
+              bg: '#F7E3D4',
+              card: '#FDF6F0',
+              terracotta: '#5E231D',
+              rust: '#8C352B',
+              sand: '#EFE0D3',
+              quillBlue: '#5EA3C6',
+              quillGold: '#F3A738',
+              quillCoral: '#D65B4F',
+              quillTeal: '#2A7B76',
+              quillPlum: '#824F79',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom subtle grain & poster styling */
+    body {
+      background-color: #F7E3D4;
+      color: #3D1C17;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+
+    /* Hide scrollbars on filter pills while keeping scrollability */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Glowing NOW line animation */
+    @keyframes pulseNow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(214, 59, 47, 0.65);
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(214, 59, 47, 0);
+      }
+    }
+
+    .now-dot {
+      animation: pulseNow 1.8s infinite;
+    }
+
+    /* Custom large thumb-friendly checkbox */
+    .tick-btn {
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .tick-btn:active {
+      transform: scale(0.88);
+    }
+
+    /* Muted greyed-out style for sets that have already finished */
+    .is-past {
+      background-color: #E6E2DC !important;
+      border-color: #C7C1B8 !important;
+      filter: grayscale(85%);
+      opacity: 0.55;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, system-ui, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.top-0{top:0px}.top-2{top:0.5rem}.z-40{z-index:40}.z-50{z-index:50}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.my-2\.5{margin-top:0.625rem;margin-bottom:0.625rem}.ml-1{margin-left:0.25rem}.mt-2\.5{margin-top:0.625rem}.mb-1{margin-bottom:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1\.5{margin-top:0.375rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-3{height:0.75rem}.h-4{height:1rem}.h-9{height:2.25rem}.h-6{height:1.5rem}.h-1\.5{height:0.375rem}.h-\[3px\]{height:3px}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-2\.5{width:0.625rem}.w-3{width:0.75rem}.w-4{width:1rem}.w-9{width:2.25rem}.w-full{width:100%}.w-1\.5{width:0.375rem}.w-6{width:1.5rem}.w-2{width:0.5rem}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.select-none{-webkit-user-select:none;user-select:none}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-sm{border-radius:0.125rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-\[\#2A7B76\]{--tw-border-opacity:1;border-color:rgb(42 123 118 / var(--tw-border-opacity, 1))}.border-\[\#2A7B76\]\/35{border-color:rgb(42 123 118 / 0.35)}.border-\[\#3B7A47\]{--tw-border-opacity:1;border-color:rgb(59 122 71 / var(--tw-border-opacity, 1))}.border-\[\#3B7A47\]\/35{border-color:rgb(59 122 71 / 0.35)}.border-\[\#5E231D\]{--tw-border-opacity:1;border-color:rgb(94 35 29 / var(--tw-border-opacity, 1))}.border-\[\#5E231D\]\/15{border-color:rgb(94 35 29 / 0.15)}.border-\[\#5E231D\]\/20{border-color:rgb(94 35 29 / 0.2)}.border-\[\#5E231D\]\/25{border-color:rgb(94 35 29 / 0.25)}.border-\[\#C93B3B\]{--tw-border-opacity:1;border-color:rgb(201 59 59 / var(--tw-border-opacity, 1))}.border-\[\#F3A738\]{--tw-border-opacity:1;border-color:rgb(243 167 56 / var(--tw-border-opacity, 1))}.border-\[\#F3A738\]\/40{border-color:rgb(243 167 56 / 0.4)}.border-\[\#5E231D\]\/45{border-color:rgb(94 35 29 / 0.45)}.border-\[\#C97B16\]{--tw-border-opacity:1;border-color:rgb(201 123 22 / var(--tw-border-opacity, 1))}.border-\[\#D63B2F\]\/25{border-color:rgb(214 59 47 / 0.25)}.border-\[\#D63B2F\]\/30{border-color:rgb(214 59 47 / 0.3)}.bg-\[\#2A7B76\]{--tw-bg-opacity:1;background-color:rgb(42 123 118 / var(--tw-bg-opacity, 1))}.bg-\[\#3B7A47\]{--tw-bg-opacity:1;background-color:rgb(59 122 71 / var(--tw-bg-opacity, 1))}.bg-\[\#5E231D\]{--tw-bg-opacity:1;background-color:rgb(94 35 29 / var(--tw-bg-opacity, 1))}.bg-\[\#5EA3C6\]{--tw-bg-opacity:1;background-color:rgb(94 163 198 / var(--tw-bg-opacity, 1))}.bg-\[\#824F79\]{--tw-bg-opacity:1;background-color:rgb(130 79 121 / var(--tw-bg-opacity, 1))}.bg-\[\#D5ECEA\]{--tw-bg-opacity:1;background-color:rgb(213 236 234 / var(--tw-bg-opacity, 1))}.bg-\[\#D65B4F\]{--tw-bg-opacity:1;background-color:rgb(214 91 79 / var(--tw-bg-opacity, 1))}.bg-\[\#D8EEDB\]{--tw-bg-opacity:1;background-color:rgb(216 238 219 / var(--tw-bg-opacity, 1))}.bg-\[\#EFE0D3\]{--tw-bg-opacity:1;background-color:rgb(239 224 211 / var(--tw-bg-opacity, 1))}.bg-\[\#F3A738\]{--tw-bg-opacity:1;background-color:rgb(243 167 56 / var(--tw-bg-opacity, 1))}.bg-\[\#F7E3D4\]\/70{background-color:rgb(247 227 212 / 0.7)}.bg-\[\#F7E3D4\]\/95{background-color:rgb(247 227 212 / 0.95)}.bg-\[\#FADBD8\]{--tw-bg-opacity:1;background-color:rgb(250 219 216 / var(--tw-bg-opacity, 1))}.bg-\[\#FDE8C8\]{--tw-bg-opacity:1;background-color:rgb(253 232 200 / var(--tw-bg-opacity, 1))}.bg-\[\#FDF6F0\]{--tw-bg-opacity:1;background-color:rgb(253 246 240 / var(--tw-bg-opacity, 1))}.bg-\[\#FDF6F0\]\/90{background-color:rgb(253 246 240 / 0.9)}.bg-black\/60{background-color:rgb(0 0 0 / 0.6)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-\[\#5E231D\]\/15{background-color:rgb(94 35 29 / 0.15)}.bg-\[\#8C352B\]{--tw-bg-opacity:1;background-color:rgb(140 53 43 / var(--tw-bg-opacity, 1))}.bg-\[\#C93B3B\]{--tw-bg-opacity:1;background-color:rgb(201 59 59 / var(--tw-bg-opacity, 1))}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-white\/85{background-color:rgb(255 255 255 / 0.85)}.bg-\[\#D63B2F\]{--tw-bg-opacity:1;background-color:rgb(214 59 47 / var(--tw-bg-opacity, 1))}.bg-white\/70{background-color:rgb(255 255 255 / 0.7)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-\[\#D63B2F\]{--tw-gradient-from:#D63B2F var(--tw-gradient-from-position);--tw-gradient-to:rgb(214 59 47 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#D63B2F\]{--tw-gradient-to:rgb(214 59 47 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #D63B2F var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#D63B2F\]\/30{--tw-gradient-to:rgb(214 59 47 / 0.3) var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-5{padding:1.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-0\.5{padding-bottom:0.125rem}.pb-10{padding-bottom:2.5rem}.pb-2\.5{padding-bottom:0.625rem}.pt-1{padding-top:0.25rem}.pt-2\.5{padding-top:0.625rem}.pt-3{padding-top:0.75rem}.pl-1{padding-left:0.25rem}.pr-3{padding-right:0.75rem}.pt-2{padding-top:0.5rem}.font-display{font-family:Fraunces, Georgia, serif}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-base{font-size:1rem;line-height:1.5rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.leading-snug{line-height:1.375}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-tight{letter-spacing:-0.025em}.text-\[\#2A7B76\]{--tw-text-opacity:1;color:rgb(42 123 118 / var(--tw-text-opacity, 1))}.text-\[\#3B7A47\]{--tw-text-opacity:1;color:rgb(59 122 71 / var(--tw-text-opacity, 1))}.text-\[\#3D1C17\]{--tw-text-opacity:1;color:rgb(61 28 23 / var(--tw-text-opacity, 1))}.text-\[\#5E231D\]{--tw-text-opacity:1;color:rgb(94 35 29 / var(--tw-text-opacity, 1))}.text-\[\#6E443B\]{--tw-text-opacity:1;color:rgb(110 68 59 / var(--tw-text-opacity, 1))}.text-\[\#8C352B\]{--tw-text-opacity:1;color:rgb(140 53 43 / var(--tw-text-opacity, 1))}.text-\[\#D65B4F\]{--tw-text-opacity:1;color:rgb(214 91 79 / var(--tw-text-opacity, 1))}.text-\[\#F3A738\]{--tw-text-opacity:1;color:rgb(243 167 56 / var(--tw-text-opacity, 1))}.text-\[\#FDF6F0\]{--tw-text-opacity:1;color:rgb(253 246 240 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-\[\#3D1C17\]\/90{color:rgb(61 28 23 / 0.9)}.text-\[\#F7E3D4\]\/85{color:rgb(247 227 212 / 0.85)}.text-transparent{color:transparent}.text-\[\#D63B2F\]{--tw-text-opacity:1;color:rgb(214 59 47 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-\[\#5E231D\]\/40{-webkit-text-decoration-color:rgb(94 35 29 / 0.4);text-decoration-color:rgb(94 35 29 / 0.4)}.decoration-2{text-decoration-thickness:2px}.accent-\[\#D65B4F\]{accent-color:#D65B4F}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-\[\#D63B2F\]{--tw-ring-opacity:1;--tw-ring-color:rgb(214 59 47 / var(--tw-ring-opacity, 1))}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-500{transition-duration:500ms}.selection\:bg-\[\#F3A738\]\/40 *::selection{background-color:rgb(243 167 56 / 0.4)}.selection\:bg-\[\#F3A738\]\/40::selection{background-color:rgb(243 167 56 / 0.4)}.hover\:bg-\[\#226460\]:hover{--tw-bg-opacity:1;background-color:rgb(34 100 96 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#4a1a15\]:hover{--tw-bg-opacity:1;background-color:rgb(74 26 21 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#e5d1c0\]:hover{--tw-bg-opacity:1;background-color:rgb(229 209 192 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/50:hover{background-color:rgb(255 255 255 / 0.5)}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:items-center{align-items:center}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}</style><link rel="apple-touch-icon" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%235E231D%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22256%2C64%20208%2C208%20288%2C208%22%20fill%3D%22%23F3A738%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22344%2C88%20256%2C216%20336%2C240%22%20fill%3D%22%23D65B4F%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22416%2C152%20296%2C232%20368%2C280%22%20fill%3D%22%235EA3C6%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22448%2C240%20320%2C264%20376%2C328%22%20fill%3D%22%232A7B76%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22168%2C96%20176%2C224%20248%2C208%22%20fill%3D%22%23824F79%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22112%2C160%20152%2C248%20216%2C216%22%20fill%3D%22%235EA3C6%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M112%2C336%20C112%2C232%20200%2C184%20304%2C192%20C376%2C200%20424%2C264%20416%2C344%20L112%2C344%20Z%22%20fill%3D%22%236E332B%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M120%2C304%20L40%2C328%20C32%2C332%2032%2C348%2044%2C348%20L128%2C344%20Z%22%20fill%3D%22%234A1D17%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22128%22%20cy%3D%22288%22%20r%3D%2214%22%20fill%3D%22%23FDF6F0%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2280%22%20y%3D%22344%22%20width%3D%22352%22%20height%3D%2224%22%20rx%3D%2212%22%20fill%3D%22%233B7A47%22%2F%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"><link rel="manifest" href="blob:null/caa785fa-2139-495f-a7c5-922fdaa668cc"><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, system-ui, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.top-0{top:0px}.top-2{top:0.5rem}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-2\.5{margin-top:0.625rem;margin-bottom:0.625rem}.mb-1{margin-bottom:0.25rem}.ml-1{margin-left:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1\.5{margin-top:0.375rem}.mt-2\.5{margin-top:0.625rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-3{height:0.75rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.h-\[3px\]{height:3px}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-1\.5{width:0.375rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-3{width:0.75rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.select-none{-webkit-user-select:none;user-select:none}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-sm{border-radius:0.125rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-\[\#2A7B76\]{--tw-border-opacity:1;border-color:rgb(42 123 118 / var(--tw-border-opacity, 1))}.border-\[\#2A7B76\]\/35{border-color:rgb(42 123 118 / 0.35)}.border-\[\#3B7A47\]{--tw-border-opacity:1;border-color:rgb(59 122 71 / var(--tw-border-opacity, 1))}.border-\[\#3B7A47\]\/35{border-color:rgb(59 122 71 / 0.35)}.border-\[\#5E231D\]{--tw-border-opacity:1;border-color:rgb(94 35 29 / var(--tw-border-opacity, 1))}.border-\[\#5E231D\]\/15{border-color:rgb(94 35 29 / 0.15)}.border-\[\#5E231D\]\/20{border-color:rgb(94 35 29 / 0.2)}.border-\[\#5E231D\]\/25{border-color:rgb(94 35 29 / 0.25)}.border-\[\#5E231D\]\/45{border-color:rgb(94 35 29 / 0.45)}.border-\[\#C93B3B\]{--tw-border-opacity:1;border-color:rgb(201 59 59 / var(--tw-border-opacity, 1))}.border-\[\#C97B16\]{--tw-border-opacity:1;border-color:rgb(201 123 22 / var(--tw-border-opacity, 1))}.border-\[\#D63B2F\]\/25{border-color:rgb(214 59 47 / 0.25)}.border-\[\#D63B2F\]\/30{border-color:rgb(214 59 47 / 0.3)}.border-\[\#F3A738\]{--tw-border-opacity:1;border-color:rgb(243 167 56 / var(--tw-border-opacity, 1))}.border-\[\#F3A738\]\/40{border-color:rgb(243 167 56 / 0.4)}.bg-\[\#2A7B76\]{--tw-bg-opacity:1;background-color:rgb(42 123 118 / var(--tw-bg-opacity, 1))}.bg-\[\#3B7A47\]{--tw-bg-opacity:1;background-color:rgb(59 122 71 / var(--tw-bg-opacity, 1))}.bg-\[\#5E231D\]{--tw-bg-opacity:1;background-color:rgb(94 35 29 / var(--tw-bg-opacity, 1))}.bg-\[\#5E231D\]\/15{background-color:rgb(94 35 29 / 0.15)}.bg-\[\#5EA3C6\]{--tw-bg-opacity:1;background-color:rgb(94 163 198 / var(--tw-bg-opacity, 1))}.bg-\[\#824F79\]{--tw-bg-opacity:1;background-color:rgb(130 79 121 / var(--tw-bg-opacity, 1))}.bg-\[\#8C352B\]{--tw-bg-opacity:1;background-color:rgb(140 53 43 / var(--tw-bg-opacity, 1))}.bg-\[\#C93B3B\]{--tw-bg-opacity:1;background-color:rgb(201 59 59 / var(--tw-bg-opacity, 1))}.bg-\[\#D5ECEA\]{--tw-bg-opacity:1;background-color:rgb(213 236 234 / var(--tw-bg-opacity, 1))}.bg-\[\#D63B2F\]{--tw-bg-opacity:1;background-color:rgb(214 59 47 / var(--tw-bg-opacity, 1))}.bg-\[\#D65B4F\]{--tw-bg-opacity:1;background-color:rgb(214 91 79 / var(--tw-bg-opacity, 1))}.bg-\[\#D8EEDB\]{--tw-bg-opacity:1;background-color:rgb(216 238 219 / var(--tw-bg-opacity, 1))}.bg-\[\#EFE0D3\]{--tw-bg-opacity:1;background-color:rgb(239 224 211 / var(--tw-bg-opacity, 1))}.bg-\[\#F3A738\]{--tw-bg-opacity:1;background-color:rgb(243 167 56 / var(--tw-bg-opacity, 1))}.bg-\[\#F7E3D4\]\/70{background-color:rgb(247 227 212 / 0.7)}.bg-\[\#F7E3D4\]\/95{background-color:rgb(247 227 212 / 0.95)}.bg-\[\#FADBD8\]{--tw-bg-opacity:1;background-color:rgb(250 219 216 / var(--tw-bg-opacity, 1))}.bg-\[\#FDE8C8\]{--tw-bg-opacity:1;background-color:rgb(253 232 200 / var(--tw-bg-opacity, 1))}.bg-\[\#FDF6F0\]{--tw-bg-opacity:1;background-color:rgb(253 246 240 / var(--tw-bg-opacity, 1))}.bg-\[\#FDF6F0\]\/90{background-color:rgb(253 246 240 / 0.9)}.bg-black\/60{background-color:rgb(0 0 0 / 0.6)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-white\/70{background-color:rgb(255 255 255 / 0.7)}.bg-white\/85{background-color:rgb(255 255 255 / 0.85)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-\[\#D63B2F\]{--tw-gradient-from:#D63B2F var(--tw-gradient-from-position);--tw-gradient-to:rgb(214 59 47 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#D63B2F\]{--tw-gradient-to:rgb(214 59 47 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #D63B2F var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#D63B2F\]\/30{--tw-gradient-to:rgb(214 59 47 / 0.3) var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-5{padding:1.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-0\.5{padding-bottom:0.125rem}.pb-10{padding-bottom:2.5rem}.pb-2\.5{padding-bottom:0.625rem}.pl-1{padding-left:0.25rem}.pr-3{padding-right:0.75rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-2\.5{padding-top:0.625rem}.pt-3{padding-top:0.75rem}.text-center{text-align:center}.font-display{font-family:Fraunces, Georgia, serif}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-\[\#2A7B76\]{--tw-text-opacity:1;color:rgb(42 123 118 / var(--tw-text-opacity, 1))}.text-\[\#3B7A47\]{--tw-text-opacity:1;color:rgb(59 122 71 / var(--tw-text-opacity, 1))}.text-\[\#3D1C17\]{--tw-text-opacity:1;color:rgb(61 28 23 / var(--tw-text-opacity, 1))}.text-\[\#3D1C17\]\/90{color:rgb(61 28 23 / 0.9)}.text-\[\#5E231D\]{--tw-text-opacity:1;color:rgb(94 35 29 / var(--tw-text-opacity, 1))}.text-\[\#6E443B\]{--tw-text-opacity:1;color:rgb(110 68 59 / var(--tw-text-opacity, 1))}.text-\[\#8C352B\]{--tw-text-opacity:1;color:rgb(140 53 43 / var(--tw-text-opacity, 1))}.text-\[\#D63B2F\]{--tw-text-opacity:1;color:rgb(214 59 47 / var(--tw-text-opacity, 1))}.text-\[\#D65B4F\]{--tw-text-opacity:1;color:rgb(214 91 79 / var(--tw-text-opacity, 1))}.text-\[\#F3A738\]{--tw-text-opacity:1;color:rgb(243 167 56 / var(--tw-text-opacity, 1))}.text-\[\#F7E3D4\]\/85{color:rgb(247 227 212 / 0.85)}.text-\[\#FDF6F0\]{--tw-text-opacity:1;color:rgb(253 246 240 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-\[\#5E231D\]\/40{-webkit-text-decoration-color:rgb(94 35 29 / 0.4);text-decoration-color:rgb(94 35 29 / 0.4)}.decoration-2{text-decoration-thickness:2px}.accent-\[\#D65B4F\]{accent-color:#D65B4F}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-\[\#D63B2F\]{--tw-ring-opacity:1;--tw-ring-color:rgb(214 59 47 / var(--tw-ring-opacity, 1))}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-500{transition-duration:500ms}.selection\:bg-\[\#F3A738\]\/40 *::selection{background-color:rgb(243 167 56 / 0.4)}.selection\:bg-\[\#F3A738\]\/40::selection{background-color:rgb(243 167 56 / 0.4)}.hover\:bg-\[\#226460\]:hover{--tw-bg-opacity:1;background-color:rgb(34 100 96 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#4a1a15\]:hover{--tw-bg-opacity:1;background-color:rgb(74 26 21 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#e5d1c0\]:hover{--tw-bg-opacity:1;background-color:rgb(229 209 192 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/50:hover{background-color:rgb(255 255 255 / 0.5)}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:items-center{align-items:center}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}</style><link rel="apple-touch-icon" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%235E231D%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22256%2C64%20208%2C208%20288%2C208%22%20fill%3D%22%23F3A738%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22344%2C88%20256%2C216%20336%2C240%22%20fill%3D%22%23D65B4F%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22416%2C152%20296%2C232%20368%2C280%22%20fill%3D%22%235EA3C6%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22448%2C240%20320%2C264%20376%2C328%22%20fill%3D%22%232A7B76%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22168%2C96%20176%2C224%20248%2C208%22%20fill%3D%22%23824F79%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%22112%2C160%20152%2C248%20216%2C216%22%20fill%3D%22%235EA3C6%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M112%2C336%20C112%2C232%20200%2C184%20304%2C192%20C376%2C200%20424%2C264%20416%2C344%20L112%2C344%20Z%22%20fill%3D%22%236E332B%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M120%2C304%20L40%2C328%20C32%2C332%2032%2C348%2044%2C348%20L128%2C344%20Z%22%20fill%3D%22%234A1D17%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22128%22%20cy%3D%22288%22%20r%3D%2214%22%20fill%3D%22%23FDF6F0%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2280%22%20y%3D%22344%22%20width%3D%22352%22%20height%3D%2224%22%20rx%3D%2212%22%20fill%3D%22%233B7A47%22%2F%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"><link rel="manifest" href="blob:null/f66648d5-17b6-47fa-be20-56c910a20050"></head>
+<body class="min-h-screen pb-10 selection:bg-[#F3A738]/40">
+
+  <!-- Top Poster Accent Strip -->
+  <div class="flex h-2 w-full sticky top-0 z-50">
+    <div class="flex-1 bg-[#5EA3C6]"></div>
+    <div class="flex-1 bg-[#F3A738]"></div>
+    <div class="flex-1 bg-[#D65B4F]"></div>
+    <div class="flex-1 bg-[#2A7B76]"></div>
+    <div class="flex-1 bg-[#824F79]"></div>
+  </div>
+
+  <!-- App Header -->
+  <header class="bg-[#F7E3D4]/95 backdrop-blur-md border-b border-[#5E231D]/15 sticky top-2 z-40 px-3.5 pt-3 pb-2.5 shadow-sm">
+    <div class="max-w-2xl mx-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Custom Colorful Echidna Emblem SVG -->
+          <div class="w-11 h-11 rounded-2xl bg-[#5E231D] flex items-center justify-center shrink-0 shadow-md border border-[#F3A738]/40">
+            <svg viewBox="0 0 64 64" class="w-9 h-9" aria-hidden="true">
+              <!-- Colorful Echidna Quills -->
+              <polygon points="32,8 26,26 36,26" fill="#F3A738"></polygon>
+              <polygon points="43,11 32,27 42,30" fill="#D65B4F"></polygon>
+              <polygon points="52,19 37,29 46,35" fill="#5EA3C6"></polygon>
+              <polygon points="56,30 40,33 47,41" fill="#2A7B76"></polygon>
+              <polygon points="21,12 22,28 31,26" fill="#824F79"></polygon>
+              <polygon points="14,20 19,31 27,27" fill="#5EA3C6"></polygon>
+              <!-- Echidna Body & Snout -->
+              <path d="M14,42 C14,29 25,23 38,24 C47,25 53,33 52,43 L14,43 Z" fill="#6E332B"></path>
+              <path d="M15,38 L5,41 C4,41.5 4,43.5 5.5,43.5 L16,43 Z" fill="#4A1D17"></path>
+              <!-- Eye & Ground -->
+              <circle cx="16" cy="36" r="1.8" fill="#FDF6F0"></circle>
+              <rect x="10" y="43" width="44" height="3" rx="1.5" fill="#3B7A47"></rect>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#8C352B]">Dec 11–13, 2026 • The Sup'</span>
+              <span id="offlineBadge" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#3B7A47] text-white">OFFLINE READY</span>
+            </div>
+            <h1 class="font-display font-black text-xl sm:text-2xl text-[#5E231D] leading-tight truncate">Meredith 2026 Planner</h1>
+          </div>
+        </div>
+
+        <!-- Action Buttons: Install & Time Simulator -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="simToggleBtn" type="button" class="px-2.5 py-2 rounded-xl bg-[#EFE0D3] hover:bg-[#e5d1c0] active:scale-95 text-[#5E231D] border border-[#5E231D]/20 text-xs font-bold flex items-center gap-1 transition" title="Simulate Festival Time">
+            <svg class="w-4 h-4 text-[#D65B4F]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path stroke-linecap="round" d="M12 7v5l3 2"></path>
+            </svg>
+            <span class="hidden sm:inline">Time Sim</span>
+          </button>
+
+          <button id="installHelpBtn" type="button" class="px-3 py-2 rounded-xl bg-[#5E231D] hover:bg-[#4a1a15] active:scale-95 text-[#FDF6F0] text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+            <svg class="w-4 h-4 text-[#F3A738]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 12l-4-4m4 4l4-4M4 20h16"></path>
+            </svg>
+            <span>Install App</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Time Simulator / Live Clock Status Bar -->
+      <div id="timeBar" class="mt-2.5 bg-[#FDF6F0] border border-[#5E231D]/20 rounded-xl p-2.5">
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="liveDot" class="w-2.5 h-2.5 rounded-full bg-[#3B7A47] shrink-0"></span>
+            <div class="truncate">
+              <span id="clockModeLabel" class="font-extrabold text-[#5E231D] uppercase tracking-wide">Live Melbourne Time:</span>
+              <span id="clockReadout" class="font-bold text-[#3D1C17] ml-1">Mon 30 Nov, 8:08 PM</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="jumpToNowBtn" type="button" class="px-2 py-1 rounded-lg bg-[#D65B4F] text-white font-bold text-[11px] active:scale-95 transition hidden">
+              Jump to NOW
+            </button>
+            <button id="expandSimBtn" type="button" class="text-[11px] font-bold text-[#2A7B76] underline">
+              Test NOW Line
+            </button>
+          </div>
+        </div>
+
+        <!-- Simulator Controls (Hidden by default, opens on click) -->
+        <div id="simControls" class="mt-2.5 pt-2.5 border-t border-[#5E231D]/15 space-y-2 hidden">
+          <div class="flex items-center justify-between gap-2">
+            <label for="simDaySelect" class="text-[11px] font-bold text-[#5E231D]">Preview Festival Moment:</label>
+            <button id="resetLiveClockBtn" type="button" class="px-2 py-0.5 rounded bg-[#5E231D] text-white text-[11px] font-bold">
+              Reset to Real Time
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <select id="simDaySelect" class="w-full rounded-lg border border-[#5E231D]/25 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#3D1C17]">
+              <option value="live">Real Live Clock (Auto)</option>
+              <option value="2026-12-11T18:15:00+11:00">Fri Dec 11 • 6:15 PM (Ella Thompson)</option>
+              <option value="2026-12-11T21:45:00+11:00">Fri Dec 11 • 9:45 PM (Dijon)</option>
+              <option value="2026-12-12T00:40:00+11:00">Fri Night • 12:40 AM (Fat Dog)</option>
+              <option value="2026-12-12T16:30:00+11:00">Sat Dec 12 • 4:30 PM (D Train &amp; Mondo Freaks)</option>
+              <option value="2026-12-12T20:10:00+11:00">Sat Dec 12 • 8:10 PM (Hiatus Kaiyote)</option>
+              <option value="2026-12-13T00:25:00+11:00">Sat Night • 12:25 AM (Fcukers)</option>
+              <option value="2026-12-13T01:22:00+11:00">Sat Night • 1:22 AM (Meredith Sky Show)</option>
+              <option value="2026-12-13T05:30:00+11:00">Sat Night • 5:30 AM (Marcellus Pittman)</option>
+              <option value="2026-12-13T13:15:00+11:00">Sun Dec 13 • 1:15 PM (Birdsnake)</option>
+              <option value="2026-12-13T14:15:00+11:00">Sun Dec 13 • 2:15 PM (The Meredith Gift)</option>
+            </select>
+            <div class="flex items-center gap-2">
+              <input id="simSlider" type="range" min="0" max="3060" value="0" class="w-full accent-[#D65B4F]">
+            </div>
+          </div>
+          <p class="text-[10px] text-[#6E443B]">Drag the slider or pick a preset above to scrub across the entire Friday–Sunday festival and watch the glowing red <strong>NOW</strong> line move in real time.</p>
+        </div>
+      </div>
+
+      <!-- Day Tabs & Match Filters -->
+      <div class="mt-2.5 flex flex-col gap-2">
+        <!-- Day Selector -->
+        <div class="grid grid-cols-4 gap-1.5 bg-[#EFE0D3] p-1 rounded-xl border border-[#5E231D]/15">
+          <button type="button" data-day="all" class="day-tab py-1.5 rounded-lg text-xs font-extrabold bg-[#5E231D] text-[#FDF6F0] shadow-sm transition">All Days</button>
+          <button type="button" data-day="fri" class="day-tab py-1.5 rounded-lg text-xs font-bold text-[#5E231D] hover:bg-white/50 transition">Fri 11</button>
+          <button type="button" data-day="sat" class="day-tab py-1.5 rounded-lg text-xs font-bold text-[#5E231D] hover:bg-white/50 transition">Sat 12</button>
+          <button type="button" data-day="sun" class="day-tab py-1.5 rounded-lg text-xs font-bold text-[#5E231D] hover:bg-white/50 transition">Sun 13</button>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-filter="all" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#5E231D] text-white transition flex items-center gap-1.5">
+            All Sets
+          </button>
+          <button type="button" data-filter="ticked" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#FDF6F0] text-[#5E231D] border border-[#5E231D]/25 transition flex items-center gap-1.5">
+            <span>My Ticked</span>
+            <span id="tickedCountBadge" class="px-1.5 py-0.2 rounded-full bg-[#F3A738] text-[#3D1C17] text-[10px] font-black">0</span>
+          </button>
+          <button type="button" data-filter="mustsee" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#FDF6F0] text-[#5E231D] border border-[#5E231D]/25 transition flex items-center gap-1.5">
+            ★ High / Very High
+          </button>
+          <button type="button" data-filter="breaks" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#FDF6F0] text-[#5E231D] border border-[#5E231D]/25 transition flex items-center gap-1.5">
+            Breaks &amp; Events
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Color Legend Strip -->
+  <section class="max-w-2xl mx-auto px-3.5 pt-3">
+    <div class="bg-[#FDF6F0]/90 border border-[#5E231D]/15 rounded-xl p-2.5 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-semibold">
+      <div class="flex items-center gap-1.5">
+        <span class="w-3 h-3 rounded-sm bg-[#FDE8C8] border-2 border-[#F3A738] shrink-0"></span>
+        <span>Very High Match</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="w-3 h-3 rounded-sm bg-[#D5ECEA] border-2 border-[#2A7B76] shrink-0"></span>
+        <span>High / Mod–High</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="w-3 h-3 rounded-sm bg-[#FADBD8] border-2 border-[#C93B3B] shrink-0"></span>
+        <span>Do Not Go (Low)</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="w-3 h-3 rounded-sm bg-[#D8EEDB] border-2 border-[#3B7A47] shrink-0"></span>
+        <span>Festival Break</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Schedule Feed -->
+  <main id="scheduleContainer" class="max-w-2xl mx-auto px-3.5 pt-3 space-y-6"><section class="space-y-2.5"><div class="bg-[#5E231D] text-[#FDF6F0] rounded-2xl px-4 py-3 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display font-black text-lg sm:text-xl tracking-tight">Friday, 11 December</h2>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/15 text-[#F3A738]">15 shown</span>
+          </div>
+          <p class="text-[11px] text-[#F7E3D4]/85 mt-0.5">MC: Shorty • Interstitial Soundtrack: Claire Dickson, Afrodisiac</p>
+        </div><div class="space-y-2"><article class="relative overflow-hidden rounded-2xl border-2 bg-[#EFE0D3] border-[#5E231D]/25 shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#8C352B] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">3:10 – 3:45 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#5E231D]/15 text-[#5E231D]">Cultural Opener</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Smoking Ceremony
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Cultural Ceremony</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Traditional opening ceremony in the Supernatural Amphitheatre.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="fri-smoking" aria-label="Tick Smoking Ceremony" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#5E231D]/45 text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#EFE0D3] border-[#5E231D]/25 shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#8C352B] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">3:45 – 3:55 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#5E231D]/15 text-[#5E231D]">Cultural Opener</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Welcome to Country
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Cultural Welcome</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Traditional Welcome to Country before Friday bands kick off.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="fri-welcome" aria-label="Tick Welcome to Country" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#5E231D]/45 text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#FADBD8] border-[#C93B3B] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#C93B3B] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">4:00 – 4:40 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#C93B3B] text-white">Do Not Go (Low–Mod)</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Media Puzzle
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Egg Punk / Synthpunk</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Quirky, lo-fi synth-punk; much rawer and scratchier than your YouTube rotation.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="fri-media-puzzle" aria-label="Tick Media Puzzle" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#C93B3B] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#EFE0D3] border-[#5E231D]/25 shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#8C352B] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">5:00 – 5:40 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#5E231D]/15 text-[#5E231D]">Moderate</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Miles Nautu
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Hip-Hop / Rap</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Laid-back Australian hip-hop; fits an easy afternoon vibe.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="fri-miles-nautu" aria-label="Tick Miles Nautu" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#5E231D]/45 text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D5ECEA] border-[#2A7B76] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#2A7B76] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">6:00 – 6:40 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#2A7B76] text-white">High Match</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Ella Thompson
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Classic &amp; Contemporary Soul / R&amp;B</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Warm, cinematic '60s/'70s-inspired soul with rich instrumentation—pairs naturally with Khruangbin &amp; classic funk.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="fri-ella-thompson" aria-label="Tick Ella Thompson" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#2A7B76] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D8EEDB] border-[#3B7A47] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#3B7A47] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">6:40 – 7:05 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#3B7A47] text-white">Festival Break</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Housekeeping
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Stage Announcements</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Sup' announcements, safety updates, and stage changeover break.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="fri-housekeeping" aria-label="Tick Housekeeping" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#3B7A47] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#FADBD8] border-[#C93B3B] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#C93B3B] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">7:05 – 7:45 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#C93B3B] text-white">Do Not Go (Low)</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Spike Fuck
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Post-Punk / New Wave</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Bleak, confrontational post-punk/new wave; a stark departure from your upbeat, groove-driven history.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="fri-spike-fuck" aria-label="Tick Spike Fuck" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#C93B3B] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#EFE0D3] border-[#5E231D]/25 shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#8C352B] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">8:05 – 8:50 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#5E231D]/15 text-[#5E231D]">Moderate</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Suzanne Ciani
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Modular Synth / Ambient</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Legendary analog synth pioneer; echoes Daft Punk's electronic roots, though ambient and beatless.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="fri-suzanne-ciani" aria-label="Tick Suzanne Ciani" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#5E231D]/45 text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D5ECEA] border-[#2A7B76] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#2A7B76] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">9:25 – 10:25 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#2A7B76] text-white">High Match</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Dijon
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Alt-R&amp;B / Neo-Soul / Experimental Pop</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Raw, soulful, groove-centric vocals and live-band dynamics that align closely with your taste.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="fri-dijon" aria-label="Tick Dijon" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#2A7B76] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D5ECEA] border-[#2A7B76] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#2A7B76] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">11:00 – 11:50 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#2A7B76] text-white">High Match</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  The Dandy Warhols
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Alternative Rock / Psych Pop</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Hazy, groove-laden '90s/2000s psych-rock hooks that sit nicely alongside RHCP and melodic rock.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="fri-dandy-warhols" aria-label="Tick The Dandy Warhols" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#2A7B76] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D5ECEA] border-[#2A7B76] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#2A7B76] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">12:20 – 1:05 AM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#2A7B76] text-white">Moderate–High</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Fat Dog
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Dance-Punk / New Rave</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Chaotic, high-energy rave-punk built for late-night crowds; matches your appetite for energetic dance tracks.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="fri-fat-dog" aria-label="Tick Fat Dog" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#2A7B76] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#EFE0D3] border-[#5E231D]/25 shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#8C352B] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">1:20 – 2:00 AM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#5E231D]/15 text-[#5E231D]">Moderate</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Sophia Stel
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Alt-Pop / Trip-Hop / Hyperpop</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Blends trip-hop beats (adjacent to Nightmares On Wax) with modern hyperpop edges.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="fri-sophia-stel" aria-label="Tick Sophia Stel" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#5E231D]/45 text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#EFE0D3] border-[#5E231D]/25 shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#8C352B] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">2:10 – 2:55 AM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#5E231D]/15 text-[#5E231D]">Moderate</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  DJ Love
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Hard House / Club</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Fast, high-octane hard house; shares DNA with your dance/house listens turned up for 2 AM.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="fri-dj-love" aria-label="Tick DJ Love" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#5E231D]/45 text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D5ECEA] border-[#2A7B76] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#2A7B76] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">3:00 – 4:00 AM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#2A7B76] text-white">High Match</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Emelyne
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Bass / Funk / Groove / Electronic</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Melbourne selector known for deep, funky, bass-heavy sets bridging soul, groove, and club music.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="fri-emelyne" aria-label="Tick Emelyne" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#2A7B76] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D8EEDB] border-[#3B7A47] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#3B7A47] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">4:00 – 10:00 AM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#3B7A47] text-white">Festival Break</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Silence Wedge
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Overnight Quiet Hours</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Amphitheatre sound curfew for sleeping and recharging at camp.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="fri-silence-wedge" aria-label="Tick Silence Wedge" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#3B7A47] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article></div></section><section class="space-y-2.5"><div class="bg-[#5E231D] text-[#FDF6F0] rounded-2xl px-4 py-3 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display font-black text-lg sm:text-xl tracking-tight">Saturday, 12 December</h2>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/15 text-[#F3A738]">19 shown</span>
+          </div>
+          <p class="text-[11px] text-[#F7E3D4]/85 mt-0.5">MC: Shorty, Uncle Barry • Interstitial: Charlie Miller, Bridget Small, DJ Sure</p>
+        </div><div class="space-y-2"><article class="relative overflow-hidden rounded-2xl border-2 bg-[#EFE0D3] border-[#5E231D]/25 shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#8C352B] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">10:00 – 10:40 AM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#5E231D]/15 text-[#5E231D]">Festival Tradition</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  City of Ballarat Municipal Brass Band
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Brass Band</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Classic Meredith Saturday morning brass wake-up call.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sat-brass-band" aria-label="Tick City of Ballarat Municipal Brass Band" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#5E231D]/45 text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#EFE0D3] border-[#5E231D]/25 shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#8C352B] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">11:00 – 11:40 AM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#5E231D]/15 text-[#5E231D]">Moderate</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Blue Communications
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Indie Rock / Jangle Pop</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Sun-soaked Melbourne guitar pop/rock with scruffy edges; solid morning guitar music.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sat-blue-comms" aria-label="Tick Blue Communications" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#5E231D]/45 text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D5ECEA] border-[#2A7B76] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#2A7B76] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">12:00 – 12:40 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#2A7B76] text-white">High Match</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Tara Clerkin Trio
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Jazz-Rock / Trip-Hop / Avant-Folk</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Dubby, head-nodding trip-hop and jazz-rock; easy recommendation given Nightmares On Wax &amp; Khruangbin.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sat-tara-clerkin" aria-label="Tick Tara Clerkin Trio" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#2A7B76] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D5ECEA] border-[#2A7B76] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#2A7B76] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">1:00 – 1:40 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#2A7B76] text-white">High Match</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Docker River Band
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Desert Reggae / Rock / Soul</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Upbeat Central Australian desert reggae and soul with dreamy guitar &amp; bass grooves.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sat-docker-river" aria-label="Tick Docker River Band" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#2A7B76] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#FADBD8] border-[#C93B3B] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#C93B3B] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">2:00 – 2:40 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#C93B3B] text-white">Do Not Go (Low–Mod)</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Twisted Teens
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Garage Punk / Slacker Rock</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Scuzzy New Orleans garage-punk; energetic afternoon set, though less groovy than your usual picks.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sat-twisted-teens" aria-label="Tick Twisted Teens" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#C93B3B] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D5ECEA] border-[#2A7B76] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#2A7B76] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">3:00 – 3:40 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#2A7B76] text-white">Moderate–High</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Killing Heidi
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Australian Alt-Rock / Pop-Rock</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Nostalgic late-'90s/2000s Aussie alt-rock anthems; fits the same era as All-American Rejects &amp; RHCP.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sat-killing-heidi" aria-label="Tick Killing Heidi" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#2A7B76] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D8EEDB] border-[#3B7A47] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#3B7A47] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">3:40 – 4:10 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#3B7A47] text-white">Festival Break</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Housekeeping
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Stage Announcements</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Afternoon Sup' notices, drink water reminder, and stage reset.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sat-housekeeping-1" aria-label="Tick Housekeeping" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#3B7A47] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#FDE8C8] border-[#F3A738] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#D65B4F] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">4:10 – 5:00 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#F3A738] text-[#3D1C17]">★ Very High Match</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  D Train &amp; Mondo Freaks
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Post-Disco / Boogie / Funk</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Classic '80s boogie/funk and disco edits; tailor-made for fans of Daft Punk, Michael Jackson &amp; Boney M.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sat-d-train" aria-label="Tick D Train &amp; Mondo Freaks" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#C97B16] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D5ECEA] border-[#2A7B76] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#2A7B76] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">5:20 – 6:20 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#2A7B76] text-white">Moderate–High</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Jorg Kuning
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Electro / IDM / Dubby House</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Playful, bass-heavy UK electro and house with intricate synth work nodding to Daft Punk's electronic side.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sat-jorg-kuning" aria-label="Tick Jorg Kuning" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#2A7B76] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#FADBD8] border-[#C93B3B] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#C93B3B] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">6:40 – 7:20 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#C93B3B] text-white">Do Not Go (Low)</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Show Me The Body
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Hardcore Punk / Noise Rock</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Aggressive, banjo-driven NYC hardcore; much harsher and less melodic than your rotation.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sat-show-me-body" aria-label="Tick Show Me The Body" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#C93B3B] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D8EEDB] border-[#3B7A47] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#3B7A47] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">7:20 – 7:50 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#3B7A47] text-white">Festival Break</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Housekeeping
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Stage Announcements</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Evening Sup' housekeeping &amp; dinner/layer-up break before headline sets.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sat-housekeeping-2" aria-label="Tick Housekeeping" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#3B7A47] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#FDE8C8] border-[#F3A738] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#D65B4F] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">7:50 – 8:40 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#F3A738] text-[#3D1C17]">★ Very High Match</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Hiatus Kaiyote
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Future Soul / Neo-Soul / Jazz-Funk</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Melbourne's premier polyrhythmic neo-soul/funk outfit; an immediate standout match for intricate groove.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sat-hiatus-kaiyote" aria-label="Tick Hiatus Kaiyote" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#C97B16] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D5ECEA] border-[#2A7B76] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#2A7B76] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">9:05 – 10:05 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#2A7B76] text-white">Moderate–High</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Eddy Current Suppression Ring
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Garage Rock / Punk Rock</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Iconic Melbourne garage-rock; rawer than RHCP, driven by infectious, minimalist basslines and riffs.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sat-eddy-current" aria-label="Tick Eddy Current Suppression Ring" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#2A7B76] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#FADBD8] border-[#C93B3B] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#C93B3B] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">10:30 – 11:30 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#C93B3B] text-white">Do Not Go (Low–Mod)</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  underscores
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Hyperpop / Electronic / Dubstep</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Genre-mashing hyperpop with dubstep flashes; fun spectacle, though quite maximalist and jarring.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sat-underscores" aria-label="Tick underscores" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#C93B3B] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#FDE8C8] border-[#F3A738] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#D65B4F] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">12:00 – 1:00 AM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#F3A738] text-[#3D1C17]">★ Very High Match</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Fcukers
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Electro-Pop / Indie Dance / UK Garage</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Sleek, infectious indie-dance &amp; club grooves sitting right in The Knocks, SOFI TUKKER &amp; Daft Punk wheelhouse.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sat-fcukers" aria-label="Tick Fcukers" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#C97B16] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D8EEDB] border-[#3B7A47] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#3B7A47] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">1:18 – 1:30 AM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#3B7A47] text-white">Festival Break</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Meredith Sky Show
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Fireworks &amp; Sky Display</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Iconic midnight-plus pyrotechnic &amp; sky show over the Supernatural Amphitheatre.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sat-sky-show" aria-label="Tick Meredith Sky Show" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#3B7A47] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D5ECEA] border-[#2A7B76] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#2A7B76] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">1:30 – 3:00 AM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#2A7B76] text-white">High Match</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  DJ Seinfeld
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Lo-Fi House / Melodic Electronic</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Emotional, groove-driven house bridging chill downtempo textures with peak-time dancefloor energy.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sat-dj-seinfeld" aria-label="Tick DJ Seinfeld" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#2A7B76] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D5ECEA] border-[#2A7B76] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#2A7B76] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">3:00 – 5:00 AM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#2A7B76] text-white">High Match</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Yikes
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Deep / Broken Beat / Percussive House</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Eclectic, percussive, rhythm-focused selections keeping the funk and groove alive into early morning.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sat-yikes" aria-label="Tick Yikes" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#2A7B76] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#FDE8C8] border-[#F3A738] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#D65B4F] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">5:00 – 7:00 AM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#F3A738] text-[#3D1C17]">★ Very High Match</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Marcellus Pittman
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Detroit House / Disco / Funk</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Legendary Detroit selector spinning deep, soulful house, disco, and funk—ideal sunrise music for your taste.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sat-marcellus-pittman" aria-label="Tick Marcellus Pittman" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#C97B16] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article></div></section><section class="space-y-2.5"><div class="bg-[#5E231D] text-[#FDF6F0] rounded-2xl px-4 py-3 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display font-black text-lg sm:text-xl tracking-tight">Sunday, 13 December</h2>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/15 text-[#F3A738]">9 shown</span>
+          </div>
+          <p class="text-[11px] text-[#F7E3D4]/85 mt-0.5">Special Guest MC: Zelda Moon • Interstitial Soundtrack: Greg Sher</p>
+        </div><div class="space-y-2"><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D8EEDB] border-[#3B7A47] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#3B7A47] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">7:00 – 9:00 AM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#3B7A47] text-white">Festival Break</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Silence Wedge
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Morning Quiet Hours</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Two-hour Sunday morning quiet break in the amphitheatre after Marcellus Pittman's sunrise set.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sun-silence-wedge" aria-label="Tick Silence Wedge" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#3B7A47] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D8EEDB] border-[#3B7A47] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#3B7A47] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">9:00 – 9:40 AM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#3B7A47] text-white">Festival Break</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Master Song Tai Chi
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Wellness / Stretch Session</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Gentle Sunday morning stretch &amp; movement session on the amphitheatre lawn.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sun-tai-chi" aria-label="Tick Master Song Tai Chi" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#3B7A47] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#FADBD8] border-[#C93B3B] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#C93B3B] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">10:00 – 10:40 AM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#C93B3B] text-white">Do Not Go (Low–Mod)</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Nū
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Experimental Electronic / Ambient</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Avant-garde, beatless electronic textures; very abstract for Sunday morning.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sun-nu" aria-label="Tick Nū" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#C93B3B] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#FADBD8] border-[#C93B3B] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#C93B3B] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">11:00 – 11:40 AM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#C93B3B] text-white">Do Not Go (Low–Mod)</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Hana Stretton
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Ambient Folk / Lo-Fi</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Quiet, minimalist acoustic guitar and field recordings; much sparser than your usual tracks.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sun-hana-stretton" aria-label="Tick Hana Stretton" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#C93B3B] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D5ECEA] border-[#2A7B76] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#2A7B76] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">12:00 – 12:40 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#2A7B76] text-white">High Match</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  The Bures Band
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Folk-Rock / Blues / Americana</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Classic, warm blues-infused folk-rock and guitar work pairing easily with Khruangbin &amp; Frusciante.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sun-bures-band" aria-label="Tick The Bures Band" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#2A7B76] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#FDE8C8] border-[#F3A738] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#D65B4F] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">1:00 – 1:40 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#F3A738] text-[#3D1C17]">★ Very High Match</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Birdsnake
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Downtempo / Psychedelic Electronica</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Melbourne synth collective blending organic jams with psychedelic, dubby downtempo—Nightmares On Wax meets Khruangbin.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sun-birdsnake" aria-label="Tick Birdsnake" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#C97B16] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D8EEDB] border-[#3B7A47] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#3B7A47] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">2:00 – 2:30 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#3B7A47] text-white">Festival Break</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  The Meredith Gift
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Footrace w/ Gabriella Bartonova &amp; The Huxleys</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Iconic nude/costumed footrace down the amphitheatre hill hosted with Gabriella Bartonova &amp; The Huxleys.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sun-meredith-gift" aria-label="Tick The Meredith Gift" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#3B7A47] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#EFE0D3] border-[#5E231D]/25 shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#8C352B] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">2:30 – 3:00 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#5E231D]/15 text-[#5E231D]">Festival Finale</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Salmon Sisters (Special Guest MC: Zelda Moon)
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Cabaret / Comedy / Finale</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Theatrical closing variety/cabaret act with Special Guest MC Zelda Moon to wrap up the weekend.</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sun-salmon-sisters" aria-label="Tick Salmon Sisters (Special Guest MC: Zelda Moon)" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#5E231D]/45 text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article><article class="relative overflow-hidden rounded-2xl border-2 bg-[#D8EEDB] border-[#3B7A47] shadow-2xs  transition">
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 bg-[#3B7A47] shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">4:30 PM</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#3B7A47] text-white">Festival Break</span>
+                  
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ">
+                  Gates Close
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">Weekend Wrap-Up</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">Amphitheatre &amp; campground gates close—safe travels home from Meredith!</p>
+
+                
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button type="button" data-tick-id="sun-gates-close" aria-label="Tick Gates Close" aria-pressed="false" class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs bg-white/85 border-[#3B7A47] text-transparent hover:bg-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article></div></section></main>
+
+  <!-- Install / Add to Home Screen Guide Modal -->
+  <div id="installModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
+    <div class="bg-[#FDF6F0] border-2 border-[#5E231D] rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-[#5E231D] flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 64 64" class="w-10 h-10">
+              <polygon points="32,8 26,26 36,26" fill="#F3A738"></polygon>
+              <polygon points="43,11 32,27 42,30" fill="#D65B4F"></polygon>
+              <polygon points="52,19 37,29 46,35" fill="#5EA3C6"></polygon>
+              <polygon points="56,30 40,33 47,41" fill="#2A7B76"></polygon>
+              <polygon points="21,12 22,28 31,26" fill="#824F79"></polygon>
+              <path d="M14,42 C14,29 25,23 38,24 C47,25 53,33 52,43 L14,43 Z" fill="#6E332B"></path>
+              <path d="M15,38 L5,41 C4,41.5 4,43.5 5.5,43.5 L16,43 Z" fill="#4A1D17"></path>
+              <circle cx="16" cy="36" r="1.8" fill="#FDF6F0"></circle>
+              <rect x="10" y="43" width="44" height="3" rx="1.5" fill="#3B7A47"></rect>
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-display font-black text-lg text-[#5E231D]">Install Meredith 2026 App</h2>
+            <p class="text-xs text-[#6E443B]">Works 100% offline in the Amphitheatre</p>
+          </div>
+        </div>
+        <button id="closeInstallModalBtn" type="button" class="p-1.5 rounded-xl bg-[#EFE0D3] text-[#5E231D] font-bold">✕</button>
+      </div>
+
+      <!-- Native Chrome Install Prompt Button (shown automatically if browser supports beforeinstallprompt) -->
+      <div id="nativeInstallContainer" class="hidden">
+        <button id="triggerNativeInstallBtn" type="button" class="w-full py-3 rounded-xl bg-[#2A7B76] hover:bg-[#226460] text-white font-extrabold text-sm shadow-md flex items-center justify-center gap-2">
+          <span>Install Directly to Home Screen</span>
+        </button>
+      </div>
+
+      <div class="space-y-2.5 text-xs text-[#3D1C17] bg-[#F7E3D4]/70 p-3.5 rounded-2xl border border-[#5E231D]/15">
+        <p class="font-extrabold text-[#5E231D] uppercase tracking-wide text-[11px]">On Android (Chrome):</p>
+        <ol class="list-decimal list-inside space-y-1.5 leading-relaxed">
+          <li>Open this page in <strong>Google Chrome</strong>.</li>
+          <li>Tap the <strong>three-dot menu (⋮)</strong> in the top-right corner.</li>
+          <li>Tap <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>.</li>
+          <li>It will appear on your home screen with the <strong>Meredith Echidna icon</strong> and work without phone reception.</li>
+        </ol>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button id="saveOfflineHtmlBtn" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-[#EFE0D3] hover:bg-[#e5d1c0] text-[#5E231D] font-bold text-xs border border-[#5E231D]/20">
+          Download Standalone HTML File
+        </button>
+        <button id="doneInstallModalBtn" type="button" class="py-2.5 px-4 rounded-xl bg-[#5E231D] text-white font-bold text-xs">
+          Got It
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 1. DYNAMIC PWA MANIFEST & OFFLINE SERVICE WORKER SETUP
+     * Enables Android Chrome "Install App / Add to Home Screen" with custom Echidna icon
+     * and offline caching when mobile reception drops at Meredith.
+     */
+    (function setupPWA() {
+      // Inline SVG icon encoded for manifest
+      const echidnaSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="112" fill="#5E231D"/>
+        <polygon points="256,64 208,208 288,208" fill="#F3A738"/>
+        <polygon points="344,88 256,216 336,240" fill="#D65B4F"/>
+        <polygon points="416,152 296,232 368,280" fill="#5EA3C6"/>
+        <polygon points="448,240 320,264 376,328" fill="#2A7B76"/>
+        <polygon points="168,96 176,224 248,208" fill="#824F79"/>
+        <polygon points="112,160 152,248 216,216" fill="#5EA3C6"/>
+        <path d="M112,336 C112,232 200,184 304,192 C376,200 424,264 416,344 L112,344 Z" fill="#6E332B"/>
+        <path d="M120,304 L40,328 C32,332 32,348 44,348 L128,344 Z" fill="#4A1D17"/>
+        <circle cx="128" cy="288" r="14" fill="#FDF6F0"/>
+        <rect x="80" y="344" width="352" height="24" rx="12" fill="#3B7A47"/>
+      </svg>`;
+
+      const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(echidnaSvg);
+
+      // Set Apple Touch Icon dynamically
+      const appleLink = document.createElement('link');
+      appleLink.rel = 'apple-touch-icon';
+      appleLink.href = iconDataUrl;
+      document.head.appendChild(appleLink);
+
+      // Create Web App Manifest via Blob URL
+      const manifest = {
+        name: 'Meredith 2026 — Lineup & Live Planner',
+        short_name: 'Meredith 2026',
+        description: 'Personalized Meredith Music Festival 2026 timetable with live time indicator and offline checklist.',
+        start_url: window.location.href,
+        display: 'standalone',
+        background_color: '#F7E3D4',
+        theme_color: '#5E231D',
+        icons: [
+          {
+            src: iconDataUrl,
+            sizes: '192x192',
+            type: 'image/svg+xml',
+            purpose: 'any maskable'
+          },
+          {
+            src: iconDataUrl,
+            sizes: '512x512',
+            type: 'image/svg+xml',
+            purpose: 'any maskable'
+          }
+        ]
+      };
+
+      try {
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = manifestUrl;
+        document.head.appendChild(manifestLink);
+      } catch (e) {
+        console.warn('Manifest blob creation skipped:', e);
+      }
+
+      // Register inline Service Worker for offline caching
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
+        const swCode = `
+          const CACHE_NAME = 'meredith-2026-v1';
+          self.addEventListener('install', (event) => {
+            self.skipWaiting();
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => cache.addAll([self.location.href]).catch(() => {}))
+            );
+          });
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('fetch', (event) => {
+            event.respondWith(
+              caches.match(event.request).then((cached) => {
+                return cached || fetch(event.request).then((response) => {
+                  const copy = response.clone();
+                  caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+                  return response;
+                }).catch(() => cached);
+              })
+            );
+          });
+        `;
+        try {
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).then(() => {
+            document.getElementById('offlineBadge').classList.remove('hidden');
+          }).catch(() => {});
+        } catch (e) {}
+      }
+    })();
+
+    /**
+     * 2. COMPLETE MEREDITH 2026 SCHEDULE DATA (AEDT +11:00)
+     * Exact times, genres, color tiers, and personalized notes from user's profile.
+     * Note: Late-night post-midnight sets belong to the festival night before morning Silence Wedge.
+     */
+    const FESTIVAL_DAYS = [
+      {
+        id: 'fri',
+        title: 'Friday, 11 December',
+        subtitle: 'MC: Shorty • Interstitial Soundtrack: Claire Dickson, Afrodisiac',
+        items: [
+          {
+            id: 'fri-smoking',
+            timeLabel: '3:10 – 3:45 PM',
+            start: '2026-12-11T15:10:00+11:00',
+            end: '2026-12-11T15:45:00+11:00',
+            name: 'Smoking Ceremony',
+            genre: 'Cultural Ceremony',
+            tier: 'moderate',
+            badge: 'Cultural Opener',
+            note: 'Traditional opening ceremony in the Supernatural Amphitheatre.'
+          },
+          {
+            id: 'fri-welcome',
+            timeLabel: '3:45 – 3:55 PM',
+            start: '2026-12-11T15:45:00+11:00',
+            end: '2026-12-11T15:55:00+11:00',
+            name: 'Welcome to Country',
+            genre: 'Cultural Welcome',
+            tier: 'moderate',
+            badge: 'Cultural Opener',
+            note: 'Traditional Welcome to Country before Friday bands kick off.'
+          },
+          {
+            id: 'fri-media-puzzle',
+            timeLabel: '4:00 – 4:40 PM',
+            start: '2026-12-11T16:00:00+11:00',
+            end: '2026-12-11T16:40:00+11:00',
+            name: 'Media Puzzle',
+            genre: 'Egg Punk / Synthpunk',
+            tier: 'avoid',
+            badge: 'Do Not Go (Low–Mod)',
+            note: 'Quirky, lo-fi synth-punk; much rawer and scratchier than your YouTube rotation.'
+          },
+          {
+            id: 'fri-miles-nautu',
+            timeLabel: '5:00 – 5:40 PM',
+            start: '2026-12-11T17:00:00+11:00',
+            end: '2026-12-11T17:40:00+11:00',
+            name: 'Miles Nautu',
+            genre: 'Hip-Hop / Rap',
+            tier: 'moderate',
+            badge: 'Moderate',
+            note: 'Laid-back Australian hip-hop; fits an easy afternoon vibe.'
+          },
+          {
+            id: 'fri-ella-thompson',
+            timeLabel: '6:00 – 6:40 PM',
+            start: '2026-12-11T18:00:00+11:00',
+            end: '2026-12-11T18:40:00+11:00',
+            name: 'Ella Thompson',
+            genre: 'Classic & Contemporary Soul / R&B',
+            tier: 'high',
+            badge: 'High Match',
+            note: 'Warm, cinematic \'60s/\'70s-inspired soul with rich instrumentation—pairs naturally with Khruangbin & classic funk.'
+          },
+          {
+            id: 'fri-housekeeping',
+            timeLabel: '6:40 – 7:05 PM',
+            start: '2026-12-11T18:40:00+11:00',
+            end: '2026-12-11T19:05:00+11:00',
+            name: 'Housekeeping',
+            genre: 'Stage Announcements',
+            tier: 'break',
+            badge: 'Festival Break',
+            note: 'Sup\' announcements, safety updates, and stage changeover break.'
+          },
+          {
+            id: 'fri-spike-fuck',
+            timeLabel: '7:05 – 7:45 PM',
+            start: '2026-12-11T19:05:00+11:00',
+            end: '2026-12-11T19:45:00+11:00',
+            name: 'Spike Fuck',
+            genre: 'Post-Punk / New Wave',
+            tier: 'avoid',
+            badge: 'Do Not Go (Low)',
+            note: 'Bleak, confrontational post-punk/new wave; a stark departure from your upbeat, groove-driven history.'
+          },
+          {
+            id: 'fri-suzanne-ciani',
+            timeLabel: '8:05 – 8:50 PM',
+            start: '2026-12-11T20:05:00+11:00',
+            end: '2026-12-11T20:50:00+11:00',
+            name: 'Suzanne Ciani',
+            genre: 'Modular Synth / Ambient',
+            tier: 'moderate',
+            badge: 'Moderate',
+            note: 'Legendary analog synth pioneer; echoes Daft Punk\'s electronic roots, though ambient and beatless.'
+          },
+          {
+            id: 'fri-dijon',
+            timeLabel: '9:25 – 10:25 PM',
+            start: '2026-12-11T21:25:00+11:00',
+            end: '2026-12-11T22:25:00+11:00',
+            name: 'Dijon',
+            genre: 'Alt-R&B / Neo-Soul / Experimental Pop',
+            tier: 'high',
+            badge: 'High Match',
+            note: 'Raw, soulful, groove-centric vocals and live-band dynamics that align closely with your taste.'
+          },
+          {
+            id: 'fri-dandy-warhols',
+            timeLabel: '11:00 – 11:50 PM',
+            start: '2026-12-11T23:00:00+11:00',
+            end: '2026-12-11T23:50:00+11:00',
+            name: 'The Dandy Warhols',
+            genre: 'Alternative Rock / Psych Pop',
+            tier: 'high',
+            badge: 'High Match',
+            note: 'Hazy, groove-laden \'90s/2000s psych-rock hooks that sit nicely alongside RHCP and melodic rock.'
+          },
+          {
+            id: 'fri-fat-dog',
+            timeLabel: '12:20 – 1:05 AM',
+            start: '2026-12-12T00:20:00+11:00',
+            end: '2026-12-12T01:05:00+11:00',
+            name: 'Fat Dog',
+            genre: 'Dance-Punk / New Rave',
+            tier: 'high',
+            badge: 'Moderate–High',
+            note: 'Chaotic, high-energy rave-punk built for late-night crowds; matches your appetite for energetic dance tracks.'
+          },
+          {
+            id: 'fri-sophia-stel',
+            timeLabel: '1:20 – 2:00 AM',
+            start: '2026-12-12T01:20:00+11:00',
+            end: '2026-12-12T02:00:00+11:00',
+            name: 'Sophia Stel',
+            genre: 'Alt-Pop / Trip-Hop / Hyperpop',
+            tier: 'moderate',
+            badge: 'Moderate',
+            note: 'Blends trip-hop beats (adjacent to Nightmares On Wax) with modern hyperpop edges.'
+          },
+          {
+            id: 'fri-dj-love',
+            timeLabel: '2:10 – 2:55 AM',
+            start: '2026-12-12T02:10:00+11:00',
+            end: '2026-12-12T02:55:00+11:00',
+            name: 'DJ Love',
+            genre: 'Hard House / Club',
+            tier: 'moderate',
+            badge: 'Moderate',
+            note: 'Fast, high-octane hard house; shares DNA with your dance/house listens turned up for 2 AM.'
+          },
+          {
+            id: 'fri-emelyne',
+            timeLabel: '3:00 – 4:00 AM',
+            start: '2026-12-12T03:00:00+11:00',
+            end: '2026-12-12T04:00:00+11:00',
+            name: 'Emelyne',
+            genre: 'Bass / Funk / Groove / Electronic',
+            tier: 'high',
+            badge: 'High Match',
+            note: 'Melbourne selector known for deep, funky, bass-heavy sets bridging soul, groove, and club music.'
+          },
+          {
+            id: 'fri-silence-wedge',
+            timeLabel: '4:00 – 10:00 AM',
+            start: '2026-12-12T04:00:00+11:00',
+            end: '2026-12-12T10:00:00+11:00',
+            name: 'Silence Wedge',
+            genre: 'Overnight Quiet Hours',
+            tier: 'break',
+            badge: 'Festival Break',
+            note: 'Amphitheatre sound curfew for sleeping and recharging at camp.'
+          }
+        ]
+      },
+      {
+        id: 'sat',
+        title: 'Saturday, 12 December',
+        subtitle: 'MC: Shorty, Uncle Barry • Interstitial: Charlie Miller, Bridget Small, DJ Sure',
+        items: [
+          {
+            id: 'sat-brass-band',
+            timeLabel: '10:00 – 10:40 AM',
+            start: '2026-12-12T10:00:00+11:00',
+            end: '2026-12-12T10:40:00+11:00',
+            name: 'City of Ballarat Municipal Brass Band',
+            genre: 'Brass Band',
+            tier: 'moderate',
+            badge: 'Festival Tradition',
+            note: 'Classic Meredith Saturday morning brass wake-up call.'
+          },
+          {
+            id: 'sat-blue-comms',
+            timeLabel: '11:00 – 11:40 AM',
+            start: '2026-12-12T11:00:00+11:00',
+            end: '2026-12-12T11:40:00+11:00',
+            name: 'Blue Communications',
+            genre: 'Indie Rock / Jangle Pop',
+            tier: 'moderate',
+            badge: 'Moderate',
+            note: 'Sun-soaked Melbourne guitar pop/rock with scruffy edges; solid morning guitar music.'
+          },
+          {
+            id: 'sat-tara-clerkin',
+            timeLabel: '12:00 – 12:40 PM',
+            start: '2026-12-12T12:00:00+11:00',
+            end: '2026-12-12T12:40:00+11:00',
+            name: 'Tara Clerkin Trio',
+            genre: 'Jazz-Rock / Trip-Hop / Avant-Folk',
+            tier: 'high',
+            badge: 'High Match',
+            note: 'Dubby, head-nodding trip-hop and jazz-rock; easy recommendation given Nightmares On Wax & Khruangbin.'
+          },
+          {
+            id: 'sat-docker-river',
+            timeLabel: '1:00 – 1:40 PM',
+            start: '2026-12-12T13:00:00+11:00',
+            end: '2026-12-12T13:40:00+11:00',
+            name: 'Docker River Band',
+            genre: 'Desert Reggae / Rock / Soul',
+            tier: 'high',
+            badge: 'High Match',
+            note: 'Upbeat Central Australian desert reggae and soul with dreamy guitar & bass grooves.'
+          },
+          {
+            id: 'sat-twisted-teens',
+            timeLabel: '2:00 – 2:40 PM',
+            start: '2026-12-12T14:00:00+11:00',
+            end: '2026-12-12T14:40:00+11:00',
+            name: 'Twisted Teens',
+            genre: 'Garage Punk / Slacker Rock',
+            tier: 'avoid',
+            badge: 'Do Not Go (Low–Mod)',
+            note: 'Scuzzy New Orleans garage-punk; energetic afternoon set, though less groovy than your usual picks.'
+          },
+          {
+            id: 'sat-killing-heidi',
+            timeLabel: '3:00 – 3:40 PM',
+            start: '2026-12-12T15:00:00+11:00',
+            end: '2026-12-12T15:40:00+11:00',
+            name: 'Killing Heidi',
+            genre: 'Australian Alt-Rock / Pop-Rock',
+            tier: 'high',
+            badge: 'Moderate–High',
+            note: 'Nostalgic late-\'90s/2000s Aussie alt-rock anthems; fits the same era as All-American Rejects & RHCP.'
+          },
+          {
+            id: 'sat-housekeeping-1',
+            timeLabel: '3:40 – 4:10 PM',
+            start: '2026-12-12T15:40:00+11:00',
+            end: '2026-12-12T16:10:00+11:00',
+            name: 'Housekeeping',
+            genre: 'Stage Announcements',
+            tier: 'break',
+            badge: 'Festival Break',
+            note: 'Afternoon Sup\' notices, drink water reminder, and stage reset.'
+          },
+          {
+            id: 'sat-d-train',
+            timeLabel: '4:10 – 5:00 PM',
+            start: '2026-12-12T16:10:00+11:00',
+            end: '2026-12-12T17:00:00+11:00',
+            name: 'D Train & Mondo Freaks',
+            genre: 'Post-Disco / Boogie / Funk',
+            tier: 'very-high',
+            badge: '★ Very High Match',
+            note: 'Classic \'80s boogie/funk and disco edits; tailor-made for fans of Daft Punk, Michael Jackson & Boney M.'
+          },
+          {
+            id: 'sat-jorg-kuning',
+            timeLabel: '5:20 – 6:20 PM',
+            start: '2026-12-12T17:20:00+11:00',
+            end: '2026-12-12T18:20:00+11:00',
+            name: 'Jorg Kuning',
+            genre: 'Electro / IDM / Dubby House',
+            tier: 'high',
+            badge: 'Moderate–High',
+            note: 'Playful, bass-heavy UK electro and house with intricate synth work nodding to Daft Punk\'s electronic side.'
+          },
+          {
+            id: 'sat-show-me-body',
+            timeLabel: '6:40 – 7:20 PM',
+            start: '2026-12-12T18:40:00+11:00',
+            end: '2026-12-12T19:20:00+11:00',
+            name: 'Show Me The Body',
+            genre: 'Hardcore Punk / Noise Rock',
+            tier: 'avoid',
+            badge: 'Do Not Go (Low)',
+            note: 'Aggressive, banjo-driven NYC hardcore; much harsher and less melodic than your rotation.'
+          },
+          {
+            id: 'sat-housekeeping-2',
+            timeLabel: '7:20 – 7:50 PM',
+            start: '2026-12-12T19:20:00+11:00',
+            end: '2026-12-12T19:50:00+11:00',
+            name: 'Housekeeping',
+            genre: 'Stage Announcements',
+            tier: 'break',
+            badge: 'Festival Break',
+            note: 'Evening Sup\' housekeeping & dinner/layer-up break before headline sets.'
+          },
+          {
+            id: 'sat-hiatus-kaiyote',
+            timeLabel: '7:50 – 8:40 PM',
+            start: '2026-12-12T19:50:00+11:00',
+            end: '2026-12-12T20:40:00+11:00',
+            name: 'Hiatus Kaiyote',
+            genre: 'Future Soul / Neo-Soul / Jazz-Funk',
+            tier: 'very-high',
+            badge: '★ Very High Match',
+            note: 'Melbourne\'s premier polyrhythmic neo-soul/funk outfit; an immediate standout match for intricate groove.'
+          },
+          {
+            id: 'sat-eddy-current',
+            timeLabel: '9:05 – 10:05 PM',
+            start: '2026-12-12T21:05:00+11:00',
+            end: '2026-12-12T22:05:00+11:00',
+            name: 'Eddy Current Suppression Ring',
+            genre: 'Garage Rock / Punk Rock',
+            tier: 'high',
+            badge: 'Moderate–High',
+            note: 'Iconic Melbourne garage-rock; rawer than RHCP, driven by infectious, minimalist basslines and riffs.'
+          },
+          {
+            id: 'sat-underscores',
+            timeLabel: '10:30 – 11:30 PM',
+            start: '2026-12-12T22:30:00+11:00',
+            end: '2026-12-12T23:30:00+11:00',
+            name: 'underscores',
+            genre: 'Hyperpop / Electronic / Dubstep',
+            tier: 'avoid',
+            badge: 'Do Not Go (Low–Mod)',
+            note: 'Genre-mashing hyperpop with dubstep flashes; fun spectacle, though quite maximalist and jarring.'
+          },
+          {
+            id: 'sat-fcukers',
+            timeLabel: '12:00 – 1:00 AM',
+            start: '2026-12-13T00:00:00+11:00',
+            end: '2026-12-13T01:00:00+11:00',
+            name: 'Fcukers',
+            genre: 'Electro-Pop / Indie Dance / UK Garage',
+            tier: 'very-high',
+            badge: '★ Very High Match',
+            note: 'Sleek, infectious indie-dance & club grooves sitting right in The Knocks, SOFI TUKKER & Daft Punk wheelhouse.'
+          },
+          {
+            id: 'sat-sky-show',
+            timeLabel: '1:18 – 1:30 AM',
+            start: '2026-12-13T01:18:00+11:00',
+            end: '2026-12-13T01:30:00+11:00',
+            name: 'Meredith Sky Show',
+            genre: 'Fireworks & Sky Display',
+            tier: 'break',
+            badge: 'Festival Break',
+            note: 'Iconic midnight-plus pyrotechnic & sky show over the Supernatural Amphitheatre.'
+          },
+          {
+            id: 'sat-dj-seinfeld',
+            timeLabel: '1:30 – 3:00 AM',
+            start: '2026-12-13T01:30:00+11:00',
+            end: '2026-12-13T03:00:00+11:00',
+            name: 'DJ Seinfeld',
+            genre: 'Lo-Fi House / Melodic Electronic',
+            tier: 'high',
+            badge: 'High Match',
+            note: 'Emotional, groove-driven house bridging chill downtempo textures with peak-time dancefloor energy.'
+          },
+          {
+            id: 'sat-yikes',
+            timeLabel: '3:00 – 5:00 AM',
+            start: '2026-12-13T03:00:00+11:00',
+            end: '2026-12-13T05:00:00+11:00',
+            name: 'Yikes',
+            genre: 'Deep / Broken Beat / Percussive House',
+            tier: 'high',
+            badge: 'High Match',
+            note: 'Eclectic, percussive, rhythm-focused selections keeping the funk and groove alive into early morning.'
+          },
+          {
+            id: 'sat-marcellus-pittman',
+            timeLabel: '5:00 – 7:00 AM',
+            start: '2026-12-13T05:00:00+11:00',
+            end: '2026-12-13T07:00:00+11:00',
+            name: 'Marcellus Pittman',
+            genre: 'Detroit House / Disco / Funk',
+            tier: 'very-high',
+            badge: '★ Very High Match',
+            note: 'Legendary Detroit selector spinning deep, soulful house, disco, and funk—ideal sunrise music for your taste.'
+          }
+        ]
+      },
+      {
+        id: 'sun',
+        title: 'Sunday, 13 December',
+        subtitle: 'Special Guest MC: Zelda Moon • Interstitial Soundtrack: Greg Sher',
+        items: [
+          {
+            id: 'sun-silence-wedge',
+            timeLabel: '7:00 – 9:00 AM',
+            start: '2026-12-13T07:00:00+11:00',
+            end: '2026-12-13T09:00:00+11:00',
+            name: 'Silence Wedge',
+            genre: 'Morning Quiet Hours',
+            tier: 'break',
+            badge: 'Festival Break',
+            note: 'Two-hour Sunday morning quiet break in the amphitheatre after Marcellus Pittman\'s sunrise set.'
+          },
+          {
+            id: 'sun-tai-chi',
+            timeLabel: '9:00 – 9:40 AM',
+            start: '2026-12-13T09:00:00+11:00',
+            end: '2026-12-13T09:40:00+11:00',
+            name: 'Master Song Tai Chi',
+            genre: 'Wellness / Stretch Session',
+            tier: 'break',
+            badge: 'Festival Break',
+            note: 'Gentle Sunday morning stretch & movement session on the amphitheatre lawn.'
+          },
+          {
+            id: 'sun-nu',
+            timeLabel: '10:00 – 10:40 AM',
+            start: '2026-12-13T10:00:00+11:00',
+            end: '2026-12-13T10:40:00+11:00',
+            name: 'Nū',
+            genre: 'Experimental Electronic / Ambient',
+            tier: 'avoid',
+            badge: 'Do Not Go (Low–Mod)',
+            note: 'Avant-garde, beatless electronic textures; very abstract for Sunday morning.'
+          },
+          {
+            id: 'sun-hana-stretton',
+            timeLabel: '11:00 – 11:40 AM',
+            start: '2026-12-13T11:00:00+11:00',
+            end: '2026-12-13T11:40:00+11:00',
+            name: 'Hana Stretton',
+            genre: 'Ambient Folk / Lo-Fi',
+            tier: 'avoid',
+            badge: 'Do Not Go (Low–Mod)',
+            note: 'Quiet, minimalist acoustic guitar and field recordings; much sparser than your usual tracks.'
+          },
+          {
+            id: 'sun-bures-band',
+            timeLabel: '12:00 – 12:40 PM',
+            start: '2026-12-13T12:00:00+11:00',
+            end: '2026-12-13T12:40:00+11:00',
+            name: 'The Bures Band',
+            genre: 'Folk-Rock / Blues / Americana',
+            tier: 'high',
+            badge: 'High Match',
+            note: 'Classic, warm blues-infused folk-rock and guitar work pairing easily with Khruangbin & Frusciante.'
+          },
+          {
+            id: 'sun-birdsnake',
+            timeLabel: '1:00 – 1:40 PM',
+            start: '2026-12-13T13:00:00+11:00',
+            end: '2026-12-13T13:40:00+11:00',
+            name: 'Birdsnake',
+            genre: 'Downtempo / Psychedelic Electronica',
+            tier: 'very-high',
+            badge: '★ Very High Match',
+            note: 'Melbourne synth collective blending organic jams with psychedelic, dubby downtempo—Nightmares On Wax meets Khruangbin.'
+          },
+          {
+            id: 'sun-meredith-gift',
+            timeLabel: '2:00 – 2:30 PM',
+            start: '2026-12-13T14:00:00+11:00',
+            end: '2026-12-13T14:30:00+11:00',
+            name: 'The Meredith Gift',
+            genre: 'Footrace w/ Gabriella Bartonova & The Huxleys',
+            tier: 'break',
+            badge: 'Festival Break',
+            note: 'Iconic nude/costumed footrace down the amphitheatre hill hosted with Gabriella Bartonova & The Huxleys.'
+          },
+          {
+            id: 'sun-salmon-sisters',
+            timeLabel: '2:30 – 3:00 PM',
+            start: '2026-12-13T14:30:00+11:00',
+            end: '2026-12-13T15:00:00+11:00',
+            name: 'Salmon Sisters (Special Guest MC: Zelda Moon)',
+            genre: 'Cabaret / Comedy / Finale',
+            tier: 'moderate',
+            badge: 'Festival Finale',
+            note: 'Theatrical closing variety/cabaret act with Special Guest MC Zelda Moon to wrap up the weekend.'
+          },
+          {
+            id: 'sun-gates-close',
+            timeLabel: '4:30 PM',
+            start: '2026-12-13T16:30:00+11:00',
+            end: '2026-12-13T17:00:00+11:00',
+            name: 'Gates Close',
+            genre: 'Weekend Wrap-Up',
+            tier: 'break',
+            badge: 'Festival Break',
+            note: 'Amphitheatre & campground gates close—safe travels home from Meredith!'
+          }
+        ]
+      }
+    ];
+
+    /**
+     * 3. APPLICATION STATE & PERSISTENCE
+     */
+    const STORAGE_KEY = 'meredith_2026_ticked_ids_v1';
+    let tickedIds = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (Array.isArray(saved)) tickedIds = new Set(saved);
+    } catch (e) {}
+
+    let activeDay = 'all';
+    let activeFilter = 'all';
+    let simTimestampMs = null; // null = use real live system clock
+    let deferredInstallPrompt = null;
+
+    // Festival bounds for the simulator slider (Fri Dec 11 14:30 AEDT -> Sun Dec 13 17:30 AEDT = 51 hours = 3060 mins)
+    const SIM_ORIGIN_MS = new Date('2026-12-11T14:30:00+11:00').getTime();
+    const SIM_END_MS = new Date('2026-12-13T17:30:00+11:00').getTime();
+    const SIM_TOTAL_MINS = Math.round((SIM_END_MS - SIM_ORIGIN_MS) / 60000);
+    document.getElementById('simSlider').max = String(SIM_TOTAL_MINS);
+
+    function saveTicks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(tickedIds)));
+      } catch (e) {}
+      updateTickCounters();
+    }
+
+    function updateTickCounters() {
+      const count = tickedIds.size;
+      document.getElementById('tickedCountBadge').textContent = String(count);
+    }
+
+    function getCurrentReferenceTimeMs() {
+      return simTimestampMs !== null ? simTimestampMs : Date.now();
+    }
+
+    /**
+     * Format timestamp in Australia/Melbourne (AEDT) so it displays accurate festival local time
+     * regardless of the user's device timezone setting.
+     */
+    function formatMelbourneClock(ms) {
+      const date = new Date(ms);
+      try {
+        const parts = new Intl.DateTimeFormat('en-AU', {
+          timeZone: 'Australia/Melbourne',
+          weekday: 'short',
+          day: 'numeric',
+          month: 'short',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true
+        }).formatToParts(date);
+        const map = {};
+        parts.forEach(p => { map[p.type] = p.value; });
+        return `${map.weekday} ${map.day} ${map.month}, ${map.hour}:${map.minute} ${map.dayPeriod?.toUpperCase() || ''}`;
+      } catch (e) {
+        return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+    }
+
+    function formatShortTime(ms) {
+      const date = new Date(ms);
+      try {
+        return new Intl.DateTimeFormat('en-AU', {
+          timeZone: 'Australia/Melbourne',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true
+        }).format(date).toUpperCase();
+      } catch (e) {
+        return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+    }
+
+    /**
+     * 4. COLOR STYLING HELPERS FOR CARDS
+     */
+    function getCardTheme(tier) {
+      switch (tier) {
+        case 'very-high':
+          return {
+            card: 'bg-[#FDE8C8] border-[#F3A738]',
+            accentBar: 'bg-[#D65B4F]',
+            badge: 'bg-[#F3A738] text-[#3D1C17]',
+            tickBorder: 'border-[#C97B16]',
+            tickChecked: 'bg-[#D65B4F] border-[#D65B4F] text-white'
+          };
+        case 'high':
+          return {
+            card: 'bg-[#D5ECEA] border-[#2A7B76]',
+            accentBar: 'bg-[#2A7B76]',
+            badge: 'bg-[#2A7B76] text-white',
+            tickBorder: 'border-[#2A7B76]',
+            tickChecked: 'bg-[#2A7B76] border-[#2A7B76] text-white'
+          };
+        case 'avoid':
+          return {
+            card: 'bg-[#FADBD8] border-[#C93B3B]',
+            accentBar: 'bg-[#C93B3B]',
+            badge: 'bg-[#C93B3B] text-white',
+            tickBorder: 'border-[#C93B3B]',
+            tickChecked: 'bg-[#C93B3B] border-[#C93B3B] text-white'
+          };
+        case 'break':
+          return {
+            card: 'bg-[#D8EEDB] border-[#3B7A47]',
+            accentBar: 'bg-[#3B7A47]',
+            badge: 'bg-[#3B7A47] text-white',
+            tickBorder: 'border-[#3B7A47]',
+            tickChecked: 'bg-[#3B7A47] border-[#3B7A47] text-white'
+          };
+        default: // moderate / tradition / opener
+          return {
+            card: 'bg-[#EFE0D3] border-[#5E231D]/25',
+            accentBar: 'bg-[#8C352B]',
+            badge: 'bg-[#5E231D]/15 text-[#5E231D]',
+            tickBorder: 'border-[#5E231D]/45',
+            tickChecked: 'bg-[#5E231D] border-[#5E231D] text-white'
+          };
+      }
+    }
+
+    /**
+     * 5. RENDER SCHEDULE WITH REAL-TIME "NOW" LINE INJECTION
+     */
+    function buildNowLineElement(nowMs, contextLabel) {
+      const div = document.createElement('div');
+      div.id = 'activeNowLine';
+      div.className = 'relative my-2.5 flex items-center gap-2 select-none';
+      div.innerHTML = `
+        <div class="flex items-center gap-1.5 bg-[#D63B2F] text-white px-2.5 py-1 rounded-full shadow-md shrink-0 z-10">
+          <span class="w-2 h-2 rounded-full bg-white now-dot"></span>
+          <span class="text-[11px] font-black tracking-wide uppercase">NOW • ${formatShortTime(nowMs)}</span>
+        </div>
+        <div class="h-[3px] flex-1 bg-gradient-to-r from-[#D63B2F] via-[#D63B2F] to-[#D63B2F]/30 rounded-full shadow-xs"></div>
+        ${contextLabel ? `<span class="text-[10px] font-extrabold text-[#D63B2F] bg-[#FDF6F0] px-2 py-0.5 rounded-full border border-[#D63B2F]/30 shrink-0">${contextLabel}</span>` : ''}
+      `;
+      return div;
+    }
+
+    function renderSchedule() {
+      const container = document.getElementById('scheduleContainer');
+      container.innerHTML = '';
+
+      const nowMs = getCurrentReferenceTimeMs();
+      let nowLinePlaced = false;
+
+      // Update top clock display
+      document.getElementById('clockReadout').textContent = formatMelbourneClock(nowMs);
+      const clockLabel = document.getElementById('clockModeLabel');
+      const liveDot = document.getElementById('liveDot');
+      if (simTimestampMs !== null) {
+        clockLabel.textContent = 'Simulated Time:';
+        clockLabel.classList.add('text-[#D65B4F]');
+        liveDot.className = 'w-2.5 h-2.5 rounded-full bg-[#D65B4F] now-dot shrink-0';
+      } else {
+        clockLabel.textContent = 'Live Melbourne Time:';
+        clockLabel.classList.remove('text-[#D65B4F]');
+        liveDot.className = 'w-2.5 h-2.5 rounded-full bg-[#3B7A47] shrink-0';
+      }
+
+      const daysToRender = FESTIVAL_DAYS.filter(d => activeDay === 'all' || d.id === activeDay);
+
+      daysToRender.forEach(day => {
+        // Filter items inside this day
+        const filteredItems = day.items.filter(item => {
+          if (activeFilter === 'ticked') return tickedIds.has(item.id);
+          if (activeFilter === 'mustsee') return item.tier === 'very-high' || item.tier === 'high';
+          if (activeFilter === 'breaks') return item.tier === 'break';
+          return true;
+        });
+
+        // Determine day time span for placing NOW line cleanly even if filtered
+        const dayFirstStart = new Date(day.items[0].start).getTime();
+        const dayLastEnd = new Date(day.items[day.items.length - 1].end).getTime();
+        const isNowInThisDay = !nowLinePlaced && nowMs >= (dayFirstStart - 3600000) && nowMs <= dayLastEnd;
+
+        const daySection = document.createElement('section');
+        daySection.className = 'space-y-2.5';
+
+        // Day Header Card
+        const headerEl = document.createElement('div');
+        headerEl.className = 'bg-[#5E231D] text-[#FDF6F0] rounded-2xl px-4 py-3 shadow-sm';
+        headerEl.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display font-black text-lg sm:text-xl tracking-tight">${day.title}</h2>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/15 text-[#F3A738]">${filteredItems.length} shown</span>
+          </div>
+          <p class="text-[11px] text-[#F7E3D4]/85 mt-0.5">${day.subtitle}</p>
+        `;
+        daySection.appendChild(headerEl);
+
+        if (filteredItems.length === 0) {
+          if (isNowInThisDay) {
+            daySection.appendChild(buildNowLineElement(nowMs, 'Active Window'));
+            nowLinePlaced = true;
+          }
+          const emptyMsg = document.createElement('div');
+          emptyMsg.className = 'bg-[#FDF6F0] border border-[#5E231D]/15 rounded-2xl p-5 text-center text-xs text-[#6E443B]';
+          emptyMsg.textContent = 'No items match the current filter on this day.';
+          daySection.appendChild(emptyMsg);
+          container.appendChild(daySection);
+          return;
+        }
+
+        const listEl = document.createElement('div');
+        listEl.className = 'space-y-2';
+
+        filteredItems.forEach((item, idx) => {
+          const itemStartMs = new Date(item.start).getTime();
+          const itemEndMs = new Date(item.end).getTime();
+          const prevItem = idx > 0 ? filteredItems[idx - 1] : null;
+          const prevEndMs = prevItem ? new Date(prevItem.end).getTime() : (dayFirstStart - 3600000);
+
+          // Case A: NOW falls in the changeover gap right BEFORE this set
+          if (!nowLinePlaced && nowMs >= prevEndMs && nowMs < itemStartMs && isNowInThisDay) {
+            listEl.appendChild(buildNowLineElement(nowMs, 'Changeover / Up Next'));
+            nowLinePlaced = true;
+          }
+
+          const isLiveNow = nowMs >= itemStartMs && nowMs < itemEndMs;
+          const isPast = nowMs >= itemEndMs;
+          const isTicked = tickedIds.has(item.id);
+          const theme = getCardTheme(item.tier);
+
+          // Calculate progress percentage if set is currently live
+          let progressPct = 0;
+          if (isLiveNow && itemEndMs > itemStartMs) {
+            progressPct = Math.min(100, Math.max(0, Math.round(((nowMs - itemStartMs) / (itemEndMs - itemStartMs)) * 100)));
+          }
+
+          const card = document.createElement('article');
+          card.className = `relative overflow-hidden rounded-2xl border-2 ${theme.card} ${
+            isLiveNow ? 'ring-2 ring-[#D63B2F] shadow-md' : 'shadow-2xs'
+          } ${isPast && !isLiveNow ? 'is-past' : ''} transition`;
+
+          card.innerHTML = `
+            <div class="flex items-stretch">
+              <!-- Left Color Accent Strip -->
+              <div class="w-1.5 ${theme.accentBar} shrink-0"></div>
+
+              <!-- Main Content -->
+              <div class="flex-1 p-3 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-xs font-extrabold text-[#5E231D] tabular-nums">${item.timeLabel}</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${theme.badge}">${item.badge}</span>
+                  ${isLiveNow ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#D63B2F] text-white uppercase tracking-wider flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-white now-dot"></span>ON STAGE NOW</span>` : ''}
+                </div>
+
+                <h3 class="font-display font-black text-base sm:text-lg text-[#3D1C17] leading-snug ${isTicked ? 'underline decoration-[#5E231D]/40 decoration-2' : ''}">
+                  ${item.name}
+                </h3>
+                <p class="text-[11px] font-bold text-[#6E443B] mt-0.5">${item.genre}</p>
+                <p class="text-xs text-[#3D1C17]/90 mt-1.5 leading-relaxed">${item.note}</p>
+
+                ${isLiveNow ? `
+                  <div class="mt-2.5 pt-2 border-t border-[#D63B2F]/25">
+                    <div class="flex items-center justify-between text-[10px] font-extrabold text-[#D63B2F] mb-1">
+                      <span>LIVE SET PROGRESS</span>
+                      <span>${progressPct}% elapsed</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-white/70 rounded-full overflow-hidden">
+                      <div class="h-full bg-[#D63B2F] rounded-full transition-all duration-500" style="width: ${progressPct}%"></div>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- Large Thumb-Friendly Tick Box Column -->
+              <div class="flex items-center pr-3 pl-1 shrink-0">
+                <button
+                  type="button"
+                  data-tick-id="${item.id}"
+                  aria-label="Tick ${item.name}"
+                  aria-pressed="${isTicked}"
+                  class="tick-btn w-11 h-11 rounded-2xl border-2 flex items-center justify-center shadow-xs ${
+                    isTicked ? theme.tickChecked : `bg-white/85 ${theme.tickBorder} text-transparent hover:bg-white`
+                  }"
+                >
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          `;
+
+          listEl.appendChild(card);
+
+          // Case B: NOW is currently inside this active set — render glowing NOW indicator directly beneath it
+          if (!nowLinePlaced && isLiveNow) {
+            listEl.appendChild(buildNowLineElement(nowMs, `${item.name} Live`));
+            nowLinePlaced = true;
+          }
+        });
+
+        // Case C: NOW is after the last shown item on this day (and before next day)
+        if (!nowLinePlaced && isNowInThisDay) {
+          listEl.appendChild(buildNowLineElement(nowMs, 'After Listed Sets'));
+          nowLinePlaced = true;
+        }
+
+        daySection.appendChild(listEl);
+        container.appendChild(daySection);
+      });
+
+      // Toggle "Jump to NOW" button visibility depending on whether NOW line is on screen
+      const jumpBtn = document.getElementById('jumpToNowBtn');
+      if (nowLinePlaced) {
+        jumpBtn.classList.remove('hidden');
+      } else {
+        jumpBtn.classList.add('hidden');
+      }
+    }
+
+    /**
+     * 6. EVENT LISTENERS & INTERACTIONS
+     */
+    // Tick button delegation
+    document.getElementById('scheduleContainer').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-tick-id]');
+      if (!btn) return;
+      const id = btn.getAttribute('data-tick-id');
+      if (tickedIds.has(id)) {
+        tickedIds.delete(id);
+      } else {
+        tickedIds.add(id);
+      }
+      saveTicks();
+      renderSchedule();
+    });
+
+    // Day tab switching
+    document.querySelectorAll('.day-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeDay = btn.getAttribute('data-day');
+        document.querySelectorAll('.day-tab').forEach(b => {
+          const isSelected = b === btn;
+          b.className = isSelected
+            ? 'day-tab py-1.5 rounded-lg text-xs font-extrabold bg-[#5E231D] text-[#FDF6F0] shadow-sm transition'
+            : 'day-tab py-1.5 rounded-lg text-xs font-bold text-[#5E231D] hover:bg-white/50 transition';
+        });
+        renderSchedule();
+      });
+    });
+
+    // Filter pill switching
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.filter-pill').forEach(b => {
+          const isSelected = b === btn;
+          if (isSelected) {
+            b.className = 'filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#5E231D] text-white transition flex items-center gap-1.5';
+          } else {
+            b.className = 'filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#FDF6F0] text-[#5E231D] border border-[#5E231D]/25 transition flex items-center gap-1.5';
+          }
+        });
+        renderSchedule();
+      });
+    });
+
+    // Time Simulator toggles & scrubbing
+    const simControls = document.getElementById('simControls');
+    const simDaySelect = document.getElementById('simDaySelect');
+    const simSlider = document.getElementById('simSlider');
+
+    function toggleSimControls() {
+      simControls.classList.toggle('hidden');
+    }
+    document.getElementById('simToggleBtn').addEventListener('click', toggleSimControls);
+    document.getElementById('expandSimBtn').addEventListener('click', toggleSimControls);
+
+    simDaySelect.addEventListener('change', () => {
+      const val = simDaySelect.value;
+      if (val === 'live') {
+        simTimestampMs = null;
+      } else {
+        simTimestampMs = new Date(val).getTime();
+        const offsetMins = Math.max(0, Math.min(SIM_TOTAL_MINS, Math.round((simTimestampMs - SIM_ORIGIN_MS) / 60000)));
+        simSlider.value = String(offsetMins);
+      }
+      renderSchedule();
+      scrollToNowLine();
+    });
+
+    simSlider.addEventListener('input', () => {
+      const mins = parseInt(simSlider.value, 10) || 0;
+      simTimestampMs = SIM_ORIGIN_MS + mins * 60000;
+      renderSchedule();
+    });
+
+    document.getElementById('resetLiveClockBtn').addEventListener('click', () => {
+      simTimestampMs = null;
+      simDaySelect.value = 'live';
+      renderSchedule();
+    });
+
+    function scrollToNowLine() {
+      const line = document.getElementById('activeNowLine');
+      if (line) {
+        line.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+    document.getElementById('jumpToNowBtn').addEventListener('click', scrollToNowLine);
+
+    // Install Modal Controls & Native Android Chrome Prompt
+    const installModal = document.getElementById('installModal');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById('nativeInstallContainer').classList.remove('hidden');
+    });
+
+    document.getElementById('triggerNativeInstallBtn').addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installModal.classList.add('hidden');
+    });
+
+    document.getElementById('installHelpBtn').addEventListener('click', () => {
+      installModal.classList.remove('hidden');
+    });
+    document.getElementById('closeInstallModalBtn').addEventListener('click', () => {
+      installModal.classList.add('hidden');
+    });
+    document.getElementById('doneInstallModalBtn').addEventListener('click', () => {
+      installModal.classList.add('hidden');
+    });
+
+    // Download standalone offline HTML copy if user wants local file backup
+    document.getElementById('saveOfflineHtmlBtn').addEventListener('click', () => {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Meredith_2026_Live_Planner.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    });
+
+    // Initial render & real-time 15-second clock loop
+    updateTickCounters();
+    renderSchedule();
+    setInterval(() => {
+      if (simTimestampMs === null) {
+        renderSchedule();
+      }
+    }, 15000);
+  </script>
+
+</body></html>
