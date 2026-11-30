@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-title" content="Meredith 2026" />
   <title>Meredith 2026 — Sup' Planner</title>
 
-  <!-- Inline SVG Meredith Echidna Favicon & Apple Touch Icon -->
-  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23231A16'/%3E%3Cpolygon points='32,8 26,26 36,26' fill='%23F4A623'/%3E%3Cpolygon points='43,11 32,27 42,30' fill='%23A8382B'/%3E%3Cpolygon points='52,19 37,29 46,35' fill='%233B82A6'/%3E%3Cpolygon points='56,30 40,33 47,41' fill='%232B7A78'/%3E%3Cpolygon points='21,12 22,28 31,26' fill='%238A5A8C'/%3E%3Cpath d='M14,43 C14,30 25,24 38,25 C47,26 53,34 52,44 L14,44 Z' fill='%23B84233'/%3E%3Cpath d='M15,39 L5,42 C4,42.5 4,44.5 5.5,44.5 L16,44 Z' fill='%2318110E'/%3E%3Ccircle cx='16' cy='37' r='1.8' fill='%23F6EFE2'/%3E%3Crect x='10' y='44' width='44' height='3' rx='1.5' fill='%234D7C4B'/%3E%3C/svg%3E" />
-  <link id="appleTouchIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23231A16'/%3E%3Cpolygon points='32,8 26,26 36,26' fill='%23F4A623'/%3E%3Cpolygon points='43,11 32,27 42,30' fill='%23A8382B'/%3E%3Cpolygon points='52,19 37,29 46,35' fill='%233B82A6'/%3E%3Cpolygon points='56,30 40,33 47,41' fill='%232B7A78'/%3E%3Cpolygon points='21,12 22,28 31,26' fill='%238A5A8C'/%3E%3Cpath d='M14,43 C14,30 25,24 38,25 C47,26 53,34 52,44 L14,44 Z' fill='%23B84233'/%3E%3Cpath d='M15,39 L5,42 C4,42.5 4,44.5 5.5,44.5 L16,44 Z' fill='%2318110E'/%3E%3Ccircle cx='16' cy='37' r='1.8' fill='%23F6EFE2'/%3E%3Crect x='10' y='44' width='44' height='3' rx='1.5' fill='%234D7C4B'/%3E%3C/svg%3E" />
+  <!-- Inline SVG Meredith Echidna Favicon & Apple Touch Icon (Upgraded to High-Res PNG on Load) -->
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F6EFE2'/%3E%3Cpolygon points='32,8 26,26 36,26' fill='%23F4A623'/%3E%3Cpolygon points='43,11 32,27 42,30' fill='%23A8382B'/%3E%3Cpolygon points='52,19 37,29 46,35' fill='%233B82A6'/%3E%3Cpolygon points='56,30 40,33 47,41' fill='%232B7A78'/%3E%3Cpolygon points='21,12 22,28 31,26' fill='%238A5A8C'/%3E%3Cpath d='M14,43 C14,30 25,24 38,25 C47,26 53,34 52,44 L14,44 Z' fill='%236B442A'/%3E%3Cpath d='M15,39 L5,42 C4,42.5 4,44.5 5.5,44.5 L16,44 Z' fill='%23231A16'/%3E%3Ccircle cx='16' cy='37' r='1.8' fill='%23F6EFE2'/%3E%3Crect x='10' y='44' width='44' height='3' rx='1.5' fill='%234A6B74'/%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F6EFE2'/%3E%3Cpolygon points='32,8 26,26 36,26' fill='%23F4A623'/%3E%3Cpolygon points='43,11 32,27 42,30' fill='%23A8382B'/%3E%3Cpolygon points='52,19 37,29 46,35' fill='%233B82A6'/%3E%3Cpolygon points='56,30 40,33 47,41' fill='%232B7A78'/%3E%3Cpolygon points='21,12 22,28 31,26' fill='%238A5A8C'/%3E%3Cpath d='M14,43 C14,30 25,24 38,25 C47,26 53,34 52,44 L14,44 Z' fill='%236B442A'/%3E%3Cpath d='M15,39 L5,42 C4,42.5 4,44.5 5.5,44.5 L16,44 Z' fill='%23231A16'/%3E%3Ccircle cx='16' cy='37' r='1.8' fill='%23F6EFE2'/%3E%3Crect x='10' y='44' width='44' height='3' rx='1.5' fill='%234A6B74'/%3E%3C/svg%3E" />
 
   <style>
     /* ==========================================================================
@@ -23,16 +23,6 @@
       padding: 0;
     }
 
-/* Hide the Install App button once running as an installed home-screen app */
-@media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui) {
-  .install-btn,
-  [data-install-btn],
-  #installAppBtn {
-    display: none !important;
-  }
-}
-
-    
     :root {
       /* MMF.com.au Sun-Washed Sand & Editorial Ink Palette */
       --bg-sand: #F6EFE2;
@@ -166,30 +156,34 @@
     .header-top {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
+      justify-content: flex-start;
+      gap: 11px;
     }
 
     .echidna-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--ink-espresso-deep);
-      border: 1.5px solid rgba(246, 239, 226, 0.3);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #F6EFE2;
+      border: 2px solid var(--mmf-ochre);
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
       flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .echidna-badge img,
+    .echidna-badge svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .brand-titles {
+      flex: 1;
       min-width: 0;
     }
 
@@ -206,11 +200,21 @@
 
     .brand-title {
       font-family: "Fraunces", Georgia, "Times New Roman", serif;
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 900;
-      line-height: 1.1;
+      line-height: 1.12;
       letter-spacing: -0.01em;
       color: var(--card-ivory);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--bg-sand-warm);
+      margin-top: 1px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -219,17 +223,20 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
+      gap: 6px;
+      margin-top: 8px;
+      width: 100%;
     }
 
     .hdr-btn {
+      flex: 1;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 6px 8px;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 9px;
       border-radius: 10px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       transition: transform 0.1s ease, background-color 0.15s ease;
       white-space: nowrap;
@@ -256,6 +263,16 @@
       background: var(--mmf-ochre);
       color: var(--ink-espresso-deep);
       font-weight: 800;
+    }
+
+    /* Hide the Install App button once running as an installed home-screen app */
+    @media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui) {
+      #openInstallBtn,
+      #nativePromptWrap,
+      .install-btn,
+      [data-install-btn] {
+        display: none !important;
+      }
     }
 
     /* Live Melbourne Clock Bar */
@@ -470,77 +487,131 @@
       font-weight: 800;
     }
 
-    .cat-pills {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-    .cat-pills::-webkit-scrollbar { display: none; }
-
-    .cat-pill {
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      background: var(--card-ivory);
-      color: var(--ink-espresso);
-      border: 1.5px solid var(--border-editorial);
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .cat-pill.active {
-      background: var(--mmf-rust);
-      color: #FFFFFF;
-      border-color: var(--mmf-rust);
-      font-weight: 800;
-    }
-
-    .tick-count-pill {
-      background: rgba(35, 26, 22, 0.12);
-      padding: 1px 6px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 800;
-    }
-    .cat-pill.active .tick-count-pill {
-      background: rgba(255, 255, 255, 0.25);
-      color: #FFFFFF;
-    }
-
-    .legend-card {
+    /* Unified Interactive Legend & Filter Bar */
+    .legend-filter-card {
       background: var(--card-ivory);
       border-radius: 12px;
-      padding: 8px 11px;
+      padding: 8px;
       margin-bottom: 14px;
+      border: 1.5px solid var(--border-editorial);
+      box-shadow: 0 2px 6px rgba(35, 26, 22, 0.04);
+    }
+
+    .legend-filter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      padding: 0 2px;
+      min-height: 20px;
+    }
+
+    .legend-filter-hint {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .legend-clear-btn {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--mmf-rust);
+      background: var(--lo-bg);
+      border: 1px solid var(--lo-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+    .legend-clear-btn:active { transform: scale(0.96); }
+
+    .legend-filter-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 6px 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--ink-espresso);
-      border: 1.5px solid var(--border-editorial);
+      gap: 6px;
     }
 
     @media (min-width: 540px) {
-      .legend-card {
-        grid-template-columns: repeat(3, 1fr);
+      .legend-filter-grid {
+        grid-template-columns: repeat(4, 1fr);
       }
     }
 
-    .legend-item {
+    .legend-chip {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: left;
+      background: var(--bg-sand);
+      color: var(--ink-espresso);
+      border: 1.5px solid var(--border-editorial);
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      min-width: 0;
+    }
+    .legend-chip:active { transform: scale(0.97); }
+
+    .legend-chip-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .legend-chip-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .legend-chip-count {
+      background: rgba(35, 26, 22, 0.1);
+      color: var(--ink-espresso);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tier-tinted resting chips */
+    .legend-chip.chip-very-high { background: var(--vh-bg); border-color: var(--vh-border); }
+    .legend-chip.chip-high { background: var(--hi-bg); border-color: var(--hi-border); }
+    .legend-chip.chip-mod-high { background: var(--mh-bg); border-color: var(--mh-border); }
+    .legend-chip.chip-neutral { background: var(--nu-bg); border-color: var(--nu-border); }
+    .legend-chip.chip-break { background: var(--br-bg); border-color: var(--br-border); }
+    .legend-chip.chip-avoid { background: var(--lo-bg); border-color: var(--lo-border); }
+
+    /* High-contrast active filter states */
+    .legend-chip.active {
+      background: var(--ink-espresso);
+      color: #FFFFFF;
+      border-color: var(--ink-espresso);
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(35, 26, 22, 0.24);
+    }
+    .legend-chip.active.chip-ticked { background: var(--mmf-rust); border-color: var(--mmf-rust); }
+    .legend-chip.active.chip-very-high { background: var(--vh-badge-bg); border-color: var(--vh-badge-bg); }
+    .legend-chip.active.chip-high { background: var(--hi-badge-bg); border-color: var(--hi-badge-bg); }
+    .legend-chip.active.chip-mod-high { background: var(--mh-badge-bg); border-color: var(--mh-badge-bg); }
+    .legend-chip.active.chip-neutral { background: var(--nu-badge-bg); border-color: var(--nu-badge-bg); }
+    .legend-chip.active.chip-break { background: var(--br-badge-bg); border-color: var(--br-badge-bg); }
+    .legend-chip.active.chip-avoid { background: var(--lo-badge-bg); border-color: var(--lo-badge-bg); }
+
+    .legend-chip.active .legend-chip-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
     }
 
     .swatch {
-      width: 13px;
-      height: 13px;
+      width: 12px;
+      height: 12px;
       border-radius: 4px;
       flex-shrink: 0;
       border: 1.5px solid;
@@ -551,6 +622,10 @@
     .sw-lo { background: var(--lo-bg); border-color: var(--lo-accent); }
     .sw-br { background: var(--br-bg); border-color: var(--br-accent); }
     .sw-nu { background: var(--nu-bg); border-color: var(--nu-accent); }
+
+    .legend-chip.active .swatch {
+      border-color: #FFFFFF;
+    }
 
     .boot-icon {
       display: inline-block;
@@ -620,34 +695,34 @@
       transition: opacity 0.25s ease, filter 0.25s ease;
     }
 
-    /* Subtle Tilted Australian Boot Watermark in Right Background of Boot Pick Cards */
+    /* Subtle Tilted Weathered Leather Boot Watermark in Right Background of Boot Pick Cards */
     .card-boot-watermark {
       position: absolute;
-      right: 52px;
+      right: 48px;
       top: 50%;
-      transform: translateY(-50%) rotate(-12deg);
-      width: 84px;
-      height: 84px;
-      color: var(--vh-accent);
-      opacity: 0.10;
+      transform: translateY(-50%) rotate(-8deg);
+      width: 96px;
+      height: 96px;
+      opacity: 0.20;
       pointer-events: none;
       z-index: 0;
     }
 
     .edit-card .card-boot-watermark {
-      right: 12px;
-      bottom: -4px;
+      right: 10px;
+      bottom: -2px;
       top: auto;
-      transform: rotate(-12deg);
-      width: 84px;
-      height: 84px;
+      transform: rotate(-8deg);
+      width: 92px;
+      height: 92px;
+      opacity: 0.18;
     }
 
-    .event-card.tier-veryhigh { background-color: var(--vh-bg); border-color: var(--vh-border); }
+    .event-card.tier-very-high { background-color: var(--vh-bg); border-color: var(--vh-border); }
     .event-card.tier-high { background-color: var(--hi-bg); border-color: var(--hi-border); }
-    .event-card.tier-modhigh { background-color: var(--mh-bg); border-color: var(--mh-border); }
-    .event-card.tier-low { background-color: var(--lo-bg); border-color: var(--lo-border); }
-    .event-card.tier-low .card-main { opacity: 0.88; }
+    .event-card.tier-mod-high { background-color: var(--mh-bg); border-color: var(--mh-border); }
+    .event-card.tier-avoid { background-color: var(--lo-bg); border-color: var(--lo-border); }
+    .event-card.tier-avoid .card-main { opacity: 0.88; }
     .event-card.tier-break { background-color: var(--br-bg); border-color: var(--br-border); }
     .event-card.tier-neutral { background-color: var(--nu-bg); border-color: var(--nu-border); }
 
@@ -669,10 +744,10 @@
       flex-shrink: 0;
       background: var(--nu-accent);
     }
-    .tier-veryhigh .card-strip { background: var(--vh-accent); }
+    .tier-very-high .card-strip { background: var(--vh-accent); }
     .tier-high .card-strip { background: var(--hi-accent); }
-    .tier-modhigh .card-strip { background: var(--mh-accent); }
-    .tier-low .card-strip { background: var(--lo-accent); }
+    .tier-mod-high .card-strip { background: var(--mh-accent); }
+    .tier-avoid .card-strip { background: var(--lo-accent); }
     .tier-break .card-strip { background: var(--br-accent); }
     .tier-neutral .card-strip { background: var(--nu-accent); }
 
@@ -711,10 +786,10 @@
       color: var(--nu-badge-text);
       letter-spacing: 0.01em;
     }
-    .tier-veryhigh .tier-pill { background: var(--vh-badge-bg); color: var(--vh-badge-text); }
+    .tier-very-high .tier-pill { background: var(--vh-badge-bg); color: var(--vh-badge-text); }
     .tier-high .tier-pill { background: var(--hi-badge-bg); color: var(--hi-badge-text); }
-    .tier-modhigh .tier-pill { background: var(--mh-badge-bg); color: var(--mh-badge-text); }
-    .tier-low .tier-pill { background: var(--lo-badge-bg); color: var(--lo-badge-text); }
+    .tier-mod-high .tier-pill { background: var(--mh-badge-bg); color: var(--mh-badge-text); }
+    .tier-avoid .tier-pill { background: var(--lo-badge-bg); color: var(--lo-badge-text); }
     .tier-break .tier-pill { background: var(--br-badge-bg); color: var(--br-badge-text); }
     .tier-neutral .tier-pill { background: var(--nu-badge-bg); color: var(--nu-badge-text); }
 
@@ -830,10 +905,10 @@
       border-color: var(--nu-badge-bg);
       color: #FFFFFF;
     }
-    .tier-veryhigh .tick-box.checked { background: var(--vh-badge-bg); border-color: var(--vh-badge-bg); color: #FFFFFF; }
+    .tier-very-high .tick-box.checked { background: var(--vh-badge-bg); border-color: var(--vh-badge-bg); color: #FFFFFF; }
     .tier-high .tick-box.checked { background: var(--hi-badge-bg); border-color: var(--hi-badge-bg); color: #FFFFFF; }
-    .tier-modhigh .tick-box.checked { background: var(--mh-badge-bg); border-color: var(--mh-badge-bg); color: #FFFFFF; }
-    .tier-low .tick-box.checked { background: var(--lo-badge-bg); border-color: var(--lo-badge-bg); color: #FFFFFF; }
+    .tier-mod-high .tick-box.checked { background: var(--mh-badge-bg); border-color: var(--mh-badge-bg); color: #FFFFFF; }
+    .tier-avoid .tick-box.checked { background: var(--lo-badge-bg); border-color: var(--lo-badge-bg); color: #FFFFFF; }
     .tier-break .tick-box.checked { background: var(--br-badge-bg); border-color: var(--br-badge-bg); color: #FFFFFF; }
 
     /* Glowing Crimson NOW Timeline Divider */
@@ -1014,10 +1089,10 @@
       position: relative;
       z-index: 1;
     }
-    .edit-card.tier-veryhigh { background: var(--vh-bg); border-color: var(--vh-border); }
+    .edit-card.tier-very-high { background: var(--vh-bg); border-color: var(--vh-border); }
     .edit-card.tier-high { background: var(--hi-bg); border-color: var(--hi-border); }
-    .edit-card.tier-modhigh { background: var(--mh-bg); border-color: var(--mh-border); }
-    .edit-card.tier-low { background: var(--lo-bg); border-color: var(--lo-border); }
+    .edit-card.tier-mod-high { background: var(--mh-bg); border-color: var(--mh-border); }
+    .edit-card.tier-avoid { background: var(--lo-bg); border-color: var(--lo-border); }
     .edit-card.tier-break { background: var(--br-bg); border-color: var(--br-border); }
 
     .edit-card-top {
@@ -1072,11 +1147,11 @@
       border: 1.5px solid var(--border-editorial);
     }
 
-    .tag-choice-btn.selected-veryhigh { background: var(--vh-badge-bg); color: #FFFFFF; border-color: var(--vh-badge-bg); }
+    .tag-choice-btn.selected-very-high { background: var(--vh-badge-bg); color: #FFFFFF; border-color: var(--vh-badge-bg); }
     .tag-choice-btn.selected-high { background: var(--hi-badge-bg); color: #FFFFFF; border-color: var(--hi-badge-bg); }
-    .tag-choice-btn.selected-modhigh { background: var(--mh-badge-bg); color: #FFFFFF; border-color: var(--mh-badge-bg); }
+    .tag-choice-btn.selected-mod-high { background: var(--mh-badge-bg); color: #FFFFFF; border-color: var(--mh-badge-bg); }
     .tag-choice-btn.selected-neutral { background: var(--nu-badge-bg); color: #FFFFFF; border-color: var(--nu-badge-bg); }
-    .tag-choice-btn.selected-low { background: var(--lo-badge-bg); color: #FFFFFF; border-color: var(--lo-badge-bg); }
+    .tag-choice-btn.selected-avoid { background: var(--lo-badge-bg); color: #FFFFFF; border-color: var(--lo-badge-bg); }
     .tag-choice-btn.selected-break { background: var(--br-badge-bg); color: #FFFFFF; border-color: var(--br-badge-bg); }
 
     .note-label {
@@ -1343,6 +1418,49 @@
       font-size: 12.5px;
       font-weight: 800;
     }
+
+    /* Single-Boot Transfer Toast Banner */
+    .boot-toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 70;
+      width: calc(100% - 24px);
+      max-width: 520px;
+      background: var(--ink-espresso);
+      color: var(--card-ivory);
+      border: 2px solid var(--mmf-ochre);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(24, 17, 14, 0.42);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .boot-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .boot-toast-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--vh-bg);
+      border: 1.5px solid var(--mmf-ochre);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -1360,51 +1478,119 @@
     </div>
 
     <div class="header-inner">
+      <!-- Row 1: Full-Width Mascot + Title + Subtitle -->
       <div class="header-top">
-        <div class="brand-group">
-          <div class="echidna-badge" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 64 64">
-              <polygon points="32,8 26,26 36,26" fill="#F4A623" />
-              <polygon points="43,11 32,27 42,30" fill="#A8382B" />
-              <polygon points="52,19 37,29 46,35" fill="#3B82A6" />
-              <polygon points="56,30 40,33 47,41" fill="#2B7A78" />
-              <polygon points="21,12 22,28 31,26" fill="#8A5A8C" />
-              <path d="M14,43 C14,30 25,24 38,25 C47,26 53,34 52,44 L14,44 Z" fill="#B84233" />
-              <path d="M15,39 L5,42 C4,42.5 4,44.5 5.5,44.5 L16,44 Z" fill="#18110E" />
-              <circle cx="16" cy="37" r="1.8" fill="#F6EFE2" />
-              <rect x="10" y="44" width="44" height="3" rx="1.5" fill="#4D7C4B" />
-            </svg>
-          </div>
-          <div class="brand-titles">
-            <div class="brand-kicker">DEC 11–13, 2026 • MEREDITH SUPERNATURAL AMPHITHEATRE</div>
-            <h1 class="brand-title">Meredith 2026</h1>
-          </div>
+        <div class="echidna-badge" aria-hidden="true">
+          <svg id="headerEchidnaArt" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="echSandBg" cx="45%" cy="40%" r="65%">
+                <stop offset="0%" stop-color="#FAF0E1"/>
+                <stop offset="100%" stop-color="#EAD8BF"/>
+              </radialGradient>
+              <linearGradient id="echBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#5B422E"/>
+                <stop offset="55%" stop-color="#3E2A1C"/>
+                <stop offset="100%" stop-color="#271A11"/>
+              </linearGradient>
+              <linearGradient id="echSnoutGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8A7E79"/>
+                <stop offset="100%" stop-color="#B0A49E"/>
+              </linearGradient>
+              <linearGradient id="echBranchGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3E5C66"/>
+                <stop offset="50%" stop-color="#567680"/>
+                <stop offset="100%" stop-color="#38525B"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" fill="url(#echSandBg)"/>
+            <!-- Blue-Grey Branch -->
+            <path d="M4,76 L116,104 L114,114 L2,86 Z" fill="url(#echBranchGrad)"/>
+            <path d="M22,82 L14,68 L20,66 L29,82 Z" fill="#46656F"/>
+            <!-- Paper-Cutout Rainbow Quills (Back Layer) -->
+            <g>
+              <polygon points="44,34 33,15 41,31" fill="#8B3DFF"/>
+              <polygon points="50,31 44,11 49,29" fill="#FF4F79"/>
+              <polygon points="57,30 56,9 59,29" fill="#F4A623"/>
+              <polygon points="64,30 68,10 67,30" fill="#E65C2E"/>
+              <polygon points="71,32 80,14 75,33" fill="#2563EB"/>
+              <polygon points="77,35 90,19 81,37" fill="#D92672"/>
+              <polygon points="82,40 99,27 86,43" fill="#F59E0B"/>
+              <polygon points="86,46 105,37 89,50" fill="#3B82A6"/>
+              <polygon points="89,53 109,48 91,57" fill="#7C3AED"/>
+              <polygon points="90,60 111,59 91,64" fill="#DC2626"/>
+              <polygon points="89,67 109,70 89,71" fill="#EA580C"/>
+              <polygon points="86,74 105,80 85,78" fill="#2563EB"/>
+              <polygon points="82,80 99,89 80,83" fill="#D92672"/>
+            </g>
+            <!-- Textured Fur Body & Legs -->
+            <path d="M36,44 C44,32 62,28 76,36 C88,43 92,62 84,78 C77,89 62,92 48,88 L43,92 L37,87 L33,84 L29,76 C28,64 31,52 36,44 Z" fill="url(#echBodyGrad)"/>
+            <!-- Fur Strokes -->
+            <g stroke="#7A5B3E" stroke-width="1.3" stroke-linecap="round" opacity="0.75">
+              <line x1="42" y1="45" x2="49" y2="41"/><line x1="46" y1="51" x2="54" y2="47"/>
+              <line x1="44" y1="58" x2="52" y2="55"/><line x1="50" y1="64" x2="58" y2="61"/>
+              <line x1="40" y1="68" x2="46" y2="75"/><line x1="54" y1="72" x2="60" y2="79"/>
+            </g>
+            <!-- Front & Back Quills (Foreground Layer) -->
+            <g>
+              <polygon points="53,36 47,17 55,34" fill="#F97316"/>
+              <polygon points="61,35 61,15 64,34" fill="#EC4899"/>
+              <polygon points="69,37 75,18 73,38" fill="#3B82F6"/>
+              <polygon points="76,41 87,25 80,43" fill="#FBBF24"/>
+              <polygon points="81,47 97,35 84,50" fill="#E11D48"/>
+              <polygon points="84,54 103,46 86,58" fill="#8B5CF6"/>
+              <polygon points="85,62 105,58 86,66" fill="#F97316"/>
+              <polygon points="83,69 102,69 83,73" fill="#0284C7"/>
+              <polygon points="79,76 96,80 78,79" fill="#DB2777"/>
+              <polygon points="73,81 88,89 71,84" fill="#F59E0B"/>
+            </g>
+            <!-- Claws gripping branch -->
+            <g fill="#A89B94" stroke="#271A11" stroke-width="0.8">
+              <ellipse cx="32" cy="83" rx="1.6" ry="3.5" transform="rotate(-12 32 83)"/>
+              <ellipse cx="36" cy="84" rx="1.6" ry="3.5" transform="rotate(-10 36 84)"/>
+              <ellipse cx="40" cy="85" rx="1.6" ry="3.5" transform="rotate(-8 40 85)"/>
+              <ellipse cx="64" cy="91" rx="1.6" ry="3.5" transform="rotate(-10 64 91)"/>
+              <ellipse cx="68" cy="92" rx="1.6" ry="3.5" transform="rotate(-8 68 92)"/>
+            </g>
+            <!-- Snout & Expressive Eye -->
+            <path d="M36,52 L11,64 C8.5,65.5 9.5,69.5 13,69 L37,61 Z" fill="url(#echSnoutGrad)" stroke="#3E2A1C" stroke-width="1"/>
+            <circle cx="12" cy="66.5" r="1.1" fill="#231A16"/>
+            <circle cx="37" cy="51" r="4.2" fill="#231A16"/>
+            <circle cx="37" cy="51" r="2.6" fill="#D97706"/>
+            <circle cx="37" cy="51" r="1.4" fill="#18110E"/>
+            <circle cx="36.2" cy="50.2" r="0.8" fill="#FFFFFF"/>
+          </svg>
         </div>
-
-        <div class="header-actions">
-          <button type="button" id="openGuideBtn" class="hdr-btn hdr-btn-cream" title="Pocket Guide & Instructions">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 9.5a2.5 2.5 0 014.8 1c0 1.7-2.3 2.2-2.3 3.5m0 3h.01"></path>
-            </svg>
-            <span>Instructions</span>
-          </button>
-
-          <button type="button" id="toggleSimBtn" class="hdr-btn hdr-btn-sand" title="Simulate Festival Time">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path stroke-linecap="round" d="M12 7v5l3 2"></path>
-            </svg>
-            <span>Time Sim</span>
-          </button>
-
-          <button type="button" id="openInstallBtn" class="hdr-btn hdr-btn-ochre" title="Add to Home Screen">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 12l-4-4m4 4l4-4M4 20h16"></path>
-            </svg>
-            <span>Install App</span>
-          </button>
+        <div class="brand-titles">
+          <div class="brand-kicker">Meredith 34 • Dec 11–13, 2026 • The Sup'</div>
+          <h1 class="brand-title">Meredith 2026</h1>
+          <div class="brand-subtitle">Supernatural Amphitheatre • Offline Sup' Timetable &amp; Taste Guide</div>
         </div>
+      </div>
+
+      <!-- Row 2: Dedicated Action Row Directly Below Title Area -->
+      <div class="header-actions">
+        <button type="button" id="openGuideBtn" class="hdr-btn hdr-btn-cream" title="Pocket Guide & Instructions">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 9.5a2.5 2.5 0 014.8 1c0 1.7-2.3 2.2-2.3 3.5m0 3h.01"></path>
+          </svg>
+          <span>Instructions</span>
+        </button>
+
+        <button type="button" id="toggleSimBtn" class="hdr-btn hdr-btn-sand" title="Simulate Festival Time">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path stroke-linecap="round" d="M12 7v5l3 2"></path>
+          </svg>
+          <span>Time Sim</span>
+        </button>
+
+        <button type="button" id="openInstallBtn" class="hdr-btn hdr-btn-ochre" title="Add to Home Screen">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 12l-4-4m4 4l4-4M4 20h16"></path>
+          </svg>
+          <span>Install App</span>
+        </button>
       </div>
 
       <!-- Live Melbourne Time Status Bar -->
@@ -1431,11 +1617,11 @@
         </div>
         <input type="range" id="simRangeSlider" class="sim-slider" min="0" max="1440" value="360" />
         <div class="sim-presets">
-          <button type="button" class="sim-preset-btn" data-sim-iso="2026-12-11T21:45:00+11:00">Fri 9:45 PM (Dijon)</button>
+          <button type="button" class="sim-preset-btn" data-sim-iso="2026-12-11T20:20:00+11:00">Fri 8:20 PM (Suzanne Ciani)</button>
           <button type="button" class="sim-preset-btn" data-sim-iso="2026-12-12T16:30:00+11:00">Sat 4:30 PM (D Train)</button>
-          <button type="button" class="sim-preset-btn" data-sim-iso="2026-12-12T20:15:00+11:00">Sat 8:15 PM (Hiatus Kaiyote)</button>
+          <button type="button" class="sim-preset-btn" data-sim-iso="2026-12-12T20:10:00+11:00">Sat 8:10 PM (Hiatus Kaiyote)</button>
           <button type="button" class="sim-preset-btn" data-sim-iso="2026-12-13T01:22:00+11:00">Sat 1:22 AM (Sky Show)</button>
-          <button type="button" class="sim-preset-btn" data-sim-iso="2026-12-13T13:15:00+11:00">Sun 1:15 PM (Birdsnake)</button>
+          <button type="button" class="sim-preset-btn" data-sim-iso="2026-12-12T21:30:00+11:00">Sat 9:30 PM (Eddy Current)</button>
         </div>
       </div>
 
@@ -1466,7 +1652,7 @@
        ======================================================================== -->
   <main id="pageSchedule" class="main-body">
     <div class="container">
-      <!-- Day & Category Filters -->
+      <!-- Day Selector -->
       <div class="filter-panel">
         <div class="day-pills">
           <button type="button" class="day-pill active" data-day="all">All Days</button>
@@ -1474,43 +1660,81 @@
           <button type="button" class="day-pill" data-day="sat">Sat 12</button>
           <button type="button" class="day-pill" data-day="sun">Sun 13</button>
         </div>
-
-        <div class="cat-pills">
-          <button type="button" class="cat-pill active" data-cat="all">All Sets</button>
-          <button type="button" class="cat-pill" data-cat="ticked">
-            <span>My Ticked</span>
-            <span id="tickedCounter" class="tick-count-pill">0</span>
-          </button>
-          <button type="button" class="cat-pill" data-cat="boothigh">
-            <svg class="boot-icon" width="13" height="13" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <path d="M8.5 3.5V6.5M16.5 3.5V6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              <path d="M7.5 6.5H17.5V15.5C17.5 17 18.6 18.1 20.2 18.5L24.8 19.6C26.9 20.1 28.2 21.8 28.2 23.8V25.2H6.5V22.8C6.5 21.6 7 20.5 7.8 19.7L8.2 19.3C8.5 19 8.7 18.5 8.7 18V6.5H7.5Z" fill="currentColor"/>
-              <path d="M11.2 8.2H14.5V14.2C14.5 15.1 13.8 15.8 12.85 15.8C11.9 15.8 11.2 15.1 11.2 14.2V8.2Z" fill="#FEF6E6" fill-opacity="0.42"/>
-              <path d="M6 25.2H28.7V27.4H24.6V26.7H22.4V27.4H19.4V26.7H17.2V27.4H13.5V25.9H11.5V28H6V25.2Z" fill="currentColor"/>
-            </svg>
-            <span>Boot &amp; High</span>
-          </button>
-          <button type="button" class="cat-pill" data-cat="break">Breaks</button>
-        </div>
       </div>
 
-      <!-- Accessible Color Legend -->
-      <div class="legend-card">
-        <div class="legend-item">
-          <span class="swatch sw-vh"></span>
-          <svg class="boot-icon" width="14" height="14" viewBox="0 0 32 32" fill="none" style="color:#B45309;" aria-hidden="true">
-            <path d="M8.5 3.5V6.5M16.5 3.5V6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <path d="M7.5 6.5H17.5V15.5C17.5 17 18.6 18.1 20.2 18.5L24.8 19.6C26.9 20.1 28.2 21.8 28.2 23.8V25.2H6.5V22.8C6.5 21.6 7 20.5 7.8 19.7L8.2 19.3C8.5 19 8.7 18.5 8.7 18V6.5H7.5Z" fill="currentColor"/>
-            <path d="M11.2 8.2H14.5V14.2C14.5 15.1 13.8 15.8 12.85 15.8C11.9 15.8 11.2 15.1 11.2 14.2V8.2Z" fill="#FEF6E6" fill-opacity="0.45"/>
-            <path d="M6 25.2H28.7V27.4H24.6V26.7H22.4V27.4H19.4V26.7H17.2V27.4H13.5V25.9H11.5V28H6V25.2Z" fill="currentColor"/>
-          </svg>
-          <span>Boot Pick</span>
+      <!-- Unified Interactive Legend & Filter Bar -->
+      <div class="legend-filter-card" role="group" aria-label="Filter schedule by priority or selection (multi-select)">
+        <div class="legend-filter-header">
+          <span id="legendFilterHint" class="legend-filter-hint">Tap multiple tags to combine filters</span>
+          <button type="button" id="clearFiltersBtn" class="legend-clear-btn hidden">Clear Filters</button>
         </div>
-        <div class="legend-item"><span class="swatch sw-hi"></span><span>High Match</span></div>
-        <div class="legend-item"><span class="swatch sw-mh"></span><span>Mod–High</span></div>
-        <div class="legend-item"><span class="swatch sw-nu"></span><span>Neutral / Tradition</span></div>
-        <div class="legend-item"><span class="swatch sw-lo"></span><span>Do Not Go</span></div>
-        <div class="legend-item"><span class="swatch sw-br"></span><span>Festival Break</span></div>
+        <div class="legend-filter-grid">
+          <button type="button" class="legend-chip active" data-cat="all" aria-pressed="true">
+            <span class="legend-chip-left">
+              <span class="legend-chip-label">All Sets</span>
+            </span>
+            <span id="count-all" class="legend-chip-count">44</span>
+          </button>
+
+          <button type="button" class="legend-chip chip-ticked" data-cat="ticked" aria-pressed="false">
+            <span class="legend-chip-left">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span class="legend-chip-label">My Ticked</span>
+            </span>
+            <span id="tickedCounter" class="legend-chip-count">0</span>
+          </button>
+
+          <button type="button" class="legend-chip chip-very-high" data-cat="very-high" aria-pressed="false">
+            <span class="legend-chip-left">
+              <span class="swatch sw-vh"></span>
+              <span data-boot-slot="15"></span>
+              <span class="legend-chip-label">The Boot (1)</span>
+            </span>
+            <span id="count-very-high" class="legend-chip-count">1</span>
+          </button>
+
+          <button type="button" class="legend-chip chip-high" data-cat="high" aria-pressed="false">
+            <span class="legend-chip-left">
+              <span class="swatch sw-hi"></span>
+              <span class="legend-chip-label">High Match</span>
+            </span>
+            <span id="count-high" class="legend-chip-count">0</span>
+          </button>
+
+          <button type="button" class="legend-chip chip-mod-high" data-cat="mod-high" aria-pressed="false">
+            <span class="legend-chip-left">
+              <span class="swatch sw-mh"></span>
+              <span class="legend-chip-label">Mod–High</span>
+            </span>
+            <span id="count-mod-high" class="legend-chip-count">0</span>
+          </button>
+
+          <button type="button" class="legend-chip chip-neutral" data-cat="neutral" aria-pressed="false">
+            <span class="legend-chip-left">
+              <span class="swatch sw-nu"></span>
+              <span class="legend-chip-label">Neutral / Tradition</span>
+            </span>
+            <span id="count-neutral" class="legend-chip-count">0</span>
+          </button>
+
+          <button type="button" class="legend-chip chip-break" data-cat="break" aria-pressed="false">
+            <span class="legend-chip-left">
+              <span class="swatch sw-br"></span>
+              <span class="legend-chip-label">Festival Break</span>
+            </span>
+            <span id="count-break" class="legend-chip-count">0</span>
+          </button>
+
+          <button type="button" class="legend-chip chip-avoid" data-cat="avoid" aria-pressed="false">
+            <span class="legend-chip-left">
+              <span class="swatch sw-lo"></span>
+              <span class="legend-chip-label">Do Not Go</span>
+            </span>
+            <span id="count-avoid" class="legend-chip-count">0</span>
+          </button>
+        </div>
       </div>
 
       <!-- Schedule Days & Cards Container -->
@@ -1543,7 +1767,7 @@
     <div class="container">
       <div class="custom-toolbar">
         <h2>Customize Tags &amp; Notes</h2>
-        <p>Tap any priority pill to re-tag acts for your own taste, or edit notes inline. Everything saves offline automatically.</p>
+        <p>Tap any priority pill to re-tag acts for your own taste, or edit notes inline. <strong>Only 1 act can hold The Boot</strong> across the weekend—picking a new Boot automatically moves your previous Boot pick to <strong>High Match</strong>.</p>
 
         <div class="custom-search-row">
           <input type="search" id="customSearchInput" class="field-input" placeholder="Search band, genre, or break..." />
@@ -1629,20 +1853,15 @@
           <ul>
             <li>
               <strong>
-                <svg class="boot-icon" width="14" height="14" viewBox="0 0 32 32" fill="none" style="color:#B45309;" aria-hidden="true">
-                  <path d="M8.5 3.5V6.5M16.5 3.5V6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                  <path d="M7.5 6.5H17.5V15.5C17.5 17 18.6 18.1 20.2 18.5L24.8 19.6C26.9 20.1 28.2 21.8 28.2 23.8V25.2H6.5V22.8C6.5 21.6 7 20.5 7.8 19.7L8.2 19.3C8.5 19 8.7 18.5 8.7 18V6.5H7.5Z" fill="currentColor"/>
-                  <path d="M11.2 8.2H14.5V14.2C14.5 15.1 13.8 15.8 12.85 15.8C11.9 15.8 11.2 15.1 11.2 14.2V8.2Z" fill="#FEF6E6" fill-opacity="0.45"/>
-                  <path d="M6 25.2H28.7V27.4H24.6V26.7H22.4V27.4H19.4V26.7H17.2V27.4H13.5V25.9H11.5V28H6V25.2Z" fill="currentColor"/>
-                </svg>
-                Boot Pick (Very High):
-              </strong> Prime funk, soul, boogie, and groove-driven dance must-sees, highlighted with a subtle Australian boot watermark.
+                <span data-boot-slot="16"></span>
+                The Boot — Very High (Only 1 Allowed):
+              </strong> Just like Sup' tradition, you only have one boot to hold aloft! Only <strong>one act</strong> across the entire weekend can hold The Boot at once—assigning it to a new set automatically moves your previous Boot pick to <strong>High Match</strong>.
             </li>
             <li><strong>Deep Sup' Teal (High Match):</strong> Strong musical matches worth climbing the hill for.</li>
             <li><strong>Meredith Sky Blue (Mod–High):</strong> Solid genre crossovers and fun festival energy.</li>
             <li><strong>Warm Taupe (Neutral / Tradition):</strong> Worth checking out if you're already in the amphitheatre.</li>
-            <li><strong>Muted Crimson (Do Not Go):</strong> Harsh, abrasive, or low-fit sets—ideal camp/food breaks.</li>
-            <li><strong>Gumleaf Olive-Sage (Festival Break):</strong> Housekeeping, Silence Wedge quiet hours, Meredith Sky Show, The Meredith Gift, Tai Chi &amp; Gates Close.</li>
+            <li><strong>Muted Crimson (Do Not Go):</strong> Low-fit sets—ideal camp dinner, bar run, or nap windows.</li>
+            <li><strong>Gumleaf Olive-Sage (Festival Break):</strong> Morning Tucker, Tai Chi, Ecoplex / Pink Flamingo &amp; Pack-Down breaks.</li>
           </ul>
         </div>
 
@@ -1676,17 +1895,7 @@
       <div class="modal-head">
         <div class="modal-head-left">
           <div class="echidna-badge" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 64 64">
-              <polygon points="32,8 26,26 36,26" fill="#F4A623" />
-              <polygon points="43,11 32,27 42,30" fill="#A8382B" />
-              <polygon points="52,19 37,29 46,35" fill="#3B82A6" />
-              <polygon points="56,30 40,33 47,41" fill="#2B7A78" />
-              <polygon points="21,12 22,28 31,26" fill="#8A5A8C" />
-              <path d="M14,43 C14,30 25,24 38,25 C47,26 53,34 52,44 L14,44 Z" fill="#B84233" />
-              <path d="M15,39 L5,42 C4,42.5 4,44.5 5.5,44.5 L16,44 Z" fill="#18110E" />
-              <circle cx="16" cy="37" r="1.8" fill="#F6EFE2" />
-              <rect x="10" y="44" width="44" height="3" rx="1.5" fill="#4D7C4B" />
-            </svg>
+            <img class="echidna-png-mirror" alt="" />
           </div>
           <div>
             <h2 id="installModalHeading" class="modal-title">Add to Home Screen</h2>
@@ -1712,6 +1921,7 @@
           <label for="browserOverrideSelect" class="note-label">Preview instructions for another device/browser:</label>
           <select id="browserOverrideSelect" class="field-select">
             <option value="auto">Auto-Detected Browser</option>
+            <option value="inapp-messenger">Messenger / Instagram In-App Browser</option>
             <option value="android-chrome-local">Android Chrome (Local File)</option>
             <option value="android-chrome-web">Android Chrome (Web URL)</option>
             <option value="android-samsung">Samsung Internet</option>
@@ -1729,20 +1939,162 @@
     </div>
   </div>
 
+  <!-- Single-Boot Transfer Confirmation Toast -->
+  <div id="bootToast" class="boot-toast" role="status" aria-live="polite">
+    <div class="boot-toast-icon" id="bootToastIcon"></div>
+    <div id="bootToastText"></div>
+  </div>
+
+  <!-- Defensive Error Banner (Hidden unless a runtime error occurs) -->
+  <div id="appErrorBanner" class="hidden" style="position:fixed;top:8px;left:8px;right:8px;z-index:9999;background:#B91C1C;color:#FFFFFF;padding:10px 12px;border-radius:10px;font-size:12px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,0.35);"></div>
+
   <!-- ========================================================================
        APPLICATION JAVASCRIPT
        ======================================================================== -->
   <script>
-    (function () {
+    window.onerror = function (msg, url, line) {
+      var banner = document.getElementById('appErrorBanner');
+      if (banner) {
+        banner.textContent = 'App Error (line ' + line + '): ' + msg;
+        banner.classList.remove('hidden');
+      }
+      return false;
+    };
+
+    function bootApp() {
       'use strict';
 
       /* ----------------------------------------------------------------------
-         1. PWA MANIFEST & SERVICE WORKER (OFFLINE CACHING ON HTTPS/HTTP)
+         1. HIGH-RES CANVAS ECHIDNA PNG GENERATOR + PWA MANIFEST & SERVICE WORKER
          ---------------------------------------------------------------------- */
-      const ECHIDNA_SVG = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23231A16'/><polygon points='32,8 26,26 36,26' fill='%23F4A623'/><polygon points='43,11 32,27 42,30' fill='%23A8382B'/><polygon points='52,19 37,29 46,35' fill='%233B82A6'/><polygon points='56,30 40,33 47,41' fill='%232B7A78'/><polygon points='21,12 22,28 31,26' fill='%238A5A8C'/><path d='M14,43 C14,30 25,24 38,25 C47,26 53,34 52,44 L14,44 Z' fill='%23B84233'/><path d='M15,39 L5,42 C4,42.5 4,44.5 5.5,44.5 L16,44 Z' fill='%2318110E'/><circle cx='16' cy='37' r='1.8' fill='%23F6EFE2'/><rect x='10' y='44' width='44' height='3' rx='1.5' fill='%234D7C4B'/></svg>";
-      const ICON_DATA_URI = "data:image/svg+xml," + ECHIDNA_SVG;
+      function buildEchidnaPngDataUrl(size) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const s = size / 120;
+        ctx.scale(s, s);
+
+        const bgGrad = ctx.createRadialGradient(54, 48, 8, 60, 60, 84);
+        bgGrad.addColorStop(0, '#FAF0E1');
+        bgGrad.addColorStop(1, '#E6D2B5');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 120, 120);
+
+        for (let i = 0; i < 160; i++) {
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(139, 108, 78, 0.08)' : 'rgba(255, 253, 249, 0.25)';
+          ctx.fillRect((i * 37) % 120, (i * 53) % 120, 1.3, 1.3);
+        }
+
+        ctx.fillStyle = '#476670';
+        ctx.beginPath();
+        ctx.moveTo(2, 76);
+        ctx.lineTo(118, 105);
+        ctx.lineTo(116, 115);
+        ctx.lineTo(0, 86);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#3A555E';
+        ctx.beginPath();
+        ctx.moveTo(22, 82);
+        ctx.lineTo(13, 67);
+        ctx.lineTo(19, 65);
+        ctx.lineTo(29, 82);
+        ctx.closePath();
+        ctx.fill();
+
+        const quills = [
+          [44, 34, 32, 14, 41, 31, '#8B3DFF'],
+          [50, 31, 43, 10, 49, 29, '#FF4F79'],
+          [57, 30, 56, 8, 59, 29, '#F4A623'],
+          [64, 30, 68, 9, 67, 30, '#E65C2E'],
+          [71, 32, 81, 13, 75, 33, '#2563EB'],
+          [77, 35, 91, 18, 81, 37, '#D92672'],
+          [82, 40, 100, 26, 86, 43, '#F59E0B'],
+          [86, 46, 106, 36, 89, 50, '#3B82A6'],
+          [89, 53, 110, 47, 91, 57, '#7C3AED'],
+          [90, 60, 112, 59, 91, 64, '#DC2626'],
+          [89, 67, 110, 70, 89, 71, '#EA580C'],
+          [86, 74, 106, 81, 85, 78, '#2563EB'],
+          [82, 80, 100, 90, 80, 83, '#D92672'],
+          [53, 36, 46, 16, 55, 34, '#F97316'],
+          [61, 35, 61, 14, 64, 34, '#EC4899'],
+          [69, 37, 75, 17, 73, 38, '#3B82F6'],
+          [76, 41, 88, 24, 80, 43, '#FBBF24'],
+          [81, 47, 98, 34, 84, 50, '#E11D48'],
+          [84, 54, 104, 46, 86, 58, '#8B5CF6'],
+          [85, 62, 106, 58, 86, 66, '#F97316'],
+          [83, 69, 103, 69, 83, 73, '#0284C7'],
+          [79, 76, 97, 81, 78, 79, '#DB2777'],
+          [73, 81, 89, 90, 71, 84, '#F59E0B']
+        ];
+        quills.forEach(function (q) {
+          ctx.fillStyle = q[6];
+          ctx.beginPath();
+          ctx.moveTo(q[0], q[1]);
+          ctx.lineTo(q[2], q[3]);
+          ctx.lineTo(q[4], q[5]);
+          ctx.closePath();
+          ctx.fill();
+        });
+
+        const bodyGrad = ctx.createLinearGradient(30, 32, 85, 88);
+        bodyGrad.addColorStop(0, '#5B422E');
+        bodyGrad.addColorStop(0.55, '#3E2A1C');
+        bodyGrad.addColorStop(1, '#271A11');
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath();
+        ctx.moveTo(36, 44);
+        ctx.bezierCurveTo(44, 32, 62, 28, 76, 36);
+        ctx.bezierCurveTo(88, 43, 92, 62, 84, 78);
+        ctx.bezierCurveTo(77, 89, 62, 92, 48, 88);
+        ctx.lineTo(43, 92);
+        ctx.lineTo(37, 87);
+        ctx.lineTo(33, 84);
+        ctx.lineTo(29, 76);
+        ctx.bezierCurveTo(28, 64, 31, 52, 36, 44);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#9C908B';
+        ctx.strokeStyle = '#3E2A1C';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(36, 52);
+        ctx.lineTo(11, 64);
+        ctx.bezierCurveTo(8.5, 65.5, 9.5, 69.5, 13, 69);
+        ctx.lineTo(37, 61);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#231A16';
+        ctx.beginPath(); ctx.arc(37, 51, 4.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#D97706';
+        ctx.beginPath(); ctx.arc(37, 51, 2.6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#18110E';
+        ctx.beginPath(); ctx.arc(37, 51, 1.4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(36.2, 50.2, 0.8, 0, Math.PI * 2); ctx.fill();
+
+        return canvas.toDataURL('image/png');
+      }
 
       try {
+        const png192 = buildEchidnaPngDataUrl(192);
+        const png512 = buildEchidnaPngDataUrl(512);
+
+        const favEl = document.getElementById('dynamicFavicon');
+        if (favEl) { favEl.type = 'image/png'; favEl.href = png192; }
+
+        const appleEl = document.getElementById('appleTouchIcon');
+        if (appleEl) { appleEl.href = png192; }
+
+        document.querySelectorAll('.echidna-png-mirror').forEach(function (img) {
+          img.src = png192;
+        });
+
         if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
           const manifestObj = {
             name: "Meredith 2026: Sup' Planner",
@@ -1752,8 +2104,8 @@
             background_color: "#F6EFE2",
             theme_color: "#231A16",
             icons: [
-              { src: ICON_DATA_URI, sizes: "192x192", type: "image/svg+xml" },
-              { src: ICON_DATA_URI, sizes: "512x512", type: "image/svg+xml" }
+              { src: png192, sizes: "192x192", type: "image/png" },
+              { src: png512, sizes: "512x512", type: "image/png" }
             ]
           };
           const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
@@ -1763,7 +2115,7 @@
           document.head.appendChild(manifestLink);
 
           if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
-            const swCode = "const C='mmf26-v5';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./'])));self.skipWaiting();});self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});";
+            const swCode = "const C='dookscremp-mmf26-v2';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./'])));self.skipWaiting();});self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});";
             const swBlob = new Blob([swCode], { type: "application/javascript" });
             navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(function () {});
           }
@@ -1771,72 +2123,77 @@
       } catch (err) {}
 
       /* ----------------------------------------------------------------------
-         2. COMPLETE 43-ITEM SCHEDULE DATA (AEDT +11:00)
+         2. COMPLETE 44-ITEM OFFICIAL MEREDITH 2026 SCHEDULE (AEDT +11:00)
          ---------------------------------------------------------------------- */
       const TIER_LABELS = {
-        veryhigh: 'Boot Pick',
-        high: 'High Match',
-        modhigh: 'Mod–High',
-        neutral: 'Neutral',
-        low: 'Do Not Go',
-        break: 'Festival Break'
+        'very-high': 'The Boot (1 Max)',
+        'high': 'High Match',
+        'mod-high': 'Mod–High',
+        'neutral': 'Neutral',
+        'avoid': 'Do Not Go',
+        'break': 'Festival Break'
       };
 
-      const SCHEDULE_DATA = [
+      const DEFAULT_SCHEDULE = [
         {
           id: "fri",
           title: "Friday, 11 December",
-          subtitle: "MC: Shorty • Interstitial Soundtrack by: Claire Dickson, Afrodisiac",
+          subtitle: "MC: Shorty • Interstitial Soundtrack: Claire Dickson, Afrodisiac",
           items: [
             {
               id: "fri-1",
-              time: "3:10 – 3:45 PM",
+              time: "3:10 PM – 3:45 PM",
               start: "2026-12-11T15:10:00+11:00",
               end: "2026-12-11T15:45:00+11:00",
               name: "Smoking Ceremony",
-              genre: "Traditional Cultural Ceremony",
-              tier: "neutral",
+              genre: "Cultural Ceremony",
+              tier: "break",
+              ticked: false,
               note: "Traditional opening ceremony in the Sup'."
             },
             {
               id: "fri-2",
-              time: "3:45 – 3:55 PM",
+              time: "3:45 PM – 3:55 PM",
               start: "2026-12-11T15:45:00+11:00",
               end: "2026-12-11T15:55:00+11:00",
               name: "Welcome to Country",
-              genre: "Traditional Welcome",
-              tier: "neutral",
+              genre: "Cultural Welcome",
+              tier: "break",
+              ticked: false,
               note: "Traditional welcome to Wadawurrung Country."
             },
             {
               id: "fri-3",
-              time: "4:00 – 4:40 PM",
+              time: "4:00 PM – 4:40 PM",
               start: "2026-12-11T16:00:00+11:00",
               end: "2026-12-11T16:40:00+11:00",
               name: "Media Puzzle",
-              genre: "Egg Punk / Synthpunk / Garage Punk",
-              tier: "low",
-              note: "Do Not Go — Quirky, lo-fi synth-punk; rawer than your usual YouTube rotation."
+              genre: "Egg Punk / Synthpunk",
+              tier: "avoid",
+              ticked: false,
+              note: "Quirky, lo-fi synth-punk; rawer than your usual YouTube rotation."
             },
             {
               id: "fri-4",
-              time: "5:00 – 5:40 PM",
+              time: "5:00 PM – 5:40 PM",
               start: "2026-12-11T17:00:00+11:00",
               end: "2026-12-11T17:40:00+11:00",
               name: "Miles Nautu",
               genre: "Hip-Hop / Rap",
               tier: "neutral",
-              note: "Laid-back Australian hip-hop; fits an easy afternoon vibe."
+              ticked: false,
+              note: "Laid-back Australian hip-hop for an easy late-afternoon groove."
             },
             {
               id: "fri-5",
-              time: "6:00 – 6:40 PM",
+              time: "6:00 PM – 6:40 PM",
               start: "2026-12-11T18:00:00+11:00",
               end: "2026-12-11T18:40:00+11:00",
               name: "Ella Thompson",
-              genre: "Classic & Contemporary Soul / R&B",
+              genre: "Classic & Contemporary Soul",
               tier: "high",
-              note: "Warm, cinematic '60s/'70s-inspired soul with rich instrumentation pairing with Khruangbin & funk/soul leanings."
+              ticked: false,
+              note: "Warm, cinematic '60s/'70s-inspired soul pairing naturally with Khruangbin & funk leanings."
             },
             {
               id: "fri-6",
@@ -1844,166 +2201,182 @@
               start: "2026-12-11T18:40:00+11:00",
               end: "2026-12-11T19:05:00+11:00",
               name: "Housekeeping",
-              genre: "Festival Break & Announcements",
+              genre: "Festival Break",
               tier: "break",
-              note: "Festival Break — Important site updates and announcements from Aunty."
+              ticked: false,
+              note: "Festival announcements, safety reminders, and Sup' updates."
             },
             {
               id: "fri-7",
-              time: "7:05 – 7:45 PM",
+              time: "7:05 PM – 7:45 PM",
               start: "2026-12-11T19:05:00+11:00",
               end: "2026-12-11T19:45:00+11:00",
               name: "Spike Fuck",
-              genre: "Post-Punk / New Wave / Alt-Country",
-              tier: "low",
-              note: "Do Not Go — Bleak, confrontational post-punk/new wave; sharp departure from upbeat groove history."
+              genre: "Post-Punk / New Wave",
+              tier: "avoid",
+              ticked: false,
+              note: "Bleak, confrontational post-punk; far from your upbeat, groove-driven history."
             },
             {
               id: "fri-8",
-              time: "8:05 – 8:50 PM",
+              time: "8:05 PM – 8:50 PM",
               start: "2026-12-11T20:05:00+11:00",
               end: "2026-12-11T20:50:00+11:00",
               name: "Suzanne Ciani",
-              genre: "Modular Synth / Ambient / Electronic",
+              genre: "Modular Synth / Ambient",
               tier: "neutral",
-              note: "Legendary analog synth pioneer; great electronic roots, though ambient and beatless."
+              ticked: false,
+              note: "Legendary analog synth pioneer; beatless ambient electronic textures."
             },
             {
               id: "fri-9",
-              time: "9:25 – 10:25 PM",
+              time: "9:25 PM – 10:25 PM",
               start: "2026-12-11T21:25:00+11:00",
               end: "2026-12-11T22:25:00+11:00",
               name: "Dijon",
-              genre: "Alternative R&B / Neo-Soul / Experimental Pop",
+              genre: "Alt R&B / Neo-Soul",
               tier: "high",
-              note: "Raw, soulful, groove-centric vocals and live-band dynamics aligned with expressive, rhythmic music."
+              ticked: false,
+              note: "Raw, soulful, groove-centric vocals and live-band dynamics."
             },
             {
               id: "fri-10",
-              time: "11:00 – 11:50 PM",
+              time: "11:00 PM – 11:50 PM",
               start: "2026-12-11T23:00:00+11:00",
               end: "2026-12-11T23:50:00+11:00",
               name: "The Dandy Warhols",
-              genre: "Alternative Rock / Psychedelic Pop",
+              genre: "Alt Rock / Psych Pop",
               tier: "high",
-              note: "Hazy, groove-laden '90s/2000s psych-rock hooks sitting nicely alongside RHCP and melodic rock."
+              ticked: false,
+              note: "Hazy, groove-laden '90s/2000s psych-rock hooks sitting nicely alongside RHCP."
             },
             {
               id: "fri-11",
-              time: "12:20 – 1:05 AM (Sat)",
+              time: "12:20 AM – 1:05 AM",
               start: "2026-12-12T00:20:00+11:00",
               end: "2026-12-12T01:05:00+11:00",
               name: "Fat Dog",
-              genre: "Dance-Punk / New Rave / Electro-Punk",
-              tier: "modhigh",
+              genre: "Dance-Punk / New Rave",
+              tier: "mod-high",
+              ticked: false,
               note: "Chaotic, high-energy rave-punk built for late-night festival crowds."
             },
             {
               id: "fri-12",
-              time: "1:20 – 2:00 AM (Sat)",
+              time: "1:20 AM – 2:00 AM",
               start: "2026-12-12T01:20:00+11:00",
               end: "2026-12-12T02:00:00+11:00",
               name: "Sophia Stel",
-              genre: "Alt-Pop / Trip-Hop / Hyperpop",
+              genre: "Alt-Pop / Trip-Hop",
               tier: "neutral",
-              note: "Blends trip-hop beats (adjacent to Nightmares On Wax) with modern hyperpop edges."
+              ticked: false,
+              note: "Blends trip-hop beats (adjacent to Nightmares On Wax) with modern alt-pop."
             },
             {
               id: "fri-13",
-              time: "2:10 – 2:55 AM (Sat)",
+              time: "2:10 AM – 2:55 AM",
               start: "2026-12-12T02:10:00+11:00",
               end: "2026-12-12T02:55:00+11:00",
               name: "DJ Love",
               genre: "Hard House / Club",
               tier: "neutral",
-              note: "Fast, high-octane hard house; shares DNA with dance/house listens, turned up to 11."
+              ticked: false,
+              note: "Fast, high-octane hard house turned up to 11 for 2 AM."
             },
             {
               id: "fri-14",
-              time: "3:00 – 4:00 AM (Sat)",
+              time: "3:00 AM – 4:00 AM",
               start: "2026-12-12T03:00:00+11:00",
               end: "2026-12-12T04:00:00+11:00",
               name: "Emelyne",
-              genre: "Bass / Funk / Groove / Electronic",
+              genre: "Bass / Funk / Electronic",
               tier: "high",
-              note: "Melbourne selector known for deep, funky, bass-heavy sets bridging soul, groove, and club music."
+              ticked: false,
+              note: "Melbourne selector spinning deep, funky, bass-heavy groove sets."
             },
             {
               id: "fri-15",
-              time: "4:00 – 10:00 AM (Sat)",
+              time: "4:00 AM – 10:00 AM",
               start: "2026-12-12T04:00:00+11:00",
               end: "2026-12-12T10:00:00+11:00",
               name: "Silence Wedge",
-              genre: "Festival Break & Quiet Hours",
+              genre: "Festival Break (Quiet Hours)",
               tier: "break",
-              note: "Festival Break — Sound system off in the Sup' for sleep and camp recovery."
+              ticked: false,
+              note: "Mandatory amphitheatre sound curfew—head back to camp and recharge."
             }
           ]
         },
         {
           id: "sat",
           title: "Saturday, 12 December",
-          subtitle: "MC: Shorty, Uncle Barry • Interstitial Soundtrack by: Charlie Miller, Bridget Small, DJ Sure",
+          subtitle: "MC: Shorty, Uncle Barry • Interstitial Soundtrack: Charlie Miller, Bridget Small, DJ Sure",
           items: [
             {
               id: "sat-16",
-              time: "10:00 – 10:40 AM",
+              time: "10:00 AM – 10:40 AM",
               start: "2026-12-12T10:00:00+11:00",
               end: "2026-12-12T10:40:00+11:00",
               name: "City of Ballarat Municipal Brass Band",
               genre: "Brass Band",
-              tier: "neutral",
-              note: "Festival Tradition — Classic Meredith morning wake-up call; pure brass band nostalgia."
+              tier: "break",
+              ticked: false,
+              note: "Classic Meredith morning wake-up call in the amphitheatre."
             },
             {
               id: "sat-17",
-              time: "11:00 – 11:40 AM",
+              time: "11:00 AM – 11:40 AM",
               start: "2026-12-12T11:00:00+11:00",
               end: "2026-12-12T11:40:00+11:00",
               name: "Blue Communications",
-              genre: "Indie Rock / Jangle Pop / Noise Rock",
+              genre: "Indie Rock / Jangle Pop",
               tier: "neutral",
-              note: "Sun-soaked Melbourne guitar pop/rock with scruffy edges; solid morning guitar music."
+              ticked: false,
+              note: "Sun-soaked Melbourne guitar pop/rock with scruffy edges."
             },
             {
               id: "sat-18",
-              time: "12:00 – 12:40 PM",
+              time: "12:00 PM – 12:40 PM",
               start: "2026-12-12T12:00:00+11:00",
               end: "2026-12-12T12:40:00+11:00",
               name: "Tara Clerkin Trio",
-              genre: "Jazz-Rock / Trip-Hop / Avant-Folk",
+              genre: "Jazz-Rock / Trip-Hop",
               tier: "high",
-              note: "Dubby, head-nodding, meditative trip-hop and jazz-rock; great fit alongside Nightmares On Wax and Khruangbin."
+              ticked: false,
+              note: "Dubby, head-nodding, meditative trip-hop and jazz-rock (Nightmares On Wax vibes)."
             },
             {
               id: "sat-19",
-              time: "1:00 – 1:40 PM",
+              time: "1:00 PM – 1:40 PM",
               start: "2026-12-12T13:00:00+11:00",
               end: "2026-12-12T13:40:00+11:00",
               name: "Docker River Band",
               genre: "Desert Reggae / Rock / Soul",
               tier: "high",
-              note: "Upbeat Central Australian desert reggae and soul with dreamy guitar and bass grooves (Bob Marley / Khruangbin vibe)."
+              ticked: false,
+              note: "Upbeat Central Australian desert reggae and soul with dreamy guitar grooves."
             },
             {
               id: "sat-20",
-              time: "2:00 – 2:40 PM",
+              time: "2:00 PM – 2:40 PM",
               start: "2026-12-12T14:00:00+11:00",
               end: "2026-12-12T14:40:00+11:00",
               name: "Twisted Teens",
-              genre: "Garage Punk / Slacker Rock / Alt-Country",
-              tier: "low",
-              note: "Do Not Go — Scuzzy New Orleans garage-punk; energetic, though less polished/groovy than usual picks."
+              genre: "Garage Punk / Slacker Rock",
+              tier: "avoid",
+              ticked: false,
+              note: "Scuzzy New Orleans garage-punk; less polished/groovy than your usual picks."
             },
             {
               id: "sat-21",
-              time: "3:00 – 3:40 PM",
+              time: "3:00 PM – 3:40 PM",
               start: "2026-12-12T15:00:00+11:00",
               end: "2026-12-12T15:40:00+11:00",
               name: "Killing Heidi",
-              genre: "Australian Alternative Rock / Pop-Rock",
-              tier: "modhigh",
-              note: "Nostalgic late-'90s/2000s Aussie alt-rock anthems; fits the same era/energy as The All-American Rejects and RHCP."
+              genre: "Aussie Alt-Rock / Pop-Rock",
+              tier: "mod-high",
+              ticked: false,
+              note: "Nostalgic late-'90s/2000s Aussie alt-rock anthems."
             },
             {
               id: "sat-22",
@@ -2011,39 +2384,43 @@
               start: "2026-12-12T15:40:00+11:00",
               end: "2026-12-12T16:10:00+11:00",
               name: "Housekeeping",
-              genre: "Festival Break & Announcements",
+              genre: "Festival Break",
               tier: "break",
-              note: "Festival Break — Afternoon site announcements and updates in the amphitheatre."
+              ticked: false,
+              note: "Afternoon Sup' announcements and stage changeover break."
             },
             {
               id: "sat-23",
-              time: "4:10 – 5:00 PM",
+              time: "4:10 PM – 5:00 PM",
               start: "2026-12-12T16:10:00+11:00",
               end: "2026-12-12T17:00:00+11:00",
               name: "D Train & Mondo Freaks",
               genre: "Post-Disco / Boogie / Funk",
-              tier: "veryhigh",
-              note: "Classic '80s boogie/funk and disco edits; tailor-made for fans of Daft Punk, Michael Jackson, and Boney M."
+              tier: "very-high",
+              ticked: false,
+              note: "Classic '80s boogie/funk and disco edits—tailor-made for Daft Punk, MJ & Boney M fans."
             },
             {
               id: "sat-24",
-              time: "5:20 – 6:20 PM",
+              time: "5:20 PM – 6:20 PM",
               start: "2026-12-12T17:20:00+11:00",
               end: "2026-12-12T18:20:00+11:00",
               name: "Jorg Kuning",
               genre: "Electro / IDM / Dubby House",
-              tier: "modhigh",
-              note: "Playful, bass-heavy UK electro and house with intricate synth work nodding toward Daft Punk's electronic side."
+              tier: "mod-high",
+              ticked: false,
+              note: "Playful, bass-heavy UK electro and house with intricate synth work."
             },
             {
               id: "sat-25",
-              time: "6:40 – 7:20 PM",
+              time: "6:40 PM – 7:20 PM",
               start: "2026-12-12T18:40:00+11:00",
               end: "2026-12-12T19:20:00+11:00",
               name: "Show Me The Body",
-              genre: "Hardcore Punk / Noise Rock / Punk-Rap",
-              tier: "low",
-              note: "Do Not Go — Aggressive, banjo-driven NYC hardcore; harsher and less melodic than your rotation."
+              genre: "Hardcore Punk / Noise Rock",
+              tier: "avoid",
+              ticked: false,
+              note: "Aggressive, banjo-driven NYC hardcore; harsh and non-melodic."
             },
             {
               id: "sat-26",
@@ -2051,212 +2428,249 @@
               start: "2026-12-12T19:20:00+11:00",
               end: "2026-12-12T19:50:00+11:00",
               name: "Housekeeping",
-              genre: "Festival Break & Announcements",
+              genre: "Festival Break",
               tier: "break",
-              note: "Festival Break — Evening housekeeping before the Saturday night headline run."
+              ticked: false,
+              note: "Evening Sup' announcements and dinner/camp reset window."
             },
             {
               id: "sat-27",
-              time: "7:50 – 8:40 PM",
+              time: "7:50 PM – 8:40 PM",
               start: "2026-12-12T19:50:00+11:00",
               end: "2026-12-12T20:40:00+11:00",
               name: "Hiatus Kaiyote",
-              genre: "Future Soul / Neo-Soul / Jazz-Funk",
-              tier: "veryhigh",
-              note: "Melbourne's premier polyrhythmic neo-soul/funk outfit; an immediate standout match for intricate groove and funk."
+              genre: "Future Soul / Neo-Soul / Funk",
+              tier: "high",
+              ticked: false,
+              note: "Melbourne's premier polyrhythmic neo-soul/funk outfit—standout match for intricate groove."
             },
             {
               id: "sat-28",
-              time: "9:05 – 10:05 PM",
+              time: "9:05 PM – 10:05 PM",
               start: "2026-12-12T21:05:00+11:00",
               end: "2026-12-12T22:05:00+11:00",
               name: "Eddy Current Suppression Ring",
               genre: "Garage Rock / Punk Rock",
-              tier: "modhigh",
-              note: "Iconic Melbourne garage-rock driven by infectious, minimalist basslines and guitar riffs."
+              tier: "mod-high",
+              ticked: false,
+              note: "Iconic Melbourne garage-rock driven by infectious, minimalist basslines."
             },
             {
               id: "sat-29",
-              time: "10:30 – 11:30 PM",
+              time: "10:30 PM – 11:30 PM",
               start: "2026-12-12T22:30:00+11:00",
               end: "2026-12-12T23:30:00+11:00",
               name: "underscores",
-              genre: "Hyperpop / Electronic / Pop-Punk",
-              tier: "low",
-              note: "Do Not Go — Genre-mashing hyperpop with dubstep and pop-punk flashes; quite maximalist."
+              genre: "Hyperpop / Electronic",
+              tier: "avoid",
+              ticked: false,
+              note: "Genre-mashing hyperpop with dubstep flashes; quite maximalist."
             },
             {
               id: "sat-30",
-              time: "12:00 – 1:00 AM (Sun)",
+              time: "12:00 AM – 1:00 AM",
               start: "2026-12-13T00:00:00+11:00",
               end: "2026-12-13T01:00:00+11:00",
               name: "Fcukers",
-              genre: "Electro-Pop / Indie Dance / UK Garage",
-              tier: "veryhigh",
-              note: "Sleek, infectious indie-dance and club grooves right in the wheelhouse of The Knocks & SOFI TUKKER and Daft Punk."
+              genre: "Electro-Pop / Indie Dance",
+              tier: "high",
+              ticked: false,
+              note: "Sleek, infectious indie-dance and club grooves right in The Knocks / Daft Punk wheelhouse."
             },
             {
               id: "sat-31",
-              time: "1:18 – 1:30 AM (Sun)",
+              time: "1:18 AM – 1:30 AM",
               start: "2026-12-13T01:18:00+11:00",
               end: "2026-12-13T01:30:00+11:00",
               name: "Meredith Sky Show",
-              genre: "Festival Break & Fireworks Spectacle",
+              genre: "Festival Break (Spectacle)",
               tier: "break",
-              note: "Festival Break — Annual midnight/late-night visual sky show over the Supernatural Amphitheatre."
+              ticked: false,
+              note: "Midnight-plus sky spectacle above the Supernatural Amphitheatre."
             },
             {
               id: "sat-32",
-              time: "1:30 – 3:00 AM (Sun)",
+              time: "1:30 AM – 3:00 AM",
               start: "2026-12-13T01:30:00+11:00",
               end: "2026-12-13T03:00:00+11:00",
               name: "DJ Seinfeld",
               genre: "Lo-Fi House / Melodic Electronic",
               tier: "high",
-              note: "Emotional, groove-driven house music bridging chill downtempo textures with peak-time dancefloor energy."
+              ticked: false,
+              note: "Emotional, groove-driven house bridging chill downtempo with peak-time energy."
             },
             {
               id: "sat-33",
-              time: "3:00 – 5:00 AM (Sun)",
+              time: "3:00 AM – 5:00 AM",
               start: "2026-12-13T03:00:00+11:00",
               end: "2026-12-13T05:00:00+11:00",
               name: "Yikes",
-              genre: "Deep / Broken Beat / Percussive House",
+              genre: "Deep / Broken Beat / House",
               tier: "high",
-              note: "Eclectic, percussive, rhythm-focused selections keeping the funk and groove alive into the early morning."
+              ticked: false,
+              note: "Eclectic, percussive, rhythm-focused selections keeping the funk alive late."
             },
             {
               id: "sat-34",
-              time: "5:00 – 7:00 AM (Sun)",
+              time: "5:00 AM – 7:00 AM",
               start: "2026-12-13T05:00:00+11:00",
               end: "2026-12-13T07:00:00+11:00",
               name: "Marcellus Pittman",
               genre: "Detroit House / Disco / Funk",
-              tier: "veryhigh",
-              note: "Legendary Detroit selector spinning deep, soulful house, disco, and funk—ideal sunrise music."
+              tier: "high",
+              ticked: false,
+              note: "Legendary Detroit selector spinning deep, soulful house, disco, and funk at sunrise."
             }
           ]
         },
         {
           id: "sun",
           title: "Sunday, 13 December",
-          subtitle: "Special Guest MC: Zelda Moon • Interstitial Soundtrack by: Greg Sher",
+          subtitle: "Interstitial Soundtrack: Greg Sher",
           items: [
             {
               id: "sun-35",
-              time: "7:00 – 9:00 AM",
+              time: "7:00 AM – 9:00 AM",
               start: "2026-12-13T07:00:00+11:00",
               end: "2026-12-13T09:00:00+11:00",
               name: "Silence Wedge",
-              genre: "Festival Break & Quiet Hours",
+              genre: "Festival Break (Quiet Hours)",
               tier: "break",
-              note: "Festival Break — Morning quiet hours in the Sup' after Marcellus Pittman's sunrise set."
+              ticked: false,
+              note: "Morning amphitheatre quiet hours before Sunday's finale."
             },
             {
               id: "sun-36",
-              time: "9:00 – 9:40 AM",
+              time: "9:00 AM – 9:40 AM",
               start: "2026-12-13T09:00:00+11:00",
               end: "2026-12-13T09:40:00+11:00",
               name: "Master Song Tai Chi",
-              genre: "Tai Chi & Morning Stretch",
+              genre: "Wellness / Tai Chi",
               tier: "break",
-              note: "Festival Break — Gentle Sunday morning movement and recovery session in the amphitheatre."
+              ticked: false,
+              note: "Gentle morning movement and stretch session in the Sup'."
             },
             {
               id: "sun-37",
-              time: "10:00 – 10:40 AM",
+              time: "10:00 AM – 10:40 AM",
               start: "2026-12-13T10:00:00+11:00",
               end: "2026-12-13T10:40:00+11:00",
               name: "Nū",
               genre: "Experimental Electronic / Ambient",
-              tier: "low",
-              note: "Do Not Go — Avant-garde electronic textures; atmospheric, though outside your core rotation."
+              tier: "avoid",
+              ticked: false,
+              note: "Avant-garde electronic textures; sparser than your usual rotation."
             },
             {
               id: "sun-38",
-              time: "11:00 – 11:40 AM",
+              time: "11:00 AM – 11:40 AM",
               start: "2026-12-13T11:00:00+11:00",
               end: "2026-12-13T11:40:00+11:00",
               name: "Hana Stretton",
               genre: "Ambient Folk / Lo-Fi",
-              tier: "low",
-              note: "Do Not Go — Quiet, minimalist acoustic guitar and field recordings; much sparser than your usual tracks."
+              tier: "avoid",
+              ticked: false,
+              note: "Quiet, minimalist acoustic guitar and field recordings."
             },
             {
               id: "sun-39",
-              time: "12:00 – 12:40 PM",
+              time: "12:00 PM – 12:40 PM",
               start: "2026-12-13T12:00:00+11:00",
               end: "2026-12-13T12:40:00+11:00",
               name: "The Bures Band",
               genre: "Folk-Rock / Blues / Americana",
               tier: "high",
-              note: "Classic, warm blues-infused folk-rock and guitar work pairing easily with Khruangbin and Frusciante's melodic side."
+              ticked: false,
+              note: "Warm blues-infused folk-rock and guitar work pairing easily with Khruangbin."
             },
             {
               id: "sun-40",
-              time: "1:00 – 1:40 PM",
+              time: "1:00 PM – 1:40 PM",
               start: "2026-12-13T13:00:00+11:00",
               end: "2026-12-13T13:40:00+11:00",
               name: "Birdsnake",
-              genre: "Downtempo / Psychedelic Electronica",
-              tier: "veryhigh",
-              note: "Melbourne synth collective blending organic jams with psychedelic, dubby downtempo grooves (Nightmares On Wax meets Khruangbin)."
+              genre: "Downtempo / Psych Electronica",
+              tier: "high",
+              ticked: false,
+              note: "Melbourne synth collective blending organic jams with dubby downtempo grooves."
             },
             {
               id: "sun-41",
-              time: "2:00 – 2:30 PM",
+              time: "2:00 PM – 2:30 PM",
               start: "2026-12-13T14:00:00+11:00",
               end: "2026-12-13T14:30:00+11:00",
-              name: "The Meredith Gift",
-              genre: "Festival Break & Annual Footrace",
+              name: "The Meredith Gift with Gabriella Bartonova and The Huxleys",
+              genre: "Festival Break (Tradition)",
               tier: "break",
-              note: "Festival Break — Iconic Meredith nude footrace around the amphitheatre with Gabriella Bartonova and The Huxleys."
+              ticked: false,
+              note: "With Gabriella Bartonova and The Huxleys—iconic nude running race tradition."
             },
             {
               id: "sun-42",
-              time: "2:30 – 3:00 PM",
+              time: "2:30 PM – 3:00 PM",
               start: "2026-12-13T14:30:00+11:00",
               end: "2026-12-13T15:00:00+11:00",
               name: "Salmon Sisters",
               genre: "Cabaret / Comedy / Performance",
-              tier: "neutral",
-              note: "Festival Finale — Theatrical closing variety/cabaret act to wrap up the weekend."
+              tier: "break",
+              ticked: false,
+              note: "Theatrical closing variety/cabaret act wrapping up the Sup'."
             },
             {
               id: "sun-43",
+              time: "3:00 PM – 4:30 PM",
+              start: "2026-12-13T15:00:00+11:00",
+              end: "2026-12-13T16:30:00+11:00",
+              name: "Special Guest MC: Zelda Moon",
+              genre: "Festival Wrap / Interstitials",
+              tier: "break",
+              ticked: false,
+              note: "Closing announcements and final interstitials with Greg Sher before gates close."
+            },
+            {
+              id: "sun-44",
               time: "4:30 PM",
               start: "2026-12-13T16:30:00+11:00",
-              end: "2026-12-13T17:00:00+11:00",
+              end: "2026-12-13T17:30:00+11:00",
               name: "Gates Close",
-              genre: "Festival Break & Camp Pack-Down",
+              genre: "Festival End",
               tier: "break",
-              note: "Festival Break — All campers off-site as Meredith 34 wraps up."
+              ticked: false,
+              note: "Safe travels home from the Meredith Supernatural Amphitheatre!"
             }
           ]
         }
       ];
 
       /* ----------------------------------------------------------------------
-         3. LOCALSTORAGE STATE MANAGEMENT (mmf26_v5_ticks & mmf26_v5_custom)
+         3. LOCALSTORAGE STATE MANAGEMENT (dookscremp_mmf26_v5)
          ---------------------------------------------------------------------- */
-      const TICK_STORAGE_KEY = 'mmf26_v5_ticks';
-      const CUSTOM_STORAGE_KEY = 'mmf26_v5_custom';
+      function buildDefaultTicks() {
+        return new Set();
+      }
 
-      let tickedSet = new Set();
-      try {
-        const rawTicks = JSON.parse(localStorage.getItem(TICK_STORAGE_KEY) || '[]');
-        if (Array.isArray(rawTicks)) tickedSet = new Set(rawTicks);
-      } catch (e) {}
-
+      const STORAGE_KEY = 'dookscremp_mmf26_v5';
+      let tickedSet = buildDefaultTicks();
       let customMap = {};
+
       try {
-        const rawCustom = JSON.parse(localStorage.getItem(CUSTOM_STORAGE_KEY) || '{}');
-        if (rawCustom && typeof rawCustom === 'object') customMap = rawCustom;
-      } catch (e) {}
+        const savedRaw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (savedRaw && typeof savedRaw === 'object') {
+          if (Array.isArray(savedRaw.ticks)) {
+            tickedSet = new Set(savedRaw.ticks);
+          }
+          if (savedRaw.custom && typeof savedRaw.custom === 'object') {
+            customMap = savedRaw.custom;
+          }
+        }
+      } catch (e) {
+        tickedSet = buildDefaultTicks();
+        customMap = {};
+      }
 
       let currentTab = 'schedule';
       let filterDay = 'all';
-      let filterCat = 'all';
+      let activeFilters = new Set();
       let customSearch = '';
       let customDay = 'all';
       let simTimeMs = null;
@@ -2270,32 +2684,67 @@
         },
         sat: {
           start: new Date('2026-12-12T10:00:00+11:00').getTime(),
-          end: new Date('2026-12-13T06:59:00+11:00').getTime()
+          end: new Date('2026-12-13T07:00:00+11:00').getTime()
         },
         sun: {
           start: new Date('2026-12-13T07:00:00+11:00').getTime(),
-          end: new Date('2026-12-13T17:00:00+11:00').getTime()
+          end: new Date('2026-12-13T17:30:00+11:00').getTime()
         }
       };
 
       /* ----------------------------------------------------------------------
-         4. AUSTRALIAN CHELSEA / BLUNDSTONE BOOT VECTOR SVG HELPER
+         4. WEATHERED BROWN LEATHER CHELSEA BOOT + RAINBOW BURST SVG HELPER
          ---------------------------------------------------------------------- */
       function bootSvg(size, extraClass) {
-        const s = size || 13;
+        const s = size || 15;
         const cls = extraClass ? extraClass : 'boot-icon';
-        return '<svg class="' + cls + '" width="' + s + '" height="' + s + '" viewBox="0 0 32 32" fill="none" aria-hidden="true">' +
-          '<path d="M8.5 3.5V6.5M16.5 3.5V6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
-          '<path d="M7.5 6.5H17.5V15.5C17.5 17 18.6 18.1 20.2 18.5L24.8 19.6C26.9 20.1 28.2 21.8 28.2 23.8V25.2H6.5V22.8C6.5 21.6 7 20.5 7.8 19.7L8.2 19.3C8.5 19 8.7 18.5 8.7 18V6.5H7.5Z" fill="currentColor"/>' +
-          '<path d="M11.2 8.2H14.5V14.2C14.5 15.1 13.8 15.8 12.85 15.8C11.9 15.8 11.2 15.1 11.2 14.2V8.2Z" fill="#FEF6E6" fill-opacity="0.42"/>' +
-          '<path d="M6 25.2H28.7V27.4H24.6V26.7H22.4V27.4H19.4V26.7H17.2V27.4H13.5V25.9H11.5V28H6V25.2Z" fill="currentColor"/>' +
+        const uid = 'b' + Math.random().toString(36).slice(2, 7);
+        return '<svg class="' + cls + '" width="' + s + '" height="' + s + '" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
+          '<defs>' +
+            '<linearGradient id="' + uid + '-leather" x1="12" y1="22" x2="52" y2="50" gradientUnits="userSpaceOnUse">' +
+              '<stop offset="0%" stop-color="#A66A3E"/>' +
+              '<stop offset="48%" stop-color="#764728"/>' +
+              '<stop offset="100%" stop-color="#3E2414"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + uid + '-toe" x1="10" y1="40" x2="26" y2="50" gradientUnits="userSpaceOnUse">' +
+              '<stop offset="0%" stop-color="#BA7A49"/>' +
+              '<stop offset="100%" stop-color="#6A3E21"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<!-- Celebratory Rainbow Burst Rays -->' +
+          '<g stroke-width="2.1" stroke-linecap="round">' +
+            '<line x1="25" y1="14" x2="21" y2="7" stroke="#F4A623"/>' +
+            '<line x1="34" y1="12" x2="34" y2="5" stroke="#D92672"/>' +
+            '<line x1="43" y1="14" x2="47" y2="7" stroke="#3B82A6"/>' +
+            '<line x1="51" y1="20" x2="57" y2="15" stroke="#EA580C"/>' +
+            '<line x1="55" y1="29" x2="61" y2="27" stroke="#2563EB"/>' +
+            '<line x1="55" y1="39" x2="61" y2="41" stroke="#D92672"/>' +
+            '<line x1="16" y1="22" x2="10" y2="17" stroke="#EA580C"/>' +
+            '<line x1="11" y1="32" x2="4" y2="30" stroke="#3B82A6"/>' +
+            '<line x1="20" y1="56" x2="17" y2="61" stroke="#F4A623"/>' +
+            '<line x1="32" y1="56" x2="32" y2="62" stroke="#2563EB"/>' +
+            '<line x1="44" y1="55" x2="47" y2="61" stroke="#D92672"/>' +
+          '</g>' +
+          '<!-- Front & Back Pull Loops -->' +
+          '<path d="M29.5 18.5C28.5 14 32.5 13 33.5 18" stroke="#5A3720" stroke-width="2.3" stroke-linecap="round"/>' +
+          '<path d="M45.5 17C46.5 12.5 50.5 13 49 18" stroke="#5A3720" stroke-width="2.3" stroke-linecap="round"/>' +
+          '<!-- Main Weathered Leather Boot Upper -->' +
+          '<path d="M28.5 18.5L49 16.5L52.5 41.5L12.5 48.5C11.5 44.5 14 40.5 18.5 39L27.5 33.5L28.5 18.5Z" fill="url(#' + uid + '-leather)" stroke="#231A16" stroke-width="1.3" stroke-linejoin="round"/>' +
+          '<!-- Toe Cap Overlay & Stitching -->' +
+          '<path d="M12.5 48.5C11.5 44.5 14 40.5 18.5 39L22.5 46.8L12.5 48.5Z" fill="url(#' + uid + '-toe)" stroke="#231A16" stroke-width="1.1"/>' +
+          '<path d="M18.5 39L22.5 46.8" stroke="#D7A174" stroke-width="1" stroke-dasharray="1.6 1.4"/>' +
+          '<path d="M27.8 33.5C32 34.5 35 38.5 36.2 44.3" stroke="#D7A174" stroke-width="1" stroke-dasharray="1.6 1.4"/>' +
+          '<!-- Elastic Side Gore Panel -->' +
+          '<path d="M35.5 18L43.5 17.2L44.5 30.5C44.8 33.8 42.6 36.2 39.8 36.5C37 36.8 35.2 34.6 35 31.3L35.5 18Z" fill="#2E2926" stroke="#231A16" stroke-width="1"/>' +
+          '<!-- Heavy Lugged Sole & Heel -->' +
+          '<path d="M11.8 48.5L53.2 41.2L54.2 46.2L44.5 47.9L43.8 45.4L34.5 47L35.1 49.6L12.6 53.5L11.8 48.5Z" fill="#26211E" stroke="#18110E" stroke-width="1.1" stroke-linejoin="round"/>' +
         '</svg>';
       }
 
       function renderTierBadgeInner(tier) {
         const label = escapeHtml(TIER_LABELS[tier] || 'Neutral');
-        if (tier === 'veryhigh') {
-          return bootSvg(13) + '<span>' + label + '</span>';
+        if (tier === 'very-high') {
+          return bootSvg(15) + '<span>' + label + '</span>';
         }
         return '<span>' + label + '</span>';
       }
@@ -2319,20 +2768,130 @@
         };
       }
 
-      function persistTicks() {
+      function saveState() {
         try {
-          localStorage.setItem(TICK_STORAGE_KEY, JSON.stringify(Array.from(tickedSet)));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            ticks: Array.from(tickedSet),
+            custom: customMap
+          }));
         } catch (e) {}
-        const countStr = String(tickedSet.size);
-        document.getElementById('tickedCounter').textContent = countStr;
-        document.getElementById('tickTabBadge').textContent = countStr;
+        const tabBadgeEl = document.getElementById('tickTabBadge');
+        if (tabBadgeEl) tabBadgeEl.textContent = String(tickedSet.size);
+        updateLegendCounts();
       }
 
-      function persistCustom() {
-        try {
-          localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(customMap));
-        } catch (e) {}
+      function updateLegendCounts() {
+        const counts = {
+          'all': 0,
+          'very-high': 0,
+          'high': 0,
+          'mod-high': 0,
+          'neutral': 0,
+          'break': 0,
+          'avoid': 0
+        };
+        let tickedInDay = 0;
+
+        DEFAULT_SCHEDULE.forEach(function (day) {
+          if (filterDay !== 'all' && day.id !== filterDay) return;
+          day.items.forEach(function (rawItem) {
+            const resolved = getResolvedItem(rawItem);
+            counts.all += 1;
+            if (counts[resolved.tier] !== undefined) {
+              counts[resolved.tier] += 1;
+            }
+            if (tickedSet.has(rawItem.id)) {
+              tickedInDay += 1;
+            }
+          });
+        });
+
+        Object.keys(counts).forEach(function (key) {
+          const el = document.getElementById('count-' + key);
+          if (el) el.textContent = String(counts[key]);
+        });
+
+        const tickedEl = document.getElementById('tickedCounter');
+        if (tickedEl) tickedEl.textContent = String(tickedInDay);
       }
+
+      /* ----------------------------------------------------------------------
+         SINGLE-BOOT ENFORCEMENT & SWAP NOTIFICATION
+         ---------------------------------------------------------------------- */
+      let bootToastTimer = null;
+
+      function showBootToast(htmlMessage) {
+        const toastEl = document.getElementById('bootToast');
+        const textEl = document.getElementById('bootToastText');
+        const iconEl = document.getElementById('bootToastIcon');
+        if (!toastEl || !textEl) return;
+
+        if (iconEl && !iconEl.innerHTML) {
+          iconEl.innerHTML = bootSvg(22);
+        }
+        textEl.innerHTML = htmlMessage;
+        toastEl.classList.add('show');
+
+        if (bootToastTimer) clearTimeout(bootToastTimer);
+        bootToastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 4400);
+      }
+
+      function enforceSingleBoot(preferredId, announceSwap) {
+        let keeperId = preferredId || null;
+        const allBootActs = [];
+
+        DEFAULT_SCHEDULE.forEach(function (day) {
+          day.items.forEach(function (it) {
+            const ov = customMap[it.id] || {};
+            const effectiveTier = ov.tier !== undefined ? ov.tier : it.tier;
+            if (effectiveTier === 'very-high') {
+              allBootActs.push(it);
+            }
+          });
+        });
+
+        if (!keeperId && allBootActs.length > 0) {
+          const userBoot = allBootActs.find(function (it) {
+            return customMap[it.id] && customMap[it.id].tier === 'very-high';
+          });
+          keeperId = userBoot ? userBoot.id : allBootActs[0].id;
+        }
+
+        const demotedNames = [];
+        allBootActs.forEach(function (it) {
+          if (it.id !== keeperId) {
+            if (!customMap[it.id]) customMap[it.id] = {};
+            customMap[it.id].tier = 'high';
+            demotedNames.push(it.name);
+          }
+        });
+
+        if (announceSwap && keeperId) {
+          let newBootName = '';
+          DEFAULT_SCHEDULE.forEach(function (day) {
+            day.items.forEach(function (it) {
+              if (it.id === keeperId) newBootName = it.name;
+            });
+          });
+          if (newBootName) {
+            if (demotedNames.length > 0) {
+              showBootToast(
+                'Boot transferred to <strong>' + escapeHtml(newBootName) + '</strong>! (' +
+                escapeHtml(demotedNames.join(', ')) + ' moved to <strong>High Match</strong> — only 1 Boot per Sup\')'
+              );
+            } else {
+              showBootToast(
+                '<strong>' + escapeHtml(newBootName) + '</strong> now holds <strong>The Boot</strong> (your #1 Sup\' pick)!'
+              );
+            }
+          }
+        }
+      }
+
+      enforceSingleBoot(null, false);
+      saveState();
 
       /* ----------------------------------------------------------------------
          5. MELBOURNE TIME (AEDT) FORMATTING
@@ -2399,28 +2958,8 @@
         return div;
       }
 
-      function updateInstallButtonVisibility() {
-  const isStandalone =
-    window.matchMedia('(display-mode: standalone)').matches ||
-    window.matchMedia('(display-mode: fullscreen)').matches ||
-    window.matchMedia('(display-mode: minimal-ui)').matches ||
-    window.navigator.standalone === true;
-
-  const installButtons = document.querySelectorAll(
-    '.install-btn, [data-install-btn], #installAppBtn'
-  );
-
-  installButtons.forEach((btn) => {
-    btn.style.display = isStandalone ? 'none' : '';
-  });
-}
-
-// Run on load and whenever display mode changes
-updateInstallButtonVisibility();
-window.matchMedia('(display-mode: standalone)').addEventListener('change', updateInstallButtonVisibility);
-
-
       function renderSchedule() {
+        updateLegendCounts();
         const feed = document.getElementById('scheduleFeed');
         feed.innerHTML = '';
 
@@ -2445,17 +2984,16 @@ window.matchMedia('(display-mode: standalone)').addEventListener('change', updat
           if (simBtnLabel) simBtnLabel.textContent = 'Time Sim';
         }
 
-        const visibleDays = SCHEDULE_DATA.filter(function (d) {
+        const visibleDays = DEFAULT_SCHEDULE.filter(function (d) {
           return filterDay === 'all' || d.id === filterDay;
         });
 
         visibleDays.forEach(function (day) {
           const resolvedItems = day.items.map(getResolvedItem);
           const filteredItems = resolvedItems.filter(function (it) {
-            if (filterCat === 'ticked') return tickedSet.has(it.id);
-            if (filterCat === 'boothigh') return it.tier === 'veryhigh' || it.tier === 'high' || it.tier === 'modhigh';
-            if (filterCat === 'break') return it.tier === 'break';
-            return true;
+            if (activeFilters.size === 0) return true;
+            if (activeFilters.has('ticked') && tickedSet.has(it.id)) return true;
+            return activeFilters.has(it.tier);
           });
 
           const dayStartMs = new Date(day.items[0].start).getTime();
@@ -2522,8 +3060,8 @@ window.matchMedia('(display-mode: standalone)').addEventListener('change', updat
                 '</div>'
               : '';
 
-            const watermarkHtml = item.tier === 'veryhigh'
-              ? bootSvg(84, 'card-boot-watermark')
+            const watermarkHtml = item.tier === 'very-high'
+              ? bootSvg(96, 'card-boot-watermark')
               : '';
 
             card.innerHTML =
@@ -2582,16 +3120,16 @@ window.matchMedia('(display-mode: standalone)').addEventListener('change', updat
         feed.innerHTML = '';
 
         const q = customSearch.trim().toLowerCase();
-        const days = SCHEDULE_DATA.filter(function (d) {
+        const days = DEFAULT_SCHEDULE.filter(function (d) {
           return customDay === 'all' || d.id === customDay;
         });
 
         const tagOptions = [
-          { key: 'veryhigh', label: 'Boot Pick', boot: true },
+          { key: 'very-high', label: 'The Boot (1)', boot: true },
           { key: 'high', label: 'High' },
-          { key: 'modhigh', label: 'Mod–High' },
+          { key: 'mod-high', label: 'Mod–High' },
           { key: 'neutral', label: 'Neutral' },
-          { key: 'low', label: 'Do Not Go' },
+          { key: 'avoid', label: 'Do Not Go' },
           { key: 'break', label: 'Break' }
         ];
 
@@ -2620,12 +3158,12 @@ window.matchMedia('(display-mode: standalone)').addEventListener('change', updat
 
             const pillsHtml = tagOptions.map(function (opt) {
               const isSel = item.tier === opt.key;
-              const inner = (opt.boot ? bootSvg(13) : '') + '<span>' + escapeHtml(opt.label) + '</span>';
+              const inner = (opt.boot ? bootSvg(14) : '') + '<span>' + escapeHtml(opt.label) + '</span>';
               return '<button type="button" class="tag-choice-btn' + (isSel ? ' selected-' + opt.key : '') + '" data-choose-tier="' + opt.key + '" data-item-id="' + escapeHtml(item.id) + '">' + inner + '</button>';
             }).join('');
 
-            const editWatermarkHtml = item.tier === 'veryhigh'
-              ? bootSvg(84, 'card-boot-watermark')
+            const editWatermarkHtml = item.tier === 'very-high'
+              ? bootSvg(92, 'card-boot-watermark')
               : '';
 
             card.innerHTML =
@@ -2667,11 +3205,15 @@ window.matchMedia('(display-mode: standalone)').addEventListener('change', updat
         const isBrave = /Brave/i.test(ua);
         const isChrome = /Chrome|CriOS/i.test(ua) && !isEdge && !isSamsung && !isBrave;
         const isSafari = /Safari/i.test(ua) && !isChrome && !isFirefox && !isEdge && !isSamsung && !isBrave;
+        const isInApp = /FBAN|FBAV|Messenger|Instagram|Line\/|MicroMessenger/i.test(ua);
 
         let profile = 'desktop';
         let browserName = 'Desktop Browser';
 
-        if (isAndroid) {
+        if (isInApp) {
+          profile = 'inapp-messenger';
+          browserName = 'In-App Browser (Messenger / Social)';
+        } else if (isAndroid) {
           if (isSamsung) {
             profile = 'android-samsung';
             browserName = 'Samsung Internet';
@@ -2709,6 +3251,17 @@ window.matchMedia('(display-mode: standalone)').addEventListener('change', updat
         const activeProfile = sel === 'auto' ? env.profile : sel;
 
         const guides = {
+          'inapp-messenger':
+            '<div class="alert-box">' +
+              '<strong>Opened inside Messenger / Instagram?</strong> In-app browsers block "Add to Home Screen". Open this link in your main browser first!' +
+            '</div>' +
+            '<div class="info-box">' +
+              '<h3>2 Quick Steps:</h3>' +
+              '<ol>' +
+                '<li>Tap the <strong>three dots (⋮ / •••)</strong> or <strong>Share icon</strong> in the corner of Messenger/Instagram and tap <strong>"Open in Chrome"</strong> or <strong>"Open in Safari"</strong>.</li>' +
+                '<li>Once open in Chrome or Safari, tap <strong>Install app</strong> / <strong>Add to Home Screen</strong> to pin the Echidna icon for offline use at the Sup\'.</li>' +
+              '</ol>' +
+            '</div>',
           'android-chrome-local':
             '<div class="alert-box">' +
               '<strong>Why "Add to Home Screen" is missing right now:</strong> You opened this file directly from local storage (<code>' + escapeHtml(env.proto) + '//</code>). Android Chrome blocks home-screen installation on local files.' +
@@ -2772,8 +3325,35 @@ window.matchMedia('(display-mode: standalone)').addEventListener('change', updat
       }
 
       /* ----------------------------------------------------------------------
-         9. EVENT WIRING & INTERACTIONS
+         9. EVENT WIRING, STANDALONE INSTALL HIDING & INTERACTIONS
          ---------------------------------------------------------------------- */
+      function updateInstallButtonVisibility() {
+        const isStandalone =
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.matchMedia('(display-mode: fullscreen)').matches ||
+          window.matchMedia('(display-mode: minimal-ui)').matches ||
+          window.navigator.standalone === true;
+
+        const installButtons = document.querySelectorAll(
+          '#openInstallBtn, .install-btn, [data-install-btn]'
+        );
+
+        installButtons.forEach(function (btn) {
+          btn.style.display = isStandalone ? 'none' : '';
+        });
+      }
+
+      updateInstallButtonVisibility();
+      try {
+        window.matchMedia('(display-mode: standalone)').addEventListener('change', updateInstallButtonVisibility);
+      } catch (e) {}
+
+      // Populate static boot icon slots (legend, instructions modal)
+      document.querySelectorAll('[data-boot-slot]').forEach(function (slot) {
+        const sz = Number(slot.getAttribute('data-boot-slot')) || 15;
+        slot.innerHTML = bootSvg(sz);
+      });
+
       function switchTab(tabName) {
         currentTab = tabName;
         const schedView = document.getElementById('pageSchedule');
@@ -2800,7 +3380,7 @@ window.matchMedia('(display-mode: standalone)').addEventListener('change', updat
       document.getElementById('tabScheduleBtn').addEventListener('click', function () { switchTab('schedule'); });
       document.getElementById('tabCustomizeBtn').addEventListener('click', function () { switchTab('customize'); });
 
-      // Day & Category Filter Pills
+      // Day & Unified Legend Filter Pills
       document.querySelectorAll('.day-pill').forEach(function (btn) {
         btn.addEventListener('click', function () {
           filterDay = btn.getAttribute('data-day');
@@ -2810,14 +3390,54 @@ window.matchMedia('(display-mode: standalone)').addEventListener('change', updat
         });
       });
 
-      document.querySelectorAll('.cat-pill').forEach(function (btn) {
+      function syncLegendChipState() {
+        const isAllActive = activeFilters.size === 0;
+        document.querySelectorAll('.legend-chip').forEach(function (b) {
+          const cat = b.getAttribute('data-cat');
+          const isMatch = cat === 'all' ? isAllActive : activeFilters.has(cat);
+          b.classList.toggle('active', isMatch);
+          b.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        });
+
+        const hintEl = document.getElementById('legendFilterHint');
+        const clearBtn = document.getElementById('clearFiltersBtn');
+        if (hintEl) {
+          if (activeFilters.size === 0) {
+            hintEl.textContent = 'Tap multiple tags to combine filters';
+          } else if (activeFilters.size === 1) {
+            hintEl.textContent = '1 filter active • tap more tags to combine';
+          } else {
+            hintEl.textContent = activeFilters.size + ' filters combined (showing matching sets)';
+          }
+        }
+        if (clearBtn) {
+          clearBtn.classList.toggle('hidden', activeFilters.size < 2);
+        }
+      }
+
+      document.querySelectorAll('.legend-chip').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          filterCat = btn.getAttribute('data-cat');
-          document.querySelectorAll('.cat-pill').forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
+          const clickedCat = btn.getAttribute('data-cat');
+          if (clickedCat === 'all') {
+            activeFilters.clear();
+          } else if (activeFilters.has(clickedCat)) {
+            activeFilters.delete(clickedCat);
+          } else {
+            activeFilters.add(clickedCat);
+          }
+          syncLegendChipState();
           renderSchedule();
         });
       });
+
+      const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+      if (clearFiltersBtn) {
+        clearFiltersBtn.addEventListener('click', function () {
+          activeFilters.clear();
+          syncLegendChipState();
+          renderSchedule();
+        });
+      }
 
       // Checkbox Toggle Delegation
       document.getElementById('scheduleFeed').addEventListener('click', function (e) {
@@ -2829,7 +3449,7 @@ window.matchMedia('(display-mode: standalone)').addEventListener('change', updat
         } else {
           tickedSet.add(id);
         }
-        persistTicks();
+        saveState();
         renderSchedule();
       });
 
@@ -2922,7 +3542,10 @@ window.matchMedia('(display-mode: standalone)').addEventListener('change', updat
           const tier = tierBtn.getAttribute('data-choose-tier');
           if (!customMap[id]) customMap[id] = {};
           customMap[id].tier = tier;
-          persistCustom();
+          if (tier === 'very-high') {
+            enforceSingleBoot(id, true);
+          }
+          saveState();
           renderCustomize();
           return;
         }
@@ -2931,7 +3554,8 @@ window.matchMedia('(display-mode: standalone)').addEventListener('change', updat
         if (resetBtn) {
           const id = resetBtn.getAttribute('data-reset-id');
           delete customMap[id];
-          persistCustom();
+          enforceSingleBoot(null, false);
+          saveState();
           renderCustomize();
         }
       });
@@ -2942,7 +3566,7 @@ window.matchMedia('(display-mode: standalone)').addEventListener('change', updat
         const id = ta.getAttribute('data-note-id');
         if (!customMap[id]) customMap[id] = {};
         customMap[id].note = ta.value;
-        persistCustom();
+        saveState();
       });
 
       document.getElementById('customSearchInput').addEventListener('input', function (e) {
@@ -2956,7 +3580,7 @@ window.matchMedia('(display-mode: standalone)').addEventListener('change', updat
       });
 
       document.getElementById('blankSlateBtn').addEventListener('click', function () {
-        SCHEDULE_DATA.forEach(function (day) {
+        DEFAULT_SCHEDULE.forEach(function (day) {
           day.items.forEach(function (it) {
             if (it.tier !== 'break') {
               if (!customMap[it.id]) customMap[it.id] = {};
@@ -2964,13 +3588,15 @@ window.matchMedia('(display-mode: standalone)').addEventListener('change', updat
             }
           });
         });
-        persistCustom();
+        saveState();
         renderCustomize();
       });
 
       document.getElementById('resetDefaultBtn').addEventListener('click', function () {
         customMap = {};
-        persistCustom();
+        tickedSet = buildDefaultTicks();
+        enforceSingleBoot('sat-23', false);
+        saveState();
         renderCustomize();
       });
 
@@ -3023,14 +3649,14 @@ window.matchMedia('(display-mode: standalone)').addEventListener('change', updat
           if (obj && obj.app === 'meredith-2026') {
             if (Array.isArray(obj.ticks)) {
               tickedSet = new Set(obj.ticks);
-              persistTicks();
             }
             if (obj.custom && typeof obj.custom === 'object') {
               customMap = obj.custom;
-              persistCustom();
+              enforceSingleBoot(null, false);
             }
+            saveState();
             renderCustomize();
-            shareStatus.textContent = 'Loaded lineup & picks!';
+            shareStatus.textContent = 'Loaded lineup & picks (1 Boot enforced)!';
           } else {
             shareStatus.textContent = 'Invalid share code.';
           }
@@ -3083,7 +3709,7 @@ window.matchMedia('(display-mode: standalone)').addEventListener('change', updat
       /* ----------------------------------------------------------------------
          10. INITIALIZE & START 15-SECOND REAL-TIME CLOCK LOOP
          ---------------------------------------------------------------------- */
-      persistTicks();
+      saveState();
       renderSchedule();
 
       setInterval(function () {
@@ -3091,7 +3717,13 @@ window.matchMedia('(display-mode: standalone)').addEventListener('change', updat
           renderSchedule();
         }
       }, 15000);
-    })();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
   </script>
 </body>
 </html>
