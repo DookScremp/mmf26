@@ -15,7 +15,7 @@
 
   <style>
     /* ==========================================================================
-       1. OFFICIAL MMF.COM.AU EDITORIAL PALETTE & WCAG AA/AAA UI SYSTEM
+       1. OFFICIAL MMF.COM.AU SUN-WASHED SAND PALETTE & WCAG AA/AAA UI SYSTEM
        ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -87,7 +87,7 @@
         radial-gradient(circle at 88% 18%, rgba(59, 130, 166, 0.08) 0%, transparent 42%),
         radial-gradient(circle at 50% 85%, rgba(168, 56, 43, 0.06) 0%, transparent 48%);
       color: var(--ink-espresso);
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 15px;
       line-height: 1.45;
       -webkit-tap-highlight-color: transparent;
@@ -109,10 +109,13 @@
       cursor: pointer;
       border: none;
       background: none;
+      touch-action: manipulation;
     }
 
+    /* Critical: Ensure hidden elements never intercept clicks or touches */
     .hidden {
       display: none !important;
+      pointer-events: none !important;
     }
 
     .container {
@@ -123,7 +126,7 @@
     }
 
     /* ==========================================================================
-       2. MMF.COM.AU EDITORIAL HEADER & NAVIGATION
+       2. TWO-ROW EDITORIAL HEADER & NAVIGATION
        ========================================================================== */
     .app-header {
       position: sticky;
@@ -199,7 +202,7 @@
     }
 
     .brand-title {
-      font-family: "Fraunces", Georgia, "Times New Roman", serif;
+      font-family: Georgia, "Times New Roman", serif;
       font-size: 21px;
       font-weight: 900;
       line-height: 1.12;
@@ -220,6 +223,7 @@
       text-overflow: ellipsis;
     }
 
+    /* Row 2: Dedicated Full-Width Action Bar */
     .header-actions {
       display: flex;
       align-items: center;
@@ -265,12 +269,10 @@
       font-weight: 800;
     }
 
-    /* Hide the Install App button once running as an installed home-screen app */
+    /* Automatically hide Install App button when installed as standalone PWA */
     @media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui) {
       #openInstallBtn,
-      #nativePromptWrap,
-      .install-btn,
-      [data-install-btn] {
+      #nativePromptWrap {
         display: none !important;
       }
     }
@@ -450,7 +452,7 @@
     }
 
     /* ==========================================================================
-       3. PAGE 1: SCHEDULE FILTERS, LEGEND & CARDS
+       3. PAGE 1: SCHEDULE FILTERS, UNIFIED LEGEND & CARDS
        ========================================================================== */
     .main-body {
       padding: 12px 0 36px 0;
@@ -487,7 +489,7 @@
       font-weight: 800;
     }
 
-    /* Unified Interactive Legend & Filter Bar */
+    /* Unified Interactive Legend & Multi-Select Filter Bar */
     .legend-filter-card {
       background: var(--card-ivory);
       border-radius: 12px;
@@ -581,12 +583,12 @@
     }
 
     /* Tier-tinted resting chips */
-    .legend-chip.chip-very-high { background: var(--vh-bg); border-color: var(--vh-border); }
+    .legend-chip.chip-veryhigh { background: var(--vh-bg); border-color: var(--vh-border); }
     .legend-chip.chip-high { background: var(--hi-bg); border-color: var(--hi-border); }
-    .legend-chip.chip-mod-high { background: var(--mh-bg); border-color: var(--mh-border); }
+    .legend-chip.chip-modhigh { background: var(--mh-bg); border-color: var(--mh-border); }
     .legend-chip.chip-neutral { background: var(--nu-bg); border-color: var(--nu-border); }
     .legend-chip.chip-break { background: var(--br-bg); border-color: var(--br-border); }
-    .legend-chip.chip-avoid { background: var(--lo-bg); border-color: var(--lo-border); }
+    .legend-chip.chip-low { background: var(--lo-bg); border-color: var(--lo-border); }
 
     /* High-contrast active filter states */
     .legend-chip.active {
@@ -597,12 +599,12 @@
       box-shadow: 0 2px 6px rgba(35, 26, 22, 0.24);
     }
     .legend-chip.active.chip-ticked { background: var(--mmf-rust); border-color: var(--mmf-rust); }
-    .legend-chip.active.chip-very-high { background: var(--vh-badge-bg); border-color: var(--vh-badge-bg); }
+    .legend-chip.active.chip-veryhigh { background: var(--vh-badge-bg); border-color: var(--vh-badge-bg); }
     .legend-chip.active.chip-high { background: var(--hi-badge-bg); border-color: var(--hi-badge-bg); }
-    .legend-chip.active.chip-mod-high { background: var(--mh-badge-bg); border-color: var(--mh-badge-bg); }
+    .legend-chip.active.chip-modhigh { background: var(--mh-badge-bg); border-color: var(--mh-badge-bg); }
     .legend-chip.active.chip-neutral { background: var(--nu-badge-bg); border-color: var(--nu-badge-bg); }
     .legend-chip.active.chip-break { background: var(--br-badge-bg); border-color: var(--br-badge-bg); }
-    .legend-chip.active.chip-avoid { background: var(--lo-badge-bg); border-color: var(--lo-badge-bg); }
+    .legend-chip.active.chip-low { background: var(--lo-badge-bg); border-color: var(--lo-badge-bg); }
 
     .legend-chip.active .legend-chip-count {
       background: rgba(255, 255, 255, 0.24);
@@ -655,7 +657,7 @@
     }
 
     .day-banner h2 {
-      font-family: "Fraunces", Georgia, "Times New Roman", serif;
+      font-family: Georgia, "Times New Roman", serif;
       font-size: 18px;
       font-weight: 900;
       color: var(--card-ivory);
@@ -718,11 +720,11 @@
       opacity: 0.18;
     }
 
-    .event-card.tier-very-high { background-color: var(--vh-bg); border-color: var(--vh-border); }
+    .event-card.tier-veryhigh { background-color: var(--vh-bg); border-color: var(--vh-border); }
     .event-card.tier-high { background-color: var(--hi-bg); border-color: var(--hi-border); }
-    .event-card.tier-mod-high { background-color: var(--mh-bg); border-color: var(--mh-border); }
-    .event-card.tier-avoid { background-color: var(--lo-bg); border-color: var(--lo-border); }
-    .event-card.tier-avoid .card-main { opacity: 0.88; }
+    .event-card.tier-modhigh { background-color: var(--mh-bg); border-color: var(--mh-border); }
+    .event-card.tier-low { background-color: var(--lo-bg); border-color: var(--lo-border); }
+    .event-card.tier-low .card-main { opacity: 0.88; }
     .event-card.tier-break { background-color: var(--br-bg); border-color: var(--br-border); }
     .event-card.tier-neutral { background-color: var(--nu-bg); border-color: var(--nu-border); }
 
@@ -744,10 +746,10 @@
       flex-shrink: 0;
       background: var(--nu-accent);
     }
-    .tier-very-high .card-strip { background: var(--vh-accent); }
+    .tier-veryhigh .card-strip { background: var(--vh-accent); }
     .tier-high .card-strip { background: var(--hi-accent); }
-    .tier-mod-high .card-strip { background: var(--mh-accent); }
-    .tier-avoid .card-strip { background: var(--lo-accent); }
+    .tier-modhigh .card-strip { background: var(--mh-accent); }
+    .tier-low .card-strip { background: var(--lo-accent); }
     .tier-break .card-strip { background: var(--br-accent); }
     .tier-neutral .card-strip { background: var(--nu-accent); }
 
@@ -786,10 +788,10 @@
       color: var(--nu-badge-text);
       letter-spacing: 0.01em;
     }
-    .tier-very-high .tier-pill { background: var(--vh-badge-bg); color: var(--vh-badge-text); }
+    .tier-veryhigh .tier-pill { background: var(--vh-badge-bg); color: var(--vh-badge-text); }
     .tier-high .tier-pill { background: var(--hi-badge-bg); color: var(--hi-badge-text); }
-    .tier-mod-high .tier-pill { background: var(--mh-badge-bg); color: var(--mh-badge-text); }
-    .tier-avoid .tier-pill { background: var(--lo-badge-bg); color: var(--lo-badge-text); }
+    .tier-modhigh .tier-pill { background: var(--mh-badge-bg); color: var(--mh-badge-text); }
+    .tier-low .tier-pill { background: var(--lo-badge-bg); color: var(--lo-badge-text); }
     .tier-break .tier-pill { background: var(--br-badge-bg); color: var(--br-badge-text); }
     .tier-neutral .tier-pill { background: var(--nu-badge-bg); color: var(--nu-badge-text); }
 
@@ -818,7 +820,7 @@
     }
 
     .card-title {
-      font-family: "Fraunces", Georgia, "Times New Roman", serif;
+      font-family: Georgia, "Times New Roman", serif;
       font-size: 16.5px;
       font-weight: 900;
       color: var(--ink-espresso);
@@ -905,10 +907,10 @@
       border-color: var(--nu-badge-bg);
       color: #FFFFFF;
     }
-    .tier-very-high .tick-box.checked { background: var(--vh-badge-bg); border-color: var(--vh-badge-bg); color: #FFFFFF; }
+    .tier-veryhigh .tick-box.checked { background: var(--vh-badge-bg); border-color: var(--vh-badge-bg); color: #FFFFFF; }
     .tier-high .tick-box.checked { background: var(--hi-badge-bg); border-color: var(--hi-badge-bg); color: #FFFFFF; }
-    .tier-mod-high .tick-box.checked { background: var(--mh-badge-bg); border-color: var(--mh-badge-bg); color: #FFFFFF; }
-    .tier-avoid .tick-box.checked { background: var(--lo-badge-bg); border-color: var(--lo-badge-bg); color: #FFFFFF; }
+    .tier-modhigh .tick-box.checked { background: var(--mh-badge-bg); border-color: var(--mh-badge-bg); color: #FFFFFF; }
+    .tier-low .tick-box.checked { background: var(--lo-badge-bg); border-color: var(--lo-badge-bg); color: #FFFFFF; }
     .tier-break .tick-box.checked { background: var(--br-badge-bg); border-color: var(--br-badge-bg); color: #FFFFFF; }
 
     /* Glowing Crimson NOW Timeline Divider */
@@ -984,7 +986,7 @@
     }
 
     .custom-toolbar h2 {
-      font-family: "Fraunces", Georgia, "Times New Roman", serif;
+      font-family: Georgia, "Times New Roman", serif;
       font-size: 18px;
       font-weight: 900;
       color: var(--ink-espresso);
@@ -1033,11 +1035,12 @@
     }
 
     .batch-btn {
-      padding: 6px 10px;
+      padding: 7px 11px;
       border-radius: 9px;
       font-size: 11.5px;
       font-weight: 800;
       border: 1px solid var(--border-editorial);
+      touch-action: manipulation;
     }
     .btn-neutral { background: var(--bg-sand); color: var(--ink-espresso); }
     .btn-danger { background: var(--lo-bg); color: var(--mmf-crimson); border-color: #F3B7B7; }
@@ -1089,10 +1092,10 @@
       position: relative;
       z-index: 1;
     }
-    .edit-card.tier-very-high { background: var(--vh-bg); border-color: var(--vh-border); }
+    .edit-card.tier-veryhigh { background: var(--vh-bg); border-color: var(--vh-border); }
     .edit-card.tier-high { background: var(--hi-bg); border-color: var(--hi-border); }
-    .edit-card.tier-mod-high { background: var(--mh-bg); border-color: var(--mh-border); }
-    .edit-card.tier-avoid { background: var(--lo-bg); border-color: var(--lo-border); }
+    .edit-card.tier-modhigh { background: var(--mh-bg); border-color: var(--mh-border); }
+    .edit-card.tier-low { background: var(--lo-bg); border-color: var(--lo-border); }
     .edit-card.tier-break { background: var(--br-bg); border-color: var(--br-border); }
 
     .edit-card-top {
@@ -1104,7 +1107,7 @@
     }
 
     .edit-card-title {
-      font-family: "Fraunces", Georgia, "Times New Roman", serif;
+      font-family: Georgia, "Times New Roman", serif;
       font-size: 16px;
       font-weight: 900;
       color: var(--ink-espresso);
@@ -1122,7 +1125,7 @@
       border: 1px solid #F3B7B7;
       font-size: 11px;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 7px;
       flex-shrink: 0;
     }
@@ -1138,7 +1141,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 5px 9px;
+      padding: 6px 9px;
       border-radius: 8px;
       font-size: 11px;
       font-weight: 800;
@@ -1147,11 +1150,11 @@
       border: 1.5px solid var(--border-editorial);
     }
 
-    .tag-choice-btn.selected-very-high { background: var(--vh-badge-bg); color: #FFFFFF; border-color: var(--vh-badge-bg); }
+    .tag-choice-btn.selected-veryhigh { background: var(--vh-badge-bg); color: #FFFFFF; border-color: var(--vh-badge-bg); }
     .tag-choice-btn.selected-high { background: var(--hi-badge-bg); color: #FFFFFF; border-color: var(--hi-badge-bg); }
-    .tag-choice-btn.selected-mod-high { background: var(--mh-badge-bg); color: #FFFFFF; border-color: var(--mh-badge-bg); }
+    .tag-choice-btn.selected-modhigh { background: var(--mh-badge-bg); color: #FFFFFF; border-color: var(--mh-badge-bg); }
     .tag-choice-btn.selected-neutral { background: var(--nu-badge-bg); color: #FFFFFF; border-color: var(--nu-badge-bg); }
-    .tag-choice-btn.selected-avoid { background: var(--lo-badge-bg); color: #FFFFFF; border-color: var(--lo-badge-bg); }
+    .tag-choice-btn.selected-low { background: var(--lo-badge-bg); color: #FFFFFF; border-color: var(--lo-badge-bg); }
     .tag-choice-btn.selected-break { background: var(--br-badge-bg); color: #FFFFFF; border-color: var(--br-badge-bg); }
 
     .note-label {
@@ -1240,7 +1243,7 @@
     }
 
     /* ==========================================================================
-       6. MODALS (INSTRUCTIONS & INSTALL GUIDE)
+       6. MODALS (INSTRUCTIONS, INSTALL GUIDE & IN-APP CONFIRMATION)
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -1251,6 +1254,12 @@
       align-items: flex-end;
       justify-content: center;
       padding: 12px;
+      pointer-events: auto;
+    }
+
+    .modal-backdrop.hidden {
+      display: none !important;
+      pointer-events: none !important;
     }
 
     @media (min-width: 600px) {
@@ -1289,7 +1298,7 @@
     }
 
     .modal-title {
-      font-family: "Fraunces", Georgia, "Times New Roman", serif;
+      font-family: Georgia, "Times New Roman", serif;
       font-size: 18px;
       font-weight: 900;
       color: var(--ink-espresso);
@@ -1303,8 +1312,8 @@
     }
 
     .modal-close {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       background: rgba(35, 26, 22, 0.1);
       color: var(--ink-espresso);
@@ -1419,7 +1428,7 @@
       font-weight: 800;
     }
 
-    /* Single-Boot Transfer Toast Banner */
+    /* Single-Boot & Action Confirmation Toast Banner */
     .boot-toast {
       position: fixed;
       bottom: 18px;
@@ -1466,7 +1475,7 @@
 <body>
 
   <!-- ========================================================================
-       MMF.COM.AU EDITORIAL HEADER
+       MMF.COM.AU EDITORIAL TWO-ROW HEADER
        ======================================================================== -->
   <header class="app-header">
     <div class="poster-stripe" aria-hidden="true">
@@ -1478,7 +1487,7 @@
     </div>
 
     <div class="header-inner">
-      <!-- Row 1: Full-Width Mascot + Title + Subtitle -->
+      <!-- Row 1: Paper-Cutout Rainbow-Quilled Echidna Mascot + Titles -->
       <div class="header-top">
         <div class="echidna-badge" aria-hidden="true">
           <svg id="headerEchidnaArt" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
@@ -1503,7 +1512,6 @@
               </linearGradient>
             </defs>
             <rect width="120" height="120" fill="url(#echSandBg)"/>
-            <!-- Blue-Grey Branch -->
             <path d="M4,76 L116,104 L114,114 L2,86 Z" fill="url(#echBranchGrad)"/>
             <path d="M22,82 L14,68 L20,66 L29,82 Z" fill="#46656F"/>
             <!-- Paper-Cutout Rainbow Quills (Back Layer) -->
@@ -1522,15 +1530,14 @@
               <polygon points="86,74 105,80 85,78" fill="#2563EB"/>
               <polygon points="82,80 99,89 80,83" fill="#D92672"/>
             </g>
-            <!-- Textured Fur Body & Legs -->
+            <!-- Textured Fur Body -->
             <path d="M36,44 C44,32 62,28 76,36 C88,43 92,62 84,78 C77,89 62,92 48,88 L43,92 L37,87 L33,84 L29,76 C28,64 31,52 36,44 Z" fill="url(#echBodyGrad)"/>
-            <!-- Fur Strokes -->
             <g stroke="#7A5B3E" stroke-width="1.3" stroke-linecap="round" opacity="0.75">
               <line x1="42" y1="45" x2="49" y2="41"/><line x1="46" y1="51" x2="54" y2="47"/>
               <line x1="44" y1="58" x2="52" y2="55"/><line x1="50" y1="64" x2="58" y2="61"/>
               <line x1="40" y1="68" x2="46" y2="75"/><line x1="54" y1="72" x2="60" y2="79"/>
             </g>
-            <!-- Front & Back Quills (Foreground Layer) -->
+            <!-- Paper-Cutout Rainbow Quills (Foreground Layer) -->
             <g>
               <polygon points="53,36 47,17 55,34" fill="#F97316"/>
               <polygon points="61,35 61,15 64,34" fill="#EC4899"/>
@@ -1543,7 +1550,7 @@
               <polygon points="79,76 96,80 78,79" fill="#DB2777"/>
               <polygon points="73,81 88,89 71,84" fill="#F59E0B"/>
             </g>
-            <!-- Claws gripping branch -->
+            <!-- Claws & Snout -->
             <g fill="#A89B94" stroke="#271A11" stroke-width="0.8">
               <ellipse cx="32" cy="83" rx="1.6" ry="3.5" transform="rotate(-12 32 83)"/>
               <ellipse cx="36" cy="84" rx="1.6" ry="3.5" transform="rotate(-10 36 84)"/>
@@ -1551,7 +1558,6 @@
               <ellipse cx="64" cy="91" rx="1.6" ry="3.5" transform="rotate(-10 64 91)"/>
               <ellipse cx="68" cy="92" rx="1.6" ry="3.5" transform="rotate(-8 68 92)"/>
             </g>
-            <!-- Snout & Expressive Eye -->
             <path d="M36,52 L11,64 C8.5,65.5 9.5,69.5 13,69 L37,61 Z" fill="url(#echSnoutGrad)" stroke="#3E2A1C" stroke-width="1"/>
             <circle cx="12" cy="66.5" r="1.1" fill="#231A16"/>
             <circle cx="37" cy="51" r="4.2" fill="#231A16"/>
@@ -1561,32 +1567,32 @@
           </svg>
         </div>
         <div class="brand-titles">
-          <div class="brand-kicker">Meredith 34 • Dec 11–13, 2026 • The Sup'</div>
+          <div class="brand-kicker">DEC 11–13, 2026 • THE SUP'</div>
           <h1 class="brand-title">Meredith 2026</h1>
-          <div class="brand-subtitle">Supernatural Amphitheatre • Offline Sup' Timetable &amp; Taste Guide</div>
+          <div class="brand-subtitle">Sup' Pocket Timetable &amp; Taste Guide</div>
         </div>
       </div>
 
       <!-- Row 2: Dedicated Action Row Directly Below Title Area -->
       <div class="header-actions">
-        <button type="button" id="openGuideBtn" class="hdr-btn hdr-btn-cream" title="Pocket Guide & Instructions">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+        <button type="button" id="openGuideBtn" data-action="open-guide" class="hdr-btn hdr-btn-cream" title="Pocket Guide & Instructions">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
             <circle cx="12" cy="12" r="9"></circle>
             <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 9.5a2.5 2.5 0 014.8 1c0 1.7-2.3 2.2-2.3 3.5m0 3h.01"></path>
           </svg>
           <span>Instructions</span>
         </button>
 
-        <button type="button" id="toggleSimBtn" class="hdr-btn hdr-btn-sand" title="Simulate Festival Time">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+        <button type="button" id="toggleSimBtn" data-action="toggle-sim" class="hdr-btn hdr-btn-sand" title="Simulate Festival Time">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
             <circle cx="12" cy="12" r="9"></circle>
             <path stroke-linecap="round" d="M12 7v5l3 2"></path>
           </svg>
           <span>Time Sim</span>
         </button>
 
-        <button type="button" id="openInstallBtn" class="hdr-btn hdr-btn-ochre" title="Add to Home Screen">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <button type="button" id="openInstallBtn" data-action="open-install" class="hdr-btn hdr-btn-ochre" title="Add to Home Screen">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 12l-4-4m4 4l4-4M4 20h16"></path>
           </svg>
           <span>Install App</span>
@@ -1601,7 +1607,7 @@
           <span id="clockValueText" class="clock-time">--</span>
         </div>
         <div class="clock-actions">
-          <button type="button" id="jumpNowBtn" class="jump-now-btn hidden">Jump to NOW</button>
+          <button type="button" id="jumpNowBtn" data-action="jump-now" class="jump-now-btn hidden">Jump to NOW</button>
         </div>
       </div>
 
@@ -1613,22 +1619,22 @@
             <button type="button" class="sim-day-btn" data-sim-day="sat">Sat 12</button>
             <button type="button" class="sim-day-btn" data-sim-day="sun">Sun 13</button>
           </div>
-          <button type="button" id="resetLiveClockBtn" class="sim-live-btn">Back to Live Time</button>
+          <button type="button" id="resetLiveClockBtn" data-action="reset-live-clock" class="sim-live-btn">Back to Live Time</button>
         </div>
         <input type="range" id="simRangeSlider" class="sim-slider" min="0" max="1440" value="360" />
         <div class="sim-presets">
-          <button type="button" class="sim-preset-btn" data-sim-iso="2026-12-11T20:20:00+11:00">Fri 8:20 PM (Suzanne Ciani)</button>
+          <button type="button" class="sim-preset-btn" data-sim-iso="2026-12-11T21:45:00+11:00">Fri 9:45 PM (Dijon)</button>
           <button type="button" class="sim-preset-btn" data-sim-iso="2026-12-12T16:30:00+11:00">Sat 4:30 PM (D Train)</button>
-          <button type="button" class="sim-preset-btn" data-sim-iso="2026-12-12T20:10:00+11:00">Sat 8:10 PM (Hiatus Kaiyote)</button>
+          <button type="button" class="sim-preset-btn" data-sim-iso="2026-12-12T20:15:00+11:00">Sat 8:15 PM (Hiatus Kaiyote)</button>
           <button type="button" class="sim-preset-btn" data-sim-iso="2026-12-13T01:22:00+11:00">Sat 1:22 AM (Sky Show)</button>
-          <button type="button" class="sim-preset-btn" data-sim-iso="2026-12-12T21:30:00+11:00">Sat 9:30 PM (Eddy Current)</button>
+          <button type="button" class="sim-preset-btn" data-sim-iso="2026-12-13T13:15:00+11:00">Sun 1:15 PM (Birdsnake)</button>
         </div>
       </div>
 
       <!-- Two Main Page Tabs -->
       <nav class="main-tabs" aria-label="App Pages">
         <button type="button" id="tabScheduleBtn" class="main-tab-btn active" data-tab="schedule">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
             <rect x="3" y="4" width="18" height="18" rx="2"></rect>
             <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18"></path>
           </svg>
@@ -1636,7 +1642,7 @@
         </button>
 
         <button type="button" id="tabCustomizeBtn" class="main-tab-btn" data-tab="customize">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path>
             <path stroke-linecap="round" stroke-linejoin="round" d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path>
           </svg>
@@ -1662,11 +1668,11 @@
         </div>
       </div>
 
-      <!-- Unified Interactive Legend & Filter Bar -->
+      <!-- Unified Interactive Legend & Multi-Select Filter Bar -->
       <div class="legend-filter-card" role="group" aria-label="Filter schedule by priority or selection (multi-select)">
         <div class="legend-filter-header">
           <span id="legendFilterHint" class="legend-filter-hint">Tap multiple tags to combine filters</span>
-          <button type="button" id="clearFiltersBtn" class="legend-clear-btn hidden">Clear Filters</button>
+          <button type="button" id="clearFiltersBtn" data-action="clear-filters" class="legend-clear-btn hidden">Clear Filters</button>
         </div>
         <div class="legend-filter-grid">
           <button type="button" class="legend-chip active" data-cat="all" aria-pressed="true">
@@ -1686,13 +1692,13 @@
             <span id="tickedCounter" class="legend-chip-count">0</span>
           </button>
 
-          <button type="button" class="legend-chip chip-very-high" data-cat="very-high" aria-pressed="false">
+          <button type="button" class="legend-chip chip-veryhigh" data-cat="veryhigh" aria-pressed="false">
             <span class="legend-chip-left">
               <span class="swatch sw-vh"></span>
               <span data-boot-slot="15"></span>
               <span class="legend-chip-label">The Boot (1)</span>
             </span>
-            <span id="count-very-high" class="legend-chip-count">1</span>
+            <span id="count-veryhigh" class="legend-chip-count">1</span>
           </button>
 
           <button type="button" class="legend-chip chip-high" data-cat="high" aria-pressed="false">
@@ -1703,18 +1709,18 @@
             <span id="count-high" class="legend-chip-count">0</span>
           </button>
 
-          <button type="button" class="legend-chip chip-mod-high" data-cat="mod-high" aria-pressed="false">
+          <button type="button" class="legend-chip chip-modhigh" data-cat="modhigh" aria-pressed="false">
             <span class="legend-chip-left">
               <span class="swatch sw-mh"></span>
               <span class="legend-chip-label">Mod–High</span>
             </span>
-            <span id="count-mod-high" class="legend-chip-count">0</span>
+            <span id="count-modhigh" class="legend-chip-count">0</span>
           </button>
 
           <button type="button" class="legend-chip chip-neutral" data-cat="neutral" aria-pressed="false">
             <span class="legend-chip-left">
               <span class="swatch sw-nu"></span>
-              <span class="legend-chip-label">Neutral / Tradition</span>
+              <span class="legend-chip-label">Neutral</span>
             </span>
             <span id="count-neutral" class="legend-chip-count">0</span>
           </button>
@@ -1727,12 +1733,12 @@
             <span id="count-break" class="legend-chip-count">0</span>
           </button>
 
-          <button type="button" class="legend-chip chip-avoid" data-cat="avoid" aria-pressed="false">
+          <button type="button" class="legend-chip chip-low" data-cat="low" aria-pressed="false">
             <span class="legend-chip-left">
               <span class="swatch sw-lo"></span>
               <span class="legend-chip-label">Do Not Go</span>
             </span>
-            <span id="count-avoid" class="legend-chip-count">0</span>
+            <span id="count-low" class="legend-chip-count">0</span>
           </button>
         </div>
       </div>
@@ -1780,24 +1786,24 @@
         </div>
 
         <div class="custom-batch-row">
-          <button type="button" id="blankSlateBtn" class="batch-btn btn-neutral">Clear All Tags (Blank Slate)</button>
-          <button type="button" id="resetDefaultBtn" class="batch-btn btn-danger">Reset to DookScremp's Taste Picks</button>
-          <button type="button" id="openExportBtn" class="batch-btn btn-teal">Copy Share Code</button>
-          <button type="button" id="openImportBtn" class="batch-btn btn-maroon">Load Share Code</button>
+          <button type="button" id="blankSlateBtn" data-action="confirm-blank-slate" class="batch-btn btn-neutral">Clear All Tags (Blank Slate)</button>
+          <button type="button" id="resetDefaultBtn" data-action="confirm-reset-default" class="batch-btn btn-danger">Reset to DookScremp's Taste Picks</button>
+          <button type="button" id="openExportBtn" data-action="open-export" class="batch-btn btn-teal">Copy Share Code</button>
+          <button type="button" id="openImportBtn" data-action="open-import" class="batch-btn btn-maroon">Load Share Code</button>
         </div>
 
         <!-- Export / Import Drawer -->
         <div id="shareCodeBox" class="share-box hidden">
           <div class="share-box-top">
             <span id="shareBoxHeading">Share / Backup Code</span>
-            <button type="button" id="closeShareBoxBtn">✕</button>
+            <button type="button" id="closeShareBoxBtn" data-action="close-share">✕</button>
           </div>
           <textarea id="shareCodeTextarea" class="field-textarea" rows="3" placeholder="Paste code here..."></textarea>
           <div class="share-box-actions">
             <span id="shareStatusMsg" class="share-msg"></span>
             <div>
-              <button type="button" id="copyCodeActionBtn" class="batch-btn btn-teal">Copy Code</button>
-              <button type="button" id="loadCodeActionBtn" class="batch-btn btn-maroon hidden">Apply Code</button>
+              <button type="button" id="copyCodeActionBtn" data-action="copy-share-code" class="batch-btn btn-teal">Copy Code</button>
+              <button type="button" id="loadCodeActionBtn" data-action="load-share-code" class="batch-btn btn-maroon hidden">Apply Code</button>
             </div>
           </div>
         </div>
@@ -1844,7 +1850,7 @@
             <p class="modal-sub">Offline festival timetable &amp; taste guide</p>
           </div>
         </div>
-        <button type="button" id="closeGuideBtn" class="modal-close" aria-label="Close">✕</button>
+        <button type="button" data-action="close-modals" class="modal-close" aria-label="Close">✕</button>
       </div>
 
       <div class="modal-body">
@@ -1859,9 +1865,9 @@
             </li>
             <li><strong>Deep Sup' Teal (High Match):</strong> Strong musical matches worth climbing the hill for.</li>
             <li><strong>Meredith Sky Blue (Mod–High):</strong> Solid genre crossovers and fun festival energy.</li>
-            <li><strong>Warm Taupe (Neutral / Tradition):</strong> Worth checking out if you're already in the amphitheatre.</li>
+            <li><strong>Warm Taupe (Neutral):</strong> Worth checking out if you're already in the amphitheatre.</li>
             <li><strong>Muted Crimson (Do Not Go):</strong> Low-fit sets—ideal camp dinner, bar run, or nap windows.</li>
-            <li><strong>Gumleaf Olive-Sage (Festival Break):</strong> Morning Tucker, Tai Chi, Ecoplex / Pink Flamingo &amp; Pack-Down breaks.</li>
+            <li><strong>Gumleaf Olive-Sage (Festival Break):</strong> Ceremonies, Housekeeping, Silence Wedge quiet hours, Sky Show, The Meredith Gift &amp; Gates Close.</li>
           </ul>
         </div>
 
@@ -1882,7 +1888,7 @@
       </div>
 
       <div class="modal-foot">
-        <button type="button" id="doneGuideBtn" class="foot-btn btn-maroon">Got It</button>
+        <button type="button" data-action="close-modals" class="foot-btn btn-maroon">Got It</button>
       </div>
     </div>
   </div>
@@ -1905,12 +1911,12 @@
             </div>
           </div>
         </div>
-        <button type="button" id="closeInstallBtn" class="modal-close" aria-label="Close">✕</button>
+        <button type="button" data-action="close-modals" class="modal-close" aria-label="Close">✕</button>
       </div>
 
       <div class="modal-body">
         <div id="nativePromptWrap" class="hidden">
-          <button type="button" id="nativePromptBtn" class="foot-btn btn-teal" style="width:100%;">
+          <button type="button" id="nativePromptBtn" data-action="trigger-native-install" class="foot-btn btn-teal" style="width:100%;">
             Install App Directly to Home Screen
           </button>
         </div>
@@ -1933,13 +1939,47 @@
       </div>
 
       <div class="modal-foot">
-        <button type="button" id="downloadHtmlBtn" class="foot-btn btn-neutral">Download Standalone HTML</button>
-        <button type="button" id="doneInstallBtn" class="foot-btn btn-maroon">Done</button>
+        <button type="button" id="downloadHtmlBtn" data-action="download-html" class="foot-btn btn-neutral">Download Standalone HTML</button>
+        <button type="button" data-action="close-modals" class="foot-btn btn-maroon">Done</button>
       </div>
     </div>
   </div>
 
-  <!-- Single-Boot Transfer Confirmation Toast -->
+  <!-- ========================================================================
+       MODAL 3: IN-APP CONFIRMATION POPUP (BLANK SLATE & RESET DEFAULTS)
+       ======================================================================== -->
+  <div id="confirmActionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalHeading">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-head">
+        <div class="modal-head-left">
+          <div class="echidna-badge" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A8382B" stroke-width="2.5">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path stroke-linecap="round" d="M12 8v5m0 3h.01"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 id="confirmModalHeading" class="modal-title">Confirm Action</h2>
+            <p id="confirmModalSub" class="modal-sub">Update your Sup' Planner tags</p>
+          </div>
+        </div>
+        <button type="button" data-action="close-modals" class="modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="info-box">
+          <p id="confirmModalBodyText" style="line-height: 1.45;"></p>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" data-action="close-modals" class="foot-btn btn-neutral">Cancel</button>
+        <button type="button" id="proceedConfirmBtn" data-action="execute-confirmed-action" class="foot-btn btn-maroon">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Single-Boot & Action Confirmation Toast -->
   <div id="bootToast" class="boot-toast" role="status" aria-live="polite">
     <div class="boot-toast-icon" id="bootToastIcon"></div>
     <div id="bootToastText"></div>
@@ -1961,1768 +2001,1717 @@
       return false;
     };
 
-    function bootApp() {
+    function initMeredithApp() {
       'use strict';
 
-      /* ----------------------------------------------------------------------
-         1. HIGH-RES CANVAS ECHIDNA PNG GENERATOR + PWA MANIFEST & SERVICE WORKER
-         ---------------------------------------------------------------------- */
-      function buildEchidnaPngDataUrl(size) {
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
-        const s = size / 120;
-        ctx.scale(s, s);
-
-        const bgGrad = ctx.createRadialGradient(54, 48, 8, 60, 60, 84);
-        bgGrad.addColorStop(0, '#FAF0E1');
-        bgGrad.addColorStop(1, '#E6D2B5');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, 120, 120);
-
-        for (let i = 0; i < 160; i++) {
-          ctx.fillStyle = i % 2 === 0 ? 'rgba(139, 108, 78, 0.08)' : 'rgba(255, 253, 249, 0.25)';
-          ctx.fillRect((i * 37) % 120, (i * 53) % 120, 1.3, 1.3);
+      try {
+        /* --------------------------------------------------------------------
+           1. CUSTOM LEATHER BOOT ARTWORK & HIGH-RES ECHIDNA PNG GENERATOR
+           -------------------------------------------------------------------- */
+        function getBootSvg(sizePx) {
+          var s = sizePx || 16;
+          return (
+            '<svg class="boot-icon" width="' + s + '" height="' + s + '" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+              '<g stroke-linecap="round" stroke-width="3.2">' +
+                '<line x1="18" y1="12" x2="11" y2="5" stroke="#F4A623"/>' +
+                '<line x1="27" y1="9" x2="25" y2="2" stroke="#C83E37"/>' +
+                '<line x1="36" y1="10" x2="40" y2="3" stroke="#3B82A6"/>' +
+                '<line x1="43" y1="15" x2="50" y2="10" stroke="#2B7A78"/>' +
+                '<line x1="12" y1="21" x2="5" y2="18" stroke="#8B3DFF"/>' +
+              '</g>' +
+              '<path d="M18 14 H35 V33 C35 37 40 39 48 41 C54 42.5 57 46 57 50 V53 H15 V18 C15 15.5 16.5 14 18 14 Z" fill="#6F432A" stroke="#231A16" stroke-width="2.6" stroke-linejoin="round"/>' +
+              '<path d="M18 14 L23 8 L25 14 Z" fill="#3B2316" stroke="#231A16" stroke-width="1.8"/>' +
+              '<path d="M23 19 H29 V33 C29 35 27.5 36.5 26 36.5 C24.5 36.5 23 35 23 33 Z" fill="#3B2316"/>' +
+              '<path d="M14 53 H58 V57.5 H14 Z" fill="#231A16" rx="1.5"/>' +
+              '<path d="M15 52 H57" stroke="#F4A623" stroke-width="1.6"/>' +
+            '</svg>'
+          );
         }
 
-        ctx.fillStyle = '#476670';
-        ctx.beginPath();
-        ctx.moveTo(2, 76);
-        ctx.lineTo(118, 105);
-        ctx.lineTo(116, 115);
-        ctx.lineTo(0, 86);
-        ctx.closePath();
-        ctx.fill();
+        function getBootWatermarkSvg() {
+          return (
+            '<svg class="card-boot-watermark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+              '<g stroke-linecap="round" stroke-width="3">' +
+                '<line x1="18" y1="12" x2="10" y2="4" stroke="#F4A623"/>' +
+                '<line x1="27" y1="9" x2="25" y2="1" stroke="#C83E37"/>' +
+                '<line x1="36" y1="10" x2="41" y2="2" stroke="#3B82A6"/>' +
+                '<line x1="43" y1="15" x2="51" y2="9" stroke="#2B7A78"/>' +
+                '<line x1="12" y1="21" x2="4" y2="18" stroke="#8B3DFF"/>' +
+              '</g>' +
+              '<path d="M18 14 H35 V33 C35 37 40 39 48 41 C54 42.5 57 46 57 50 V53 H15 V18 C15 15.5 16.5 14 18 14 Z" fill="#6F432A" stroke="#231A16" stroke-width="2.6" stroke-linejoin="round"/>' +
+              '<path d="M23 19 H29 V33 C29 35 27.5 36.5 26 36.5 C24.5 36.5 23 35 23 33 Z" fill="#3B2316"/>' +
+              '<path d="M14 53 H58 V57.5 H14 Z" fill="#231A16"/>' +
+            '</svg>'
+          );
+        }
 
-        ctx.fillStyle = '#3A555E';
-        ctx.beginPath();
-        ctx.moveTo(22, 82);
-        ctx.lineTo(13, 67);
-        ctx.lineTo(19, 65);
-        ctx.lineTo(29, 82);
-        ctx.closePath();
-        ctx.fill();
+        document.querySelectorAll('[data-boot-slot]').forEach(function (slot) {
+          var sz = Number(slot.getAttribute('data-boot-slot')) || 16;
+          slot.innerHTML = getBootSvg(sz);
+        });
 
-        const quills = [
-          [44, 34, 32, 14, 41, 31, '#8B3DFF'],
-          [50, 31, 43, 10, 49, 29, '#FF4F79'],
-          [57, 30, 56, 8, 59, 29, '#F4A623'],
-          [64, 30, 68, 9, 67, 30, '#E65C2E'],
-          [71, 32, 81, 13, 75, 33, '#2563EB'],
-          [77, 35, 91, 18, 81, 37, '#D92672'],
-          [82, 40, 100, 26, 86, 43, '#F59E0B'],
-          [86, 46, 106, 36, 89, 50, '#3B82A6'],
-          [89, 53, 110, 47, 91, 57, '#7C3AED'],
-          [90, 60, 112, 59, 91, 64, '#DC2626'],
-          [89, 67, 110, 70, 89, 71, '#EA580C'],
-          [86, 74, 106, 81, 85, 78, '#2563EB'],
-          [82, 80, 100, 90, 80, 83, '#D92672'],
-          [53, 36, 46, 16, 55, 34, '#F97316'],
-          [61, 35, 61, 14, 64, 34, '#EC4899'],
-          [69, 37, 75, 17, 73, 38, '#3B82F6'],
-          [76, 41, 88, 24, 80, 43, '#FBBF24'],
-          [81, 47, 98, 34, 84, 50, '#E11D48'],
-          [84, 54, 104, 46, 86, 58, '#8B5CF6'],
-          [85, 62, 106, 58, 86, 66, '#F97316'],
-          [83, 69, 103, 69, 83, 73, '#0284C7'],
-          [79, 76, 97, 81, 78, 79, '#DB2777'],
-          [73, 81, 89, 90, 71, 84, '#F59E0B']
-        ];
-        quills.forEach(function (q) {
-          ctx.fillStyle = q[6];
+        function buildEchidnaPngDataUrl(size) {
+          var canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          var ctx = canvas.getContext('2d');
+          var s = size / 120;
+          ctx.scale(s, s);
+
+          var bgGrad = ctx.createRadialGradient(54, 48, 8, 60, 60, 84);
+          bgGrad.addColorStop(0, '#FAF0E1');
+          bgGrad.addColorStop(1, '#E6D2B5');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, 120, 120);
+
+          ctx.fillStyle = '#476670';
           ctx.beginPath();
-          ctx.moveTo(q[0], q[1]);
-          ctx.lineTo(q[2], q[3]);
-          ctx.lineTo(q[4], q[5]);
+          ctx.moveTo(2, 76);
+          ctx.lineTo(118, 105);
+          ctx.lineTo(116, 115);
+          ctx.lineTo(0, 86);
           ctx.closePath();
           ctx.fill();
-        });
 
-        const bodyGrad = ctx.createLinearGradient(30, 32, 85, 88);
-        bodyGrad.addColorStop(0, '#5B422E');
-        bodyGrad.addColorStop(0.55, '#3E2A1C');
-        bodyGrad.addColorStop(1, '#271A11');
-        ctx.fillStyle = bodyGrad;
-        ctx.beginPath();
-        ctx.moveTo(36, 44);
-        ctx.bezierCurveTo(44, 32, 62, 28, 76, 36);
-        ctx.bezierCurveTo(88, 43, 92, 62, 84, 78);
-        ctx.bezierCurveTo(77, 89, 62, 92, 48, 88);
-        ctx.lineTo(43, 92);
-        ctx.lineTo(37, 87);
-        ctx.lineTo(33, 84);
-        ctx.lineTo(29, 76);
-        ctx.bezierCurveTo(28, 64, 31, 52, 36, 44);
-        ctx.closePath();
-        ctx.fill();
+          var quills = [
+            [44, 34, 32, 14, 41, 31, '#8B3DFF'],
+            [50, 31, 43, 10, 49, 29, '#FF4F79'],
+            [57, 30, 56, 8, 59, 29, '#F4A623'],
+            [64, 30, 68, 9, 67, 30, '#E65C2E'],
+            [71, 32, 81, 13, 75, 33, '#2563EB'],
+            [77, 35, 91, 18, 81, 37, '#D92672'],
+            [82, 40, 100, 26, 86, 43, '#F59E0B'],
+            [86, 46, 106, 36, 89, 50, '#3B82A6'],
+            [89, 53, 110, 47, 91, 57, '#7C3AED'],
+            [90, 60, 112, 59, 91, 64, '#DC2626'],
+            [89, 67, 110, 70, 89, 71, '#EA580C'],
+            [86, 74, 106, 81, 85, 78, '#2563EB'],
+            [82, 80, 100, 90, 80, 83, '#D92672']
+          ];
+          quills.forEach(function (q) {
+            ctx.fillStyle = q[6];
+            ctx.beginPath();
+            ctx.moveTo(q[0], q[1]);
+            ctx.lineTo(q[2], q[3]);
+            ctx.lineTo(q[4], q[5]);
+            ctx.closePath();
+            ctx.fill();
+          });
 
-        ctx.fillStyle = '#9C908B';
-        ctx.strokeStyle = '#3E2A1C';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(36, 52);
-        ctx.lineTo(11, 64);
-        ctx.bezierCurveTo(8.5, 65.5, 9.5, 69.5, 13, 69);
-        ctx.lineTo(37, 61);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
+          ctx.fillStyle = '#3E2A1C';
+          ctx.beginPath();
+          ctx.moveTo(36, 44);
+          ctx.bezierCurveTo(44, 32, 62, 28, 76, 36);
+          ctx.bezierCurveTo(88, 43, 92, 62, 84, 78);
+          ctx.bezierCurveTo(77, 89, 62, 92, 48, 88);
+          ctx.lineTo(43, 92);
+          ctx.lineTo(37, 87);
+          ctx.lineTo(33, 84);
+          ctx.lineTo(29, 76);
+          ctx.bezierCurveTo(28, 64, 31, 52, 36, 44);
+          ctx.closePath();
+          ctx.fill();
 
-        ctx.fillStyle = '#231A16';
-        ctx.beginPath(); ctx.arc(37, 51, 4.2, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#D97706';
-        ctx.beginPath(); ctx.arc(37, 51, 2.6, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#18110E';
-        ctx.beginPath(); ctx.arc(37, 51, 1.4, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#FFFFFF';
-        ctx.beginPath(); ctx.arc(36.2, 50.2, 0.8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#9C908B';
+          ctx.beginPath();
+          ctx.moveTo(36, 52);
+          ctx.lineTo(11, 64);
+          ctx.bezierCurveTo(8.5, 65.5, 9.5, 69.5, 13, 69);
+          ctx.lineTo(37, 61);
+          ctx.closePath();
+          ctx.fill();
 
-        return canvas.toDataURL('image/png');
-      }
+          ctx.fillStyle = '#231A16';
+          ctx.beginPath(); ctx.arc(37, 51, 4.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#D97706';
+          ctx.beginPath(); ctx.arc(37, 51, 2.6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath(); ctx.arc(36.2, 50.2, 0.8, 0, Math.PI * 2); ctx.fill();
 
-      try {
-        const png192 = buildEchidnaPngDataUrl(192);
-        const png512 = buildEchidnaPngDataUrl(512);
-
-        const favEl = document.getElementById('dynamicFavicon');
-        if (favEl) { favEl.type = 'image/png'; favEl.href = png192; }
-
-        const appleEl = document.getElementById('appleTouchIcon');
-        if (appleEl) { appleEl.href = png192; }
-
-        document.querySelectorAll('.echidna-png-mirror').forEach(function (img) {
-          img.src = png192;
-        });
-
-        if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
-          const manifestObj = {
-            name: "Meredith 2026: Sup' Planner",
-            short_name: "Meredith 2026",
-            start_url: ".",
-            display: "standalone",
-            background_color: "#F6EFE2",
-            theme_color: "#231A16",
-            icons: [
-              { src: png192, sizes: "192x192", type: "image/png" },
-              { src: png512, sizes: "512x512", type: "image/png" }
-            ]
-          };
-          const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-          const manifestLink = document.createElement("link");
-          manifestLink.rel = "manifest";
-          manifestLink.href = URL.createObjectURL(manifestBlob);
-          document.head.appendChild(manifestLink);
-
-          if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
-            const swCode = "const C='dookscremp-mmf26-v2';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./'])));self.skipWaiting();});self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});";
-            const swBlob = new Blob([swCode], { type: "application/javascript" });
-            navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(function () {});
-          }
+          return canvas.toDataURL('image/png');
         }
-      } catch (err) {}
 
-      /* ----------------------------------------------------------------------
-         2. COMPLETE 44-ITEM OFFICIAL MEREDITH 2026 SCHEDULE (AEDT +11:00)
-         ---------------------------------------------------------------------- */
-      const TIER_LABELS = {
-        'very-high': 'The Boot (1 Max)',
-        'high': 'High Match',
-        'mod-high': 'Mod–High',
-        'neutral': 'Neutral',
-        'avoid': 'Do Not Go',
-        'break': 'Festival Break'
-      };
-
-      const DEFAULT_SCHEDULE = [
-        {
-          id: "fri",
-          title: "Friday, 11 December",
-          subtitle: "MC: Shorty • Interstitial Soundtrack: Claire Dickson, Afrodisiac",
-          items: [
-            {
-              id: "fri-1",
-              time: "3:10 PM – 3:45 PM",
-              start: "2026-12-11T15:10:00+11:00",
-              end: "2026-12-11T15:45:00+11:00",
-              name: "Smoking Ceremony",
-              genre: "Cultural Ceremony",
-              tier: "break",
-              ticked: false,
-              note: "Traditional opening ceremony in the Sup'."
-            },
-            {
-              id: "fri-2",
-              time: "3:45 PM – 3:55 PM",
-              start: "2026-12-11T15:45:00+11:00",
-              end: "2026-12-11T15:55:00+11:00",
-              name: "Welcome to Country",
-              genre: "Cultural Welcome",
-              tier: "break",
-              ticked: false,
-              note: "Traditional welcome to Wadawurrung Country."
-            },
-            {
-              id: "fri-3",
-              time: "4:00 PM – 4:40 PM",
-              start: "2026-12-11T16:00:00+11:00",
-              end: "2026-12-11T16:40:00+11:00",
-              name: "Media Puzzle",
-              genre: "Egg Punk / Synthpunk",
-              tier: "avoid",
-              ticked: false,
-              note: "Quirky, lo-fi synth-punk; rawer than your usual YouTube rotation."
-            },
-            {
-              id: "fri-4",
-              time: "5:00 PM – 5:40 PM",
-              start: "2026-12-11T17:00:00+11:00",
-              end: "2026-12-11T17:40:00+11:00",
-              name: "Miles Nautu",
-              genre: "Hip-Hop / Rap",
-              tier: "neutral",
-              ticked: false,
-              note: "Laid-back Australian hip-hop for an easy late-afternoon groove."
-            },
-            {
-              id: "fri-5",
-              time: "6:00 PM – 6:40 PM",
-              start: "2026-12-11T18:00:00+11:00",
-              end: "2026-12-11T18:40:00+11:00",
-              name: "Ella Thompson",
-              genre: "Classic & Contemporary Soul",
-              tier: "high",
-              ticked: false,
-              note: "Warm, cinematic '60s/'70s-inspired soul pairing naturally with Khruangbin & funk leanings."
-            },
-            {
-              id: "fri-6",
-              time: "6:40 PM",
-              start: "2026-12-11T18:40:00+11:00",
-              end: "2026-12-11T19:05:00+11:00",
-              name: "Housekeeping",
-              genre: "Festival Break",
-              tier: "break",
-              ticked: false,
-              note: "Festival announcements, safety reminders, and Sup' updates."
-            },
-            {
-              id: "fri-7",
-              time: "7:05 PM – 7:45 PM",
-              start: "2026-12-11T19:05:00+11:00",
-              end: "2026-12-11T19:45:00+11:00",
-              name: "Spike Fuck",
-              genre: "Post-Punk / New Wave",
-              tier: "avoid",
-              ticked: false,
-              note: "Bleak, confrontational post-punk; far from your upbeat, groove-driven history."
-            },
-            {
-              id: "fri-8",
-              time: "8:05 PM – 8:50 PM",
-              start: "2026-12-11T20:05:00+11:00",
-              end: "2026-12-11T20:50:00+11:00",
-              name: "Suzanne Ciani",
-              genre: "Modular Synth / Ambient",
-              tier: "neutral",
-              ticked: false,
-              note: "Legendary analog synth pioneer; beatless ambient electronic textures."
-            },
-            {
-              id: "fri-9",
-              time: "9:25 PM – 10:25 PM",
-              start: "2026-12-11T21:25:00+11:00",
-              end: "2026-12-11T22:25:00+11:00",
-              name: "Dijon",
-              genre: "Alt R&B / Neo-Soul",
-              tier: "high",
-              ticked: false,
-              note: "Raw, soulful, groove-centric vocals and live-band dynamics."
-            },
-            {
-              id: "fri-10",
-              time: "11:00 PM – 11:50 PM",
-              start: "2026-12-11T23:00:00+11:00",
-              end: "2026-12-11T23:50:00+11:00",
-              name: "The Dandy Warhols",
-              genre: "Alt Rock / Psych Pop",
-              tier: "high",
-              ticked: false,
-              note: "Hazy, groove-laden '90s/2000s psych-rock hooks sitting nicely alongside RHCP."
-            },
-            {
-              id: "fri-11",
-              time: "12:20 AM – 1:05 AM",
-              start: "2026-12-12T00:20:00+11:00",
-              end: "2026-12-12T01:05:00+11:00",
-              name: "Fat Dog",
-              genre: "Dance-Punk / New Rave",
-              tier: "mod-high",
-              ticked: false,
-              note: "Chaotic, high-energy rave-punk built for late-night festival crowds."
-            },
-            {
-              id: "fri-12",
-              time: "1:20 AM – 2:00 AM",
-              start: "2026-12-12T01:20:00+11:00",
-              end: "2026-12-12T02:00:00+11:00",
-              name: "Sophia Stel",
-              genre: "Alt-Pop / Trip-Hop",
-              tier: "neutral",
-              ticked: false,
-              note: "Blends trip-hop beats (adjacent to Nightmares On Wax) with modern alt-pop."
-            },
-            {
-              id: "fri-13",
-              time: "2:10 AM – 2:55 AM",
-              start: "2026-12-12T02:10:00+11:00",
-              end: "2026-12-12T02:55:00+11:00",
-              name: "DJ Love",
-              genre: "Hard House / Club",
-              tier: "neutral",
-              ticked: false,
-              note: "Fast, high-octane hard house turned up to 11 for 2 AM."
-            },
-            {
-              id: "fri-14",
-              time: "3:00 AM – 4:00 AM",
-              start: "2026-12-12T03:00:00+11:00",
-              end: "2026-12-12T04:00:00+11:00",
-              name: "Emelyne",
-              genre: "Bass / Funk / Electronic",
-              tier: "high",
-              ticked: false,
-              note: "Melbourne selector spinning deep, funky, bass-heavy groove sets."
-            },
-            {
-              id: "fri-15",
-              time: "4:00 AM – 10:00 AM",
-              start: "2026-12-12T04:00:00+11:00",
-              end: "2026-12-12T10:00:00+11:00",
-              name: "Silence Wedge",
-              genre: "Festival Break (Quiet Hours)",
-              tier: "break",
-              ticked: false,
-              note: "Mandatory amphitheatre sound curfew—head back to camp and recharge."
-            }
-          ]
-        },
-        {
-          id: "sat",
-          title: "Saturday, 12 December",
-          subtitle: "MC: Shorty, Uncle Barry • Interstitial Soundtrack: Charlie Miller, Bridget Small, DJ Sure",
-          items: [
-            {
-              id: "sat-16",
-              time: "10:00 AM – 10:40 AM",
-              start: "2026-12-12T10:00:00+11:00",
-              end: "2026-12-12T10:40:00+11:00",
-              name: "City of Ballarat Municipal Brass Band",
-              genre: "Brass Band",
-              tier: "break",
-              ticked: false,
-              note: "Classic Meredith morning wake-up call in the amphitheatre."
-            },
-            {
-              id: "sat-17",
-              time: "11:00 AM – 11:40 AM",
-              start: "2026-12-12T11:00:00+11:00",
-              end: "2026-12-12T11:40:00+11:00",
-              name: "Blue Communications",
-              genre: "Indie Rock / Jangle Pop",
-              tier: "neutral",
-              ticked: false,
-              note: "Sun-soaked Melbourne guitar pop/rock with scruffy edges."
-            },
-            {
-              id: "sat-18",
-              time: "12:00 PM – 12:40 PM",
-              start: "2026-12-12T12:00:00+11:00",
-              end: "2026-12-12T12:40:00+11:00",
-              name: "Tara Clerkin Trio",
-              genre: "Jazz-Rock / Trip-Hop",
-              tier: "high",
-              ticked: false,
-              note: "Dubby, head-nodding, meditative trip-hop and jazz-rock (Nightmares On Wax vibes)."
-            },
-            {
-              id: "sat-19",
-              time: "1:00 PM – 1:40 PM",
-              start: "2026-12-12T13:00:00+11:00",
-              end: "2026-12-12T13:40:00+11:00",
-              name: "Docker River Band",
-              genre: "Desert Reggae / Rock / Soul",
-              tier: "high",
-              ticked: false,
-              note: "Upbeat Central Australian desert reggae and soul with dreamy guitar grooves."
-            },
-            {
-              id: "sat-20",
-              time: "2:00 PM – 2:40 PM",
-              start: "2026-12-12T14:00:00+11:00",
-              end: "2026-12-12T14:40:00+11:00",
-              name: "Twisted Teens",
-              genre: "Garage Punk / Slacker Rock",
-              tier: "avoid",
-              ticked: false,
-              note: "Scuzzy New Orleans garage-punk; less polished/groovy than your usual picks."
-            },
-            {
-              id: "sat-21",
-              time: "3:00 PM – 3:40 PM",
-              start: "2026-12-12T15:00:00+11:00",
-              end: "2026-12-12T15:40:00+11:00",
-              name: "Killing Heidi",
-              genre: "Aussie Alt-Rock / Pop-Rock",
-              tier: "mod-high",
-              ticked: false,
-              note: "Nostalgic late-'90s/2000s Aussie alt-rock anthems."
-            },
-            {
-              id: "sat-22",
-              time: "3:40 PM",
-              start: "2026-12-12T15:40:00+11:00",
-              end: "2026-12-12T16:10:00+11:00",
-              name: "Housekeeping",
-              genre: "Festival Break",
-              tier: "break",
-              ticked: false,
-              note: "Afternoon Sup' announcements and stage changeover break."
-            },
-            {
-              id: "sat-23",
-              time: "4:10 PM – 5:00 PM",
-              start: "2026-12-12T16:10:00+11:00",
-              end: "2026-12-12T17:00:00+11:00",
-              name: "D Train & Mondo Freaks",
-              genre: "Post-Disco / Boogie / Funk",
-              tier: "very-high",
-              ticked: false,
-              note: "Classic '80s boogie/funk and disco edits—tailor-made for Daft Punk, MJ & Boney M fans."
-            },
-            {
-              id: "sat-24",
-              time: "5:20 PM – 6:20 PM",
-              start: "2026-12-12T17:20:00+11:00",
-              end: "2026-12-12T18:20:00+11:00",
-              name: "Jorg Kuning",
-              genre: "Electro / IDM / Dubby House",
-              tier: "mod-high",
-              ticked: false,
-              note: "Playful, bass-heavy UK electro and house with intricate synth work."
-            },
-            {
-              id: "sat-25",
-              time: "6:40 PM – 7:20 PM",
-              start: "2026-12-12T18:40:00+11:00",
-              end: "2026-12-12T19:20:00+11:00",
-              name: "Show Me The Body",
-              genre: "Hardcore Punk / Noise Rock",
-              tier: "avoid",
-              ticked: false,
-              note: "Aggressive, banjo-driven NYC hardcore; harsh and non-melodic."
-            },
-            {
-              id: "sat-26",
-              time: "7:20 PM",
-              start: "2026-12-12T19:20:00+11:00",
-              end: "2026-12-12T19:50:00+11:00",
-              name: "Housekeeping",
-              genre: "Festival Break",
-              tier: "break",
-              ticked: false,
-              note: "Evening Sup' announcements and dinner/camp reset window."
-            },
-            {
-              id: "sat-27",
-              time: "7:50 PM – 8:40 PM",
-              start: "2026-12-12T19:50:00+11:00",
-              end: "2026-12-12T20:40:00+11:00",
-              name: "Hiatus Kaiyote",
-              genre: "Future Soul / Neo-Soul / Funk",
-              tier: "high",
-              ticked: false,
-              note: "Melbourne's premier polyrhythmic neo-soul/funk outfit—standout match for intricate groove."
-            },
-            {
-              id: "sat-28",
-              time: "9:05 PM – 10:05 PM",
-              start: "2026-12-12T21:05:00+11:00",
-              end: "2026-12-12T22:05:00+11:00",
-              name: "Eddy Current Suppression Ring",
-              genre: "Garage Rock / Punk Rock",
-              tier: "mod-high",
-              ticked: false,
-              note: "Iconic Melbourne garage-rock driven by infectious, minimalist basslines."
-            },
-            {
-              id: "sat-29",
-              time: "10:30 PM – 11:30 PM",
-              start: "2026-12-12T22:30:00+11:00",
-              end: "2026-12-12T23:30:00+11:00",
-              name: "underscores",
-              genre: "Hyperpop / Electronic",
-              tier: "avoid",
-              ticked: false,
-              note: "Genre-mashing hyperpop with dubstep flashes; quite maximalist."
-            },
-            {
-              id: "sat-30",
-              time: "12:00 AM – 1:00 AM",
-              start: "2026-12-13T00:00:00+11:00",
-              end: "2026-12-13T01:00:00+11:00",
-              name: "Fcukers",
-              genre: "Electro-Pop / Indie Dance",
-              tier: "high",
-              ticked: false,
-              note: "Sleek, infectious indie-dance and club grooves right in The Knocks / Daft Punk wheelhouse."
-            },
-            {
-              id: "sat-31",
-              time: "1:18 AM – 1:30 AM",
-              start: "2026-12-13T01:18:00+11:00",
-              end: "2026-12-13T01:30:00+11:00",
-              name: "Meredith Sky Show",
-              genre: "Festival Break (Spectacle)",
-              tier: "break",
-              ticked: false,
-              note: "Midnight-plus sky spectacle above the Supernatural Amphitheatre."
-            },
-            {
-              id: "sat-32",
-              time: "1:30 AM – 3:00 AM",
-              start: "2026-12-13T01:30:00+11:00",
-              end: "2026-12-13T03:00:00+11:00",
-              name: "DJ Seinfeld",
-              genre: "Lo-Fi House / Melodic Electronic",
-              tier: "high",
-              ticked: false,
-              note: "Emotional, groove-driven house bridging chill downtempo with peak-time energy."
-            },
-            {
-              id: "sat-33",
-              time: "3:00 AM – 5:00 AM",
-              start: "2026-12-13T03:00:00+11:00",
-              end: "2026-12-13T05:00:00+11:00",
-              name: "Yikes",
-              genre: "Deep / Broken Beat / House",
-              tier: "high",
-              ticked: false,
-              note: "Eclectic, percussive, rhythm-focused selections keeping the funk alive late."
-            },
-            {
-              id: "sat-34",
-              time: "5:00 AM – 7:00 AM",
-              start: "2026-12-13T05:00:00+11:00",
-              end: "2026-12-13T07:00:00+11:00",
-              name: "Marcellus Pittman",
-              genre: "Detroit House / Disco / Funk",
-              tier: "high",
-              ticked: false,
-              note: "Legendary Detroit selector spinning deep, soulful house, disco, and funk at sunrise."
-            }
-          ]
-        },
-        {
-          id: "sun",
-          title: "Sunday, 13 December",
-          subtitle: "Interstitial Soundtrack: Greg Sher",
-          items: [
-            {
-              id: "sun-35",
-              time: "7:00 AM – 9:00 AM",
-              start: "2026-12-13T07:00:00+11:00",
-              end: "2026-12-13T09:00:00+11:00",
-              name: "Silence Wedge",
-              genre: "Festival Break (Quiet Hours)",
-              tier: "break",
-              ticked: false,
-              note: "Morning amphitheatre quiet hours before Sunday's finale."
-            },
-            {
-              id: "sun-36",
-              time: "9:00 AM – 9:40 AM",
-              start: "2026-12-13T09:00:00+11:00",
-              end: "2026-12-13T09:40:00+11:00",
-              name: "Master Song Tai Chi",
-              genre: "Wellness / Tai Chi",
-              tier: "break",
-              ticked: false,
-              note: "Gentle morning movement and stretch session in the Sup'."
-            },
-            {
-              id: "sun-37",
-              time: "10:00 AM – 10:40 AM",
-              start: "2026-12-13T10:00:00+11:00",
-              end: "2026-12-13T10:40:00+11:00",
-              name: "Nū",
-              genre: "Experimental Electronic / Ambient",
-              tier: "avoid",
-              ticked: false,
-              note: "Avant-garde electronic textures; sparser than your usual rotation."
-            },
-            {
-              id: "sun-38",
-              time: "11:00 AM – 11:40 AM",
-              start: "2026-12-13T11:00:00+11:00",
-              end: "2026-12-13T11:40:00+11:00",
-              name: "Hana Stretton",
-              genre: "Ambient Folk / Lo-Fi",
-              tier: "avoid",
-              ticked: false,
-              note: "Quiet, minimalist acoustic guitar and field recordings."
-            },
-            {
-              id: "sun-39",
-              time: "12:00 PM – 12:40 PM",
-              start: "2026-12-13T12:00:00+11:00",
-              end: "2026-12-13T12:40:00+11:00",
-              name: "The Bures Band",
-              genre: "Folk-Rock / Blues / Americana",
-              tier: "high",
-              ticked: false,
-              note: "Warm blues-infused folk-rock and guitar work pairing easily with Khruangbin."
-            },
-            {
-              id: "sun-40",
-              time: "1:00 PM – 1:40 PM",
-              start: "2026-12-13T13:00:00+11:00",
-              end: "2026-12-13T13:40:00+11:00",
-              name: "Birdsnake",
-              genre: "Downtempo / Psych Electronica",
-              tier: "high",
-              ticked: false,
-              note: "Melbourne synth collective blending organic jams with dubby downtempo grooves."
-            },
-            {
-              id: "sun-41",
-              time: "2:00 PM – 2:30 PM",
-              start: "2026-12-13T14:00:00+11:00",
-              end: "2026-12-13T14:30:00+11:00",
-              name: "The Meredith Gift with Gabriella Bartonova and The Huxleys",
-              genre: "Festival Break (Tradition)",
-              tier: "break",
-              ticked: false,
-              note: "With Gabriella Bartonova and The Huxleys—iconic nude running race tradition."
-            },
-            {
-              id: "sun-42",
-              time: "2:30 PM – 3:00 PM",
-              start: "2026-12-13T14:30:00+11:00",
-              end: "2026-12-13T15:00:00+11:00",
-              name: "Salmon Sisters",
-              genre: "Cabaret / Comedy / Performance",
-              tier: "break",
-              ticked: false,
-              note: "Theatrical closing variety/cabaret act wrapping up the Sup'."
-            },
-            {
-              id: "sun-43",
-              time: "3:00 PM – 4:30 PM",
-              start: "2026-12-13T15:00:00+11:00",
-              end: "2026-12-13T16:30:00+11:00",
-              name: "Special Guest MC: Zelda Moon",
-              genre: "Festival Wrap / Interstitials",
-              tier: "break",
-              ticked: false,
-              note: "Closing announcements and final interstitials with Greg Sher before gates close."
-            },
-            {
-              id: "sun-44",
-              time: "4:30 PM",
-              start: "2026-12-13T16:30:00+11:00",
-              end: "2026-12-13T17:30:00+11:00",
-              name: "Gates Close",
-              genre: "Festival End",
-              tier: "break",
-              ticked: false,
-              note: "Safe travels home from the Meredith Supernatural Amphitheatre!"
-            }
-          ]
-        }
-      ];
-
-      /* ----------------------------------------------------------------------
-         3. LOCALSTORAGE STATE MANAGEMENT (dookscremp_mmf26_v5)
-         ---------------------------------------------------------------------- */
-      function buildDefaultTicks() {
-        return new Set();
-      }
-
-      const STORAGE_KEY = 'dookscremp_mmf26_v5';
-      let tickedSet = buildDefaultTicks();
-      let customMap = {};
-
-      try {
-        const savedRaw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        if (savedRaw && typeof savedRaw === 'object') {
-          if (Array.isArray(savedRaw.ticks)) {
-            tickedSet = new Set(savedRaw.ticks);
-          }
-          if (savedRaw.custom && typeof savedRaw.custom === 'object') {
-            customMap = savedRaw.custom;
-          }
-        }
-      } catch (e) {
-        tickedSet = buildDefaultTicks();
-        customMap = {};
-      }
-
-      let currentTab = 'schedule';
-      let filterDay = 'all';
-      let activeFilters = new Set();
-      let customSearch = '';
-      let customDay = 'all';
-      let simTimeMs = null;
-      let simActiveDay = 'fri';
-      let deferredPrompt = null;
-
-      const DAY_WINDOWS = {
-        fri: {
-          start: new Date('2026-12-11T15:00:00+11:00').getTime(),
-          end: new Date('2026-12-12T09:59:00+11:00').getTime()
-        },
-        sat: {
-          start: new Date('2026-12-12T10:00:00+11:00').getTime(),
-          end: new Date('2026-12-13T07:00:00+11:00').getTime()
-        },
-        sun: {
-          start: new Date('2026-12-13T07:00:00+11:00').getTime(),
-          end: new Date('2026-12-13T17:30:00+11:00').getTime()
-        }
-      };
-
-      /* ----------------------------------------------------------------------
-         4. WEATHERED BROWN LEATHER CHELSEA BOOT + RAINBOW BURST SVG HELPER
-         ---------------------------------------------------------------------- */
-      function bootSvg(size, extraClass) {
-        const s = size || 15;
-        const cls = extraClass ? extraClass : 'boot-icon';
-        const uid = 'b' + Math.random().toString(36).slice(2, 7);
-        return '<svg class="' + cls + '" width="' + s + '" height="' + s + '" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
-          '<defs>' +
-            '<linearGradient id="' + uid + '-leather" x1="12" y1="22" x2="52" y2="50" gradientUnits="userSpaceOnUse">' +
-              '<stop offset="0%" stop-color="#A66A3E"/>' +
-              '<stop offset="48%" stop-color="#764728"/>' +
-              '<stop offset="100%" stop-color="#3E2414"/>' +
-            '</linearGradient>' +
-            '<linearGradient id="' + uid + '-toe" x1="10" y1="40" x2="26" y2="50" gradientUnits="userSpaceOnUse">' +
-              '<stop offset="0%" stop-color="#BA7A49"/>' +
-              '<stop offset="100%" stop-color="#6A3E21"/>' +
-            '</linearGradient>' +
-          '</defs>' +
-          '<!-- Celebratory Rainbow Burst Rays -->' +
-          '<g stroke-width="2.1" stroke-linecap="round">' +
-            '<line x1="25" y1="14" x2="21" y2="7" stroke="#F4A623"/>' +
-            '<line x1="34" y1="12" x2="34" y2="5" stroke="#D92672"/>' +
-            '<line x1="43" y1="14" x2="47" y2="7" stroke="#3B82A6"/>' +
-            '<line x1="51" y1="20" x2="57" y2="15" stroke="#EA580C"/>' +
-            '<line x1="55" y1="29" x2="61" y2="27" stroke="#2563EB"/>' +
-            '<line x1="55" y1="39" x2="61" y2="41" stroke="#D92672"/>' +
-            '<line x1="16" y1="22" x2="10" y2="17" stroke="#EA580C"/>' +
-            '<line x1="11" y1="32" x2="4" y2="30" stroke="#3B82A6"/>' +
-            '<line x1="20" y1="56" x2="17" y2="61" stroke="#F4A623"/>' +
-            '<line x1="32" y1="56" x2="32" y2="62" stroke="#2563EB"/>' +
-            '<line x1="44" y1="55" x2="47" y2="61" stroke="#D92672"/>' +
-          '</g>' +
-          '<!-- Front & Back Pull Loops -->' +
-          '<path d="M29.5 18.5C28.5 14 32.5 13 33.5 18" stroke="#5A3720" stroke-width="2.3" stroke-linecap="round"/>' +
-          '<path d="M45.5 17C46.5 12.5 50.5 13 49 18" stroke="#5A3720" stroke-width="2.3" stroke-linecap="round"/>' +
-          '<!-- Main Weathered Leather Boot Upper -->' +
-          '<path d="M28.5 18.5L49 16.5L52.5 41.5L12.5 48.5C11.5 44.5 14 40.5 18.5 39L27.5 33.5L28.5 18.5Z" fill="url(#' + uid + '-leather)" stroke="#231A16" stroke-width="1.3" stroke-linejoin="round"/>' +
-          '<!-- Toe Cap Overlay & Stitching -->' +
-          '<path d="M12.5 48.5C11.5 44.5 14 40.5 18.5 39L22.5 46.8L12.5 48.5Z" fill="url(#' + uid + '-toe)" stroke="#231A16" stroke-width="1.1"/>' +
-          '<path d="M18.5 39L22.5 46.8" stroke="#D7A174" stroke-width="1" stroke-dasharray="1.6 1.4"/>' +
-          '<path d="M27.8 33.5C32 34.5 35 38.5 36.2 44.3" stroke="#D7A174" stroke-width="1" stroke-dasharray="1.6 1.4"/>' +
-          '<!-- Elastic Side Gore Panel -->' +
-          '<path d="M35.5 18L43.5 17.2L44.5 30.5C44.8 33.8 42.6 36.2 39.8 36.5C37 36.8 35.2 34.6 35 31.3L35.5 18Z" fill="#2E2926" stroke="#231A16" stroke-width="1"/>' +
-          '<!-- Heavy Lugged Sole & Heel -->' +
-          '<path d="M11.8 48.5L53.2 41.2L54.2 46.2L44.5 47.9L43.8 45.4L34.5 47L35.1 49.6L12.6 53.5L11.8 48.5Z" fill="#26211E" stroke="#18110E" stroke-width="1.1" stroke-linejoin="round"/>' +
-        '</svg>';
-      }
-
-      function renderTierBadgeInner(tier) {
-        const label = escapeHtml(TIER_LABELS[tier] || 'Neutral');
-        if (tier === 'very-high') {
-          return bootSvg(15) + '<span>' + label + '</span>';
-        }
-        return '<span>' + label + '</span>';
-      }
-
-      function getResolvedItem(item) {
-        const ov = customMap[item.id] || {};
-        const tier = ov.tier !== undefined ? ov.tier : item.tier;
-        const note = ov.note !== undefined ? ov.note : item.note;
-        const isEdited = ov.tier !== undefined || ov.note !== undefined;
-        return {
-          id: item.id,
-          time: item.time,
-          start: item.start,
-          end: item.end,
-          name: item.name,
-          genre: item.genre,
-          tier: tier,
-          note: note,
-          badgeText: TIER_LABELS[tier] || 'Neutral',
-          isEdited: isEdited
-        };
-      }
-
-      function saveState() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            ticks: Array.from(tickedSet),
-            custom: customMap
-          }));
-        } catch (e) {}
-        const tabBadgeEl = document.getElementById('tickTabBadge');
-        if (tabBadgeEl) tabBadgeEl.textContent = String(tickedSet.size);
-        updateLegendCounts();
-      }
+          var png192 = buildEchidnaPngDataUrl(192);
+          var png512 = buildEchidnaPngDataUrl(512);
 
-      function updateLegendCounts() {
-        const counts = {
-          'all': 0,
-          'very-high': 0,
-          'high': 0,
-          'mod-high': 0,
-          'neutral': 0,
-          'break': 0,
-          'avoid': 0
-        };
-        let tickedInDay = 0;
+          var favEl = document.getElementById('dynamicFavicon');
+          if (favEl) { favEl.type = 'image/png'; favEl.href = png192; }
 
-        DEFAULT_SCHEDULE.forEach(function (day) {
-          if (filterDay !== 'all' && day.id !== filterDay) return;
-          day.items.forEach(function (rawItem) {
-            const resolved = getResolvedItem(rawItem);
-            counts.all += 1;
-            if (counts[resolved.tier] !== undefined) {
-              counts[resolved.tier] += 1;
-            }
-            if (tickedSet.has(rawItem.id)) {
-              tickedInDay += 1;
-            }
+          var appleEl = document.getElementById('appleTouchIcon');
+          if (appleEl) { appleEl.href = png192; }
+
+          document.querySelectorAll('.echidna-png-mirror').forEach(function (img) {
+            img.src = png192;
           });
-        });
 
-        Object.keys(counts).forEach(function (key) {
-          const el = document.getElementById('count-' + key);
-          if (el) el.textContent = String(counts[key]);
-        });
+          if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
+            var manifestObj = {
+              name: "Meredith 2026: Sup' Planner",
+              short_name: "Meredith 2026",
+              start_url: ".",
+              display: "standalone",
+              background_color: "#F6EFE2",
+              theme_color: "#231A16",
+              icons: [
+                { src: png192, sizes: "192x192", type: "image/png" },
+                { src: png512, sizes: "512x512", type: "image/png" }
+              ]
+            };
+            var manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+            var manifestLink = document.createElement("link");
+            manifestLink.rel = "manifest";
+            manifestLink.href = URL.createObjectURL(manifestBlob);
+            document.head.appendChild(manifestLink);
 
-        const tickedEl = document.getElementById('tickedCounter');
-        if (tickedEl) tickedEl.textContent = String(tickedInDay);
-      }
-
-      /* ----------------------------------------------------------------------
-         SINGLE-BOOT ENFORCEMENT & SWAP NOTIFICATION
-         ---------------------------------------------------------------------- */
-      let bootToastTimer = null;
-
-      function showBootToast(htmlMessage) {
-        const toastEl = document.getElementById('bootToast');
-        const textEl = document.getElementById('bootToastText');
-        const iconEl = document.getElementById('bootToastIcon');
-        if (!toastEl || !textEl) return;
-
-        if (iconEl && !iconEl.innerHTML) {
-          iconEl.innerHTML = bootSvg(22);
-        }
-        textEl.innerHTML = htmlMessage;
-        toastEl.classList.add('show');
-
-        if (bootToastTimer) clearTimeout(bootToastTimer);
-        bootToastTimer = setTimeout(function () {
-          toastEl.classList.remove('show');
-        }, 4400);
-      }
-
-      function enforceSingleBoot(preferredId, announceSwap) {
-        let keeperId = preferredId || null;
-        const allBootActs = [];
-
-        DEFAULT_SCHEDULE.forEach(function (day) {
-          day.items.forEach(function (it) {
-            const ov = customMap[it.id] || {};
-            const effectiveTier = ov.tier !== undefined ? ov.tier : it.tier;
-            if (effectiveTier === 'very-high') {
-              allBootActs.push(it);
+            if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+              var swCode = "const C='dookscremp-mmf26-v10';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./'])));self.skipWaiting();});self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});";
+              var swBlob = new Blob([swCode], { type: "application/javascript" });
+              navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(function () {});
             }
-          });
-        });
-
-        if (!keeperId && allBootActs.length > 0) {
-          const userBoot = allBootActs.find(function (it) {
-            return customMap[it.id] && customMap[it.id].tier === 'very-high';
-          });
-          keeperId = userBoot ? userBoot.id : allBootActs[0].id;
-        }
-
-        const demotedNames = [];
-        allBootActs.forEach(function (it) {
-          if (it.id !== keeperId) {
-            if (!customMap[it.id]) customMap[it.id] = {};
-            customMap[it.id].tier = 'high';
-            demotedNames.push(it.name);
           }
-        });
+        } catch (err) {}
 
-        if (announceSwap && keeperId) {
-          let newBootName = '';
-          DEFAULT_SCHEDULE.forEach(function (day) {
+        /* --------------------------------------------------------------------
+           2. OFFICIAL 44-ITEM MEREDITH 2026 SCHEDULE DATA (AEDT +11:00)
+           -------------------------------------------------------------------- */
+        var SCHEDULE_DATA = [
+          {
+            id: "fri",
+            title: "Friday, 11 December",
+            subtitle: "MC: Shorty • Interstitial Soundtrack: Claire Dickson, Afrodisiac",
+            items: [
+              {
+                id: "fri-smoking",
+                time: "3:10 – 3:45 PM",
+                start: "2026-12-11T15:10:00+11:00",
+                end: "2026-12-11T15:45:00+11:00",
+                name: "Smoking Ceremony",
+                genre: "Cultural Ceremony",
+                tier: "break",
+                note: "Traditional opening ceremony in the Sup'."
+              },
+              {
+                id: "fri-welcome",
+                time: "3:45 – 3:55 PM",
+                start: "2026-12-11T15:45:00+11:00",
+                end: "2026-12-11T15:55:00+11:00",
+                name: "Welcome to Country",
+                genre: "Cultural Welcome",
+                tier: "break",
+                note: "Traditional welcome to Wadawurrung Country."
+              },
+              {
+                id: "fri-mediapuzzle",
+                time: "4:00 – 4:40 PM",
+                start: "2026-12-11T16:00:00+11:00",
+                end: "2026-12-11T16:40:00+11:00",
+                name: "Media Puzzle",
+                genre: "Egg Punk / Synthpunk",
+                tier: "low",
+                note: "Quirky, lo-fi synth-punk; rawer than your usual rotation."
+              },
+              {
+                id: "fri-milesnautu",
+                time: "5:00 – 5:40 PM",
+                start: "2026-12-11T17:00:00+11:00",
+                end: "2026-12-11T17:40:00+11:00",
+                name: "Miles Nautu",
+                genre: "Hip-Hop / Rap",
+                tier: "neutral",
+                note: "Laid-back Australian hip-hop for an easy late-afternoon groove."
+              },
+              {
+                id: "fri-ellathompson",
+                time: "6:00 – 6:40 PM",
+                start: "2026-12-11T18:00:00+11:00",
+                end: "2026-12-11T18:40:00+11:00",
+                name: "Ella Thompson",
+                genre: "Classic & Contemporary Soul",
+                tier: "high",
+                note: "Warm, cinematic '60s/'70s-inspired soul pairing naturally with Khruangbin & funk leanings."
+              },
+              {
+                id: "fri-housekeeping",
+                time: "6:40 PM",
+                start: "2026-12-11T18:40:00+11:00",
+                end: "2026-12-11T19:05:00+11:00",
+                name: "Housekeeping",
+                genre: "Festival Break",
+                tier: "break",
+                note: "Festival announcements, safety reminders, and Sup' updates."
+              },
+              {
+                id: "fri-spikefuck",
+                time: "7:05 – 7:45 PM",
+                start: "2026-12-11T19:05:00+11:00",
+                end: "2026-12-11T19:45:00+11:00",
+                name: "Spike Fuck",
+                genre: "Post-Punk / New Wave",
+                tier: "low",
+                note: "Bleak, confrontational post-punk; far from your upbeat, groove-driven history."
+              },
+              {
+                id: "fri-suzanneciani",
+                time: "8:05 – 8:50 PM",
+                start: "2026-12-11T20:05:00+11:00",
+                end: "2026-12-11T20:50:00+11:00",
+                name: "Suzanne Ciani",
+                genre: "Modular Synth / Ambient",
+                tier: "neutral",
+                note: "Legendary analog synth pioneer; beatless ambient electronic textures."
+              },
+              {
+                id: "fri-dijon",
+                time: "9:25 – 10:25 PM",
+                start: "2026-12-11T21:25:00+11:00",
+                end: "2026-12-11T22:25:00+11:00",
+                name: "Dijon",
+                genre: "Alt R&B / Neo-Soul",
+                tier: "high",
+                note: "Raw, soulful, groove-centric vocals and live-band dynamics."
+              },
+              {
+                id: "fri-dandywarhols",
+                time: "11:00 – 11:50 PM",
+                start: "2026-12-11T23:00:00+11:00",
+                end: "2026-12-11T23:50:00+11:00",
+                name: "The Dandy Warhols",
+                genre: "Alt Rock / Psych Pop",
+                tier: "high",
+                note: "Hazy, groove-laden '90s/2000s psych-rock hooks sitting nicely alongside RHCP."
+              },
+              {
+                id: "fri-fatdog",
+                time: "12:20 – 1:05 AM (Sat morning)",
+                start: "2026-12-12T00:20:00+11:00",
+                end: "2026-12-12T01:05:00+11:00",
+                name: "Fat Dog",
+                genre: "Dance-Punk / New Rave",
+                tier: "modhigh",
+                note: "Chaotic, high-energy rave-punk built for late-night festival crowds."
+              },
+              {
+                id: "fri-sophiastel",
+                time: "1:20 – 2:00 AM (Sat morning)",
+                start: "2026-12-12T01:20:00+11:00",
+                end: "2026-12-12T02:00:00+11:00",
+                name: "Sophia Stel",
+                genre: "Alt-Pop / Trip-Hop",
+                tier: "neutral",
+                note: "Blends trip-hop beats (adjacent to Nightmares On Wax) with modern alt-pop."
+              },
+              {
+                id: "fri-djlove",
+                time: "2:10 – 2:55 AM (Sat morning)",
+                start: "2026-12-12T02:10:00+11:00",
+                end: "2026-12-12T02:55:00+11:00",
+                name: "DJ Love",
+                genre: "Hard House / Club",
+                tier: "neutral",
+                note: "Fast, high-octane hard house turned up to 11 for 2 AM."
+              },
+              {
+                id: "fri-emelyne",
+                time: "3:00 – 4:00 AM (Sat morning)",
+                start: "2026-12-12T03:00:00+11:00",
+                end: "2026-12-12T04:00:00+11:00",
+                name: "Emelyne",
+                genre: "Bass / Funk / Electronic",
+                tier: "high",
+                note: "Melbourne selector spinning deep, funky, bass-heavy groove sets."
+              },
+              {
+                id: "fri-silencewedge",
+                time: "4:00 – 10:00 AM (Sat morning)",
+                start: "2026-12-12T04:00:00+11:00",
+                end: "2026-12-12T10:00:00+11:00",
+                name: "Silence Wedge",
+                genre: "Festival Break (Quiet Hours)",
+                tier: "break",
+                note: "Mandatory amphitheatre sound curfew—head back to camp and recharge."
+              }
+            ]
+          },
+          {
+            id: "sat",
+            title: "Saturday, 12 December",
+            subtitle: "MC: Shorty, Uncle Barry • Interstitial Soundtrack: Charlie Miller, Bridget Small, DJ Sure",
+            items: [
+              {
+                id: "sat-brassband",
+                time: "10:00 – 10:40 AM",
+                start: "2026-12-12T10:00:00+11:00",
+                end: "2026-12-12T10:40:00+11:00",
+                name: "City of Ballarat Municipal Brass Band",
+                genre: "Brass Band",
+                tier: "break",
+                note: "Classic Meredith morning wake-up call in the amphitheatre."
+              },
+              {
+                id: "sat-bluecomms",
+                time: "11:00 – 11:40 AM",
+                start: "2026-12-12T11:00:00+11:00",
+                end: "2026-12-12T11:40:00+11:00",
+                name: "Blue Communications",
+                genre: "Indie Rock / Jangle Pop",
+                tier: "neutral",
+                note: "Sun-soaked Melbourne guitar pop/rock with scruffy edges."
+              },
+              {
+                id: "sat-taraclerkin",
+                time: "12:00 – 12:40 PM",
+                start: "2026-12-12T12:00:00+11:00",
+                end: "2026-12-12T12:40:00+11:00",
+                name: "Tara Clerkin Trio",
+                genre: "Jazz-Rock / Trip-Hop",
+                tier: "high",
+                note: "Dubby, head-nodding, meditative trip-hop and jazz-rock (Nightmares On Wax vibes)."
+              },
+              {
+                id: "sat-dockerriver",
+                time: "1:00 – 1:40 PM",
+                start: "2026-12-12T13:00:00+11:00",
+                end: "2026-12-12T13:40:00+11:00",
+                name: "Docker River Band",
+                genre: "Desert Reggae / Rock / Soul",
+                tier: "high",
+                note: "Upbeat Central Australian desert reggae and soul with dreamy guitar grooves."
+              },
+              {
+                id: "sat-twistedteens",
+                time: "2:00 – 2:40 PM",
+                start: "2026-12-12T14:00:00+11:00",
+                end: "2026-12-12T14:40:00+11:00",
+                name: "Twisted Teens",
+                genre: "Garage Punk / Slacker Rock",
+                tier: "low",
+                note: "Scuzzy New Orleans garage-punk; less polished/groovy than your usual picks."
+              },
+              {
+                id: "sat-killingheidi",
+                time: "3:00 – 3:40 PM",
+                start: "2026-12-12T15:00:00+11:00",
+                end: "2026-12-12T15:40:00+11:00",
+                name: "Killing Heidi",
+                genre: "Aussie Alt-Rock / Pop-Rock",
+                tier: "modhigh",
+                note: "Nostalgic late-'90s/2000s Aussie alt-rock anthems."
+              },
+              {
+                id: "sat-housekeeping1",
+                time: "3:40 PM",
+                start: "2026-12-12T15:40:00+11:00",
+                end: "2026-12-12T16:10:00+11:00",
+                name: "Housekeeping",
+                genre: "Festival Break",
+                tier: "break",
+                note: "Afternoon Sup' announcements and stage changeover break."
+              },
+              {
+                id: "sat-dtrain",
+                time: "4:10 – 5:00 PM",
+                start: "2026-12-12T16:10:00+11:00",
+                end: "2026-12-12T17:00:00+11:00",
+                name: "D Train & Mondo Freaks",
+                genre: "Post-Disco / Boogie / Funk",
+                tier: "veryhigh",
+                note: "Classic '80s boogie/funk and disco edits—tailor-made for Daft Punk, MJ & Boney M fans."
+              },
+              {
+                id: "sat-jorgkuning",
+                time: "5:20 – 6:20 PM",
+                start: "2026-12-12T17:20:00+11:00",
+                end: "2026-12-12T18:20:00+11:00",
+                name: "Jorg Kuning",
+                genre: "Electro / IDM / Dubby House",
+                tier: "modhigh",
+                note: "Playful, bass-heavy UK electro and house with intricate synth work."
+              },
+              {
+                id: "sat-showmethebody",
+                time: "6:40 – 7:20 PM",
+                start: "2026-12-12T18:40:00+11:00",
+                end: "2026-12-12T19:20:00+11:00",
+                name: "Show Me The Body",
+                genre: "Hardcore Punk / Noise Rock",
+                tier: "low",
+                note: "Aggressive, banjo-driven NYC hardcore; harsh and non-melodic."
+              },
+              {
+                id: "sat-housekeeping2",
+                time: "7:20 PM",
+                start: "2026-12-12T19:20:00+11:00",
+                end: "2026-12-12T19:50:00+11:00",
+                name: "Housekeeping",
+                genre: "Festival Break",
+                tier: "break",
+                note: "Evening Sup' announcements and dinner/camp reset window."
+              },
+              {
+                id: "sat-hiatuskaiyote",
+                time: "7:50 – 8:40 PM",
+                start: "2026-12-12T19:50:00+11:00",
+                end: "2026-12-12T20:40:00+11:00",
+                name: "Hiatus Kaiyote",
+                genre: "Future Soul / Neo-Soul / Funk",
+                tier: "high",
+                note: "Melbourne's premier polyrhythmic neo-soul/funk outfit—standout match for intricate groove."
+              },
+              {
+                id: "sat-eddycurrent",
+                time: "9:05 – 10:05 PM",
+                start: "2026-12-12T21:05:00+11:00",
+                end: "2026-12-12T22:05:00+11:00",
+                name: "Eddy Current Suppression Ring",
+                genre: "Garage Rock / Punk Rock",
+                tier: "modhigh",
+                note: "Iconic Melbourne garage-rock driven by infectious, minimalist basslines."
+              },
+              {
+                id: "sat-underscores",
+                time: "10:30 – 11:30 PM",
+                start: "2026-12-12T22:30:00+11:00",
+                end: "2026-12-12T23:30:00+11:00",
+                name: "underscores",
+                genre: "Hyperpop / Electronic",
+                tier: "modhigh",
+                note: "High-energy kinetic electronic-pop and club hooks following her album U—great late-night Sup' momentum."
+              },
+              {
+                id: "sat-fcukers",
+                time: "12:00 – 1:00 AM (Sun morning)",
+                start: "2026-12-13T00:00:00+11:00",
+                end: "2026-12-13T01:00:00+11:00",
+                name: "Fcukers",
+                genre: "Electro-Pop / Indie Dance",
+                tier: "high",
+                note: "Sleek, infectious indie-dance and club grooves right in The Knocks / Daft Punk wheelhouse."
+              },
+              {
+                id: "sat-skyshow",
+                time: "1:18 – 1:30 AM (Sun morning)",
+                start: "2026-12-13T01:18:00+11:00",
+                end: "2026-12-13T01:30:00+11:00",
+                name: "Meredith Sky Show",
+                genre: "Festival Break (Spectacle)",
+                tier: "break",
+                note: "Midnight-plus sky spectacle above the Supernatural Amphitheatre."
+              },
+              {
+                id: "sat-djseinfeld",
+                time: "1:30 – 3:00 AM (Sun morning)",
+                start: "2026-12-13T01:30:00+11:00",
+                end: "2026-12-13T03:00:00+11:00",
+                name: "DJ Seinfeld",
+                genre: "Lo-Fi House / Melodic Electronic",
+                tier: "high",
+                note: "Emotional, groove-driven house bridging chill downtempo with peak-time energy."
+              },
+              {
+                id: "sat-yikes",
+                time: "3:00 – 5:00 AM (Sun morning)",
+                start: "2026-12-13T03:00:00+11:00",
+                end: "2026-12-13T05:00:00+11:00",
+                name: "Yikes",
+                genre: "Deep / Broken Beat / House",
+                tier: "high",
+                note: "Eclectic, percussive, rhythm-focused selections keeping the funk alive late."
+              },
+              {
+                id: "sat-marcelluspittman",
+                time: "5:00 – 7:00 AM (Sun morning)",
+                start: "2026-12-13T05:00:00+11:00",
+                end: "2026-12-13T07:00:00+11:00",
+                name: "Marcellus Pittman",
+                genre: "Detroit House / Disco / Funk",
+                tier: "high",
+                note: "Legendary Detroit selector spinning deep, soulful house, disco, and funk at sunrise."
+              }
+            ]
+          },
+          {
+            id: "sun",
+            title: "Sunday, 13 December",
+            subtitle: "Special Guest MC: Zelda Moon • Interstitial Soundtrack: Greg Sher",
+            items: [
+              {
+                id: "sun-silencewedge",
+                time: "7:00 – 9:00 AM",
+                start: "2026-12-13T07:00:00+11:00",
+                end: "2026-12-13T09:00:00+11:00",
+                name: "Silence Wedge",
+                genre: "Festival Break (Quiet Hours)",
+                tier: "break",
+                note: "Morning amphitheatre quiet hours before Sunday's finale."
+              },
+              {
+                id: "sun-taichi",
+                time: "9:00 – 9:40 AM",
+                start: "2026-12-13T09:00:00+11:00",
+                end: "2026-12-13T09:40:00+11:00",
+                name: "Master Song Tai Chi",
+                genre: "Wellness / Tai Chi",
+                tier: "break",
+                note: "Gentle morning movement and stretch session in the Sup'."
+              },
+              {
+                id: "sun-nu",
+                time: "10:00 – 10:40 AM",
+                start: "2026-12-13T10:00:00+11:00",
+                end: "2026-12-13T10:40:00+11:00",
+                name: "Nū",
+                genre: "Experimental Electronic / Ambient",
+                tier: "low",
+                note: "Avant-garde electronic textures; sparser than your usual rotation."
+              },
+              {
+                id: "sun-hanastretton",
+                time: "11:00 – 11:40 AM",
+                start: "2026-12-13T11:00:00+11:00",
+                end: "2026-12-13T11:40:00+11:00",
+                name: "Hana Stretton",
+                genre: "Ambient Folk / Lo-Fi",
+                tier: "low",
+                note: "Quiet, minimalist acoustic guitar and field recordings."
+              },
+              {
+                id: "sun-buresband",
+                time: "12:00 – 12:40 PM",
+                start: "2026-12-13T12:00:00+11:00",
+                end: "2026-12-13T12:40:00+11:00",
+                name: "The Bures Band",
+                genre: "Folk-Rock / Blues / Americana",
+                tier: "high",
+                note: "Warm blues-infused folk-rock and guitar work pairing easily with Khruangbin."
+              },
+              {
+                id: "sun-birdsnake",
+                time: "1:00 – 1:40 PM",
+                start: "2026-12-13T13:00:00+11:00",
+                end: "2026-12-13T13:40:00+11:00",
+                name: "Birdsnake",
+                genre: "Downtempo / Psych Electronica",
+                tier: "high",
+                note: "Melbourne synth collective blending organic jams with dubby downtempo grooves."
+              },
+              {
+                id: "sun-meredithgift",
+                time: "2:00 – 2:30 PM",
+                start: "2026-12-13T14:00:00+11:00",
+                end: "2026-12-13T14:30:00+11:00",
+                name: "The Meredith Gift",
+                genre: "Festival Break (Tradition)",
+                tier: "break",
+                note: "With Gabriella Bartonova and The Huxleys—iconic nude running race tradition."
+              },
+              {
+                id: "sun-salmonsisters",
+                time: "2:30 – 3:00 PM",
+                start: "2026-12-13T14:30:00+11:00",
+                end: "2026-12-13T15:00:00+11:00",
+                name: "Salmon Sisters",
+                genre: "Cabaret / Comedy / Performance",
+                tier: "break",
+                note: "Theatrical closing variety/cabaret act wrapping up the Sup'."
+              },
+              {
+                id: "sun-zeldamoon",
+                time: "3:00 – 4:30 PM",
+                start: "2026-12-13T15:00:00+11:00",
+                end: "2026-12-13T16:30:00+11:00",
+                name: "Special Guest MC: Zelda Moon",
+                genre: "Festival Wrap / Interstitials",
+                tier: "break",
+                note: "Closing announcements and final interstitials with Greg Sher before gates close."
+              },
+              {
+                id: "sun-gatesclose",
+                time: "4:30 PM",
+                start: "2026-12-13T16:30:00+11:00",
+                end: "2026-12-13T17:00:00+11:00",
+                name: "Gates Close",
+                genre: "Festival End",
+                tier: "break",
+                note: "Safe travels home from the Meredith Supernatural Amphitheatre!"
+              }
+            ]
+          }
+        ];
+
+        /* --------------------------------------------------------------------
+           3. STATE MANAGEMENT & LOCALSTORAGE (dookscremp_mmf26_v10)
+           -------------------------------------------------------------------- */
+        var STORAGE_KEY = 'dookscremp_mmf26_v10';
+        var tickedSet = new Set();
+        var customMap = {};
+
+        try {
+          var savedRaw = localStorage.getItem(STORAGE_KEY);
+          if (savedRaw) {
+            var parsed = JSON.parse(savedRaw);
+            if (parsed && Array.isArray(parsed.ticks)) {
+              tickedSet = new Set(parsed.ticks);
+            }
+            if (parsed && parsed.custom && typeof parsed.custom === 'object') {
+              customMap = parsed.custom;
+            }
+          }
+        } catch (e) {}
+
+        var currentTab = 'schedule';
+        var filterDay = 'all';
+        var activeFilters = new Set();
+        var customSearch = '';
+        var customDay = 'all';
+        var simTimeMs = null;
+        var simActiveDay = 'fri';
+        var deferredPrompt = null;
+        var pendingConfirmAction = null;
+        var toastTimer = null;
+
+        var DAY_WINDOWS = {
+          fri: {
+            start: new Date('2026-12-11T15:00:00+11:00').getTime(),
+            end: new Date('2026-12-12T09:59:00+11:00').getTime()
+          },
+          sat: {
+            start: new Date('2026-12-12T10:00:00+11:00').getTime(),
+            end: new Date('2026-12-13T06:59:00+11:00').getTime()
+          },
+          sun: {
+            start: new Date('2026-12-13T07:00:00+11:00').getTime(),
+            end: new Date('2026-12-13T17:00:00+11:00').getTime()
+          }
+        };
+
+        var TIER_LABELS = {
+          'veryhigh': 'The Boot (1 Max)',
+          'high': 'High Match',
+          'modhigh': 'Mod–High',
+          'neutral': 'Neutral',
+          'low': 'Do Not Go',
+          'break': 'Festival Break'
+        };
+
+        function saveState() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+              ticks: Array.from(tickedSet),
+              custom: customMap
+            }));
+          } catch (e) {}
+          updateAllCounters();
+        }
+
+        function getResolvedItem(item) {
+          var ov = customMap[item.id] || {};
+          var tier = ov.tier !== undefined ? ov.tier : item.tier;
+          var note = ov.note !== undefined ? ov.note : item.note;
+          var isEdited = ov.tier !== undefined || ov.note !== undefined;
+          return {
+            id: item.id,
+            time: item.time,
+            start: item.start,
+            end: item.end,
+            name: item.name,
+            genre: item.genre,
+            tier: tier,
+            note: note,
+            badgeText: TIER_LABELS[tier] || 'Neutral',
+            isEdited: isEdited
+          };
+        }
+
+        function getCurrentBootItem() {
+          var found = null;
+          SCHEDULE_DATA.forEach(function (day) {
             day.items.forEach(function (it) {
-              if (it.id === keeperId) newBootName = it.name;
+              var resolved = getResolvedItem(it);
+              if (resolved.tier === 'veryhigh') {
+                found = resolved;
+              }
             });
           });
-          if (newBootName) {
-            if (demotedNames.length > 0) {
-              showBootToast(
-                'Boot transferred to <strong>' + escapeHtml(newBootName) + '</strong>! (' +
-                escapeHtml(demotedNames.join(', ')) + ' moved to <strong>High Match</strong> — only 1 Boot per Sup\')'
-              );
+          return found;
+        }
+
+        function showToast(messageHtml, showBootIcon) {
+          var toastEl = document.getElementById('bootToast');
+          var iconEl = document.getElementById('bootToastIcon');
+          var textEl = document.getElementById('bootToastText');
+          if (!toastEl || !iconEl || !textEl) return;
+
+          iconEl.innerHTML = showBootIcon ? getBootSvg(18) : '🦔';
+          textEl.innerHTML = messageHtml;
+          toastEl.classList.add('show');
+
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toastEl.classList.remove('show');
+          }, 3400);
+        }
+
+        function updateAllCounters() {
+          var counts = {
+            all: 0,
+            veryhigh: 0,
+            high: 0,
+            modhigh: 0,
+            neutral: 0,
+            break: 0,
+            low: 0
+          };
+
+          SCHEDULE_DATA.forEach(function (day) {
+            day.items.forEach(function (it) {
+              var res = getResolvedItem(it);
+              counts.all += 1;
+              if (counts[res.tier] !== undefined) {
+                counts[res.tier] += 1;
+              }
+            });
+          });
+
+          var tickStr = String(tickedSet.size);
+          var tickedCounterEl = document.getElementById('tickedCounter');
+          var tickTabBadgeEl = document.getElementById('tickTabBadge');
+          if (tickedCounterEl) tickedCounterEl.textContent = tickStr;
+          if (tickTabBadgeEl) tickTabBadgeEl.textContent = tickStr;
+
+          Object.keys(counts).forEach(function (key) {
+            var el = document.getElementById('count-' + key);
+            if (el) el.textContent = String(counts[key]);
+          });
+        }
+
+        function syncFilterChipUI() {
+          var hasCustom = activeFilters.size > 0;
+          document.querySelectorAll('.legend-chip').forEach(function (chip) {
+            var cat = chip.getAttribute('data-cat');
+            var isActive = cat === 'all' ? !hasCustom : activeFilters.has(cat);
+            chip.classList.toggle('active', isActive);
+            chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          });
+
+          var clearBtn = document.getElementById('clearFiltersBtn');
+          var hintEl = document.getElementById('legendFilterHint');
+          if (clearBtn && hintEl) {
+            if (activeFilters.size >= 2) {
+              clearBtn.classList.remove('hidden');
+              hintEl.textContent = activeFilters.size + ' filters combined';
+            } else if (activeFilters.size === 1) {
+              clearBtn.classList.remove('hidden');
+              hintEl.textContent = 'Tap another tag to add to view';
             } else {
-              showBootToast(
-                '<strong>' + escapeHtml(newBootName) + '</strong> now holds <strong>The Boot</strong> (your #1 Sup\' pick)!'
-              );
+              clearBtn.classList.add('hidden');
+              hintEl.textContent = 'Tap multiple tags to combine filters';
             }
           }
         }
-      }
 
-      enforceSingleBoot(null, false);
-      saveState();
-
-      /* ----------------------------------------------------------------------
-         5. MELBOURNE TIME (AEDT) FORMATTING
-         ---------------------------------------------------------------------- */
-      function getRefTimeMs() {
-        return simTimeMs !== null ? simTimeMs : Date.now();
-      }
-
-      function formatMelbourneFull(ms) {
-        const d = new Date(ms);
-        try {
-          const parts = new Intl.DateTimeFormat('en-AU', {
-            timeZone: 'Australia/Melbourne',
-            weekday: 'short',
-            day: 'numeric',
-            month: 'short',
-            hour: 'numeric',
-            minute: '2-digit',
-            hour12: true
-          }).formatToParts(d);
-          const p = {};
-          parts.forEach(function (part) { p[part.type] = part.value; });
-          const ampm = p.dayPeriod ? p.dayPeriod.toUpperCase() : '';
-          return p.weekday + ' ' + p.day + ' ' + p.month + ', ' + p.hour + ':' + p.minute + ' ' + ampm;
-        } catch (e) {
-          return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        }
-      }
-
-      function formatMelbourneShort(ms) {
-        const d = new Date(ms);
-        try {
-          return new Intl.DateTimeFormat('en-AU', {
-            timeZone: 'Australia/Melbourne',
-            hour: 'numeric',
-            minute: '2-digit',
-            hour12: true
-          }).format(d).toUpperCase();
-        } catch (e) {
-          return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        }
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      /* ----------------------------------------------------------------------
-         6. RENDER PAGE 1: SCHEDULE VIEW (NOW LINE + GREYED PAST SETS)
-         ---------------------------------------------------------------------- */
-      function createNowDivider(nowMs, label) {
-        const div = document.createElement('div');
-        div.id = 'liveNowMarker';
-        div.className = 'now-divider';
-        div.innerHTML =
-          '<span class="now-badge"><span class="now-badge-dot"></span>NOW • ' + escapeHtml(formatMelbourneShort(nowMs)) + '</span>' +
-          '<div class="now-line"></div>' +
-          (label ? '<span class="now-context">' + escapeHtml(label) + '</span>' : '');
-        return div;
-      }
-
-      function renderSchedule() {
-        updateLegendCounts();
-        const feed = document.getElementById('scheduleFeed');
-        feed.innerHTML = '';
-
-        const nowMs = getRefTimeMs();
-        let nowInserted = false;
-
-        document.getElementById('clockValueText').textContent = formatMelbourneFull(nowMs);
-        const dotEl = document.getElementById('clockDot');
-        const modeEl = document.getElementById('clockModeText');
-        const simBtn = document.getElementById('toggleSimBtn');
-        const simBtnLabel = simBtn.querySelector('span');
-
-        if (simTimeMs !== null) {
-          dotEl.classList.add('sim');
-          modeEl.textContent = 'Simulated Time:';
-          simBtn.classList.add('active');
-          if (simBtnLabel) simBtnLabel.textContent = 'Time Sim: ON';
-        } else {
-          dotEl.classList.remove('sim');
-          modeEl.textContent = 'Melbourne (AEDT):';
-          simBtn.classList.remove('active');
-          if (simBtnLabel) simBtnLabel.textContent = 'Time Sim';
+        /* --------------------------------------------------------------------
+           4. MELBOURNE TIME (AEDT) FORMATTING
+           -------------------------------------------------------------------- */
+        function getRefTimeMs() {
+          return simTimeMs !== null ? simTimeMs : Date.now();
         }
 
-        const visibleDays = DEFAULT_SCHEDULE.filter(function (d) {
-          return filterDay === 'all' || d.id === filterDay;
-        });
+        function formatMelbourneFull(ms) {
+          var d = new Date(ms);
+          try {
+            var parts = new Intl.DateTimeFormat('en-AU', {
+              timeZone: 'Australia/Melbourne',
+              weekday: 'short',
+              day: 'numeric',
+              month: 'short',
+              hour: 'numeric',
+              minute: '2-digit',
+              hour12: true
+            }).formatToParts(d);
+            var p = {};
+            parts.forEach(function (part) { p[part.type] = part.value; });
+            var ampm = p.dayPeriod ? p.dayPeriod.toUpperCase() : '';
+            return p.weekday + ' ' + p.day + ' ' + p.month + ', ' + p.hour + ':' + p.minute + ' ' + ampm;
+          } catch (e) {
+            return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          }
+        }
 
-        visibleDays.forEach(function (day) {
-          const resolvedItems = day.items.map(getResolvedItem);
-          const filteredItems = resolvedItems.filter(function (it) {
-            if (activeFilters.size === 0) return true;
-            if (activeFilters.has('ticked') && tickedSet.has(it.id)) return true;
-            return activeFilters.has(it.tier);
+        function formatMelbourneShort(ms) {
+          var d = new Date(ms);
+          try {
+            return new Intl.DateTimeFormat('en-AU', {
+              timeZone: 'Australia/Melbourne',
+              hour: 'numeric',
+              minute: '2-digit',
+              hour12: true
+            }).format(d).toUpperCase();
+          } catch (e) {
+            return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          }
+        }
+
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        /* --------------------------------------------------------------------
+           5. RENDER SCHEDULE PAGE (NOW LINE + GREYED PAST SETS)
+           -------------------------------------------------------------------- */
+        function createNowDivider(nowMs, label) {
+          var div = document.createElement('div');
+          div.id = 'liveNowMarker';
+          div.className = 'now-divider';
+          div.innerHTML =
+            '<span class="now-badge"><span class="now-badge-dot"></span>NOW • ' + escapeHtml(formatMelbourneShort(nowMs)) + '</span>' +
+            '<div class="now-line"></div>' +
+            (label ? '<span class="now-context">' + escapeHtml(label) + '</span>' : '');
+          return div;
+        }
+
+        function renderSchedule() {
+          var feed = document.getElementById('scheduleFeed');
+          if (!feed) return;
+          feed.innerHTML = '';
+
+          var nowMs = getRefTimeMs();
+          var nowInserted = false;
+
+          var clockValEl = document.getElementById('clockValueText');
+          if (clockValEl) clockValEl.textContent = formatMelbourneFull(nowMs);
+
+          var dotEl = document.getElementById('clockDot');
+          var modeEl = document.getElementById('clockModeText');
+          var simBtnEl = document.getElementById('toggleSimBtn');
+
+          if (simTimeMs !== null) {
+            if (dotEl) dotEl.classList.add('sim');
+            if (modeEl) modeEl.textContent = 'Simulated Time:';
+            if (simBtnEl) simBtnEl.classList.add('active');
+          } else {
+            if (dotEl) dotEl.classList.remove('sim');
+            if (modeEl) modeEl.textContent = 'Melbourne (AEDT):';
+            if (simBtnEl) simBtnEl.classList.remove('active');
+          }
+
+          var visibleDays = SCHEDULE_DATA.filter(function (d) {
+            return filterDay === 'all' || d.id === filterDay;
           });
 
-          const dayStartMs = new Date(day.items[0].start).getTime();
-          const dayEndMs = new Date(day.items[day.items.length - 1].end).getTime();
-          const nowBelongsToDay = !nowInserted && nowMs >= (dayStartMs - 3600000) && nowMs <= dayEndMs;
+          visibleDays.forEach(function (day) {
+            var resolvedItems = day.items.map(getResolvedItem);
+            var filteredItems = resolvedItems.filter(function (it) {
+              if (activeFilters.size === 0) return true;
+              var matched = false;
+              if (activeFilters.has('ticked') && tickedSet.has(it.id)) matched = true;
+              if (activeFilters.has(it.tier)) matched = true;
+              return matched;
+            });
 
-          const dayBlock = document.createElement('section');
-          dayBlock.className = 'day-block';
+            var dayStartMs = new Date(day.items[0].start).getTime();
+            var dayEndMs = new Date(day.items[day.items.length - 1].end).getTime();
+            var nowBelongsToDay = !nowInserted && nowMs >= (dayStartMs - 3600000) && nowMs <= dayEndMs;
 
-          const banner = document.createElement('div');
-          banner.className = 'day-banner';
-          banner.innerHTML =
-            '<div class="day-banner-top">' +
-              '<h2>' + escapeHtml(day.title) + '</h2>' +
-              '<span class="day-count-tag">' + filteredItems.length + ' shown</span>' +
-            '</div>' +
-            '<div class="day-subtitle">' + escapeHtml(day.subtitle) + '</div>';
-          dayBlock.appendChild(banner);
+            var dayBlock = document.createElement('section');
+            dayBlock.className = 'day-block';
 
-          if (filteredItems.length === 0) {
-            if (nowBelongsToDay) {
-              dayBlock.appendChild(createNowDivider(nowMs, 'Active Window'));
+            var banner = document.createElement('div');
+            banner.className = 'day-banner';
+            banner.innerHTML =
+              '<div class="day-banner-top">' +
+                '<h2>' + escapeHtml(day.title) + '</h2>' +
+                '<span class="day-count-tag">' + filteredItems.length + ' shown</span>' +
+              '</div>' +
+              '<div class="day-subtitle">' + escapeHtml(day.subtitle) + '</div>';
+            dayBlock.appendChild(banner);
+
+            if (filteredItems.length === 0) {
+              if (nowBelongsToDay) {
+                dayBlock.appendChild(createNowDivider(nowMs, 'Active Window'));
+                nowInserted = true;
+              }
+              var empty = document.createElement('div');
+              empty.className = 'empty-card';
+              empty.textContent = 'No items match this filter on ' + day.title + '.';
+              dayBlock.appendChild(empty);
+              feed.appendChild(dayBlock);
+              return;
+            }
+
+            var stack = document.createElement('div');
+            stack.className = 'cards-stack';
+
+            filteredItems.forEach(function (item, idx) {
+              var startMs = new Date(item.start).getTime();
+              var endMs = new Date(item.end).getTime();
+              var prevEndMs = idx > 0 ? new Date(filteredItems[idx - 1].end).getTime() : (dayStartMs - 3600000);
+
+              if (!nowInserted && nowBelongsToDay && nowMs >= prevEndMs && nowMs < startMs) {
+                stack.appendChild(createNowDivider(nowMs, 'Changeover / Up Next'));
+                nowInserted = true;
+              }
+
+              var isLive = nowMs >= startMs && nowMs < endMs;
+              var isPast = nowMs >= endMs;
+              var isTicked = tickedSet.has(item.id);
+              var isBoot = item.tier === 'veryhigh';
+
+              var pct = 0;
+              if (isLive && endMs > startMs) {
+                pct = Math.min(100, Math.max(0, Math.round(((nowMs - startMs) / (endMs - startMs)) * 100)));
+              }
+
+              var card = document.createElement('article');
+              card.className = 'event-card tier-' + item.tier +
+                (isLive ? ' is-live' : '') +
+                (isPast && !isLive ? ' is-past' : '');
+
+              var liveProgressHtml = isLive
+                ? '<div class="live-progress-wrap">' +
+                    '<div class="live-progress-labels"><span>ON STAGE NOW</span><span>' + pct + '% elapsed</span></div>' +
+                    '<div class="live-progress-track"><div class="live-progress-fill" style="width:' + pct + '%"></div></div>' +
+                  '</div>'
+                : '';
+
+              var pillContent = isBoot
+                ? getBootSvg(13) + '<span>' + escapeHtml(item.badgeText) + '</span>'
+                : escapeHtml(item.badgeText);
+
+              card.innerHTML =
+                (isBoot ? getBootWatermarkSvg() : '') +
+                '<div class="card-strip"></div>' +
+                '<div class="card-main">' +
+                  '<div class="card-meta-row">' +
+                    '<span class="card-time">' + escapeHtml(item.time) + '</span>' +
+                    '<span class="tier-pill">' + pillContent + '</span>' +
+                    (item.isEdited ? '<span class="edited-tag">EDITED</span>' : '') +
+                    (isLive ? '<span class="live-pill">LIVE</span>' : '') +
+                  '</div>' +
+                  '<h3 class="card-title' + (isTicked ? ' is-ticked' : '') + '">' + escapeHtml(item.name) + '</h3>' +
+                  '<div class="card-genre">' + escapeHtml(item.genre) + '</div>' +
+                  '<p class="card-note">' + escapeHtml(item.note) + '</p>' +
+                  liveProgressHtml +
+                '</div>' +
+                '<div class="card-tick-col">' +
+                  '<button type="button" class="tick-box' + (isTicked ? ' checked' : '') + '" data-tick-id="' + escapeHtml(item.id) + '" aria-label="Tick ' + escapeHtml(item.name) + '" aria-pressed="' + isTicked + '">' +
+                    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">' +
+                      '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>' +
+                    '</svg>' +
+                  '</button>' +
+                '</div>';
+
+              stack.appendChild(card);
+
+              if (!nowInserted && isLive) {
+                stack.appendChild(createNowDivider(nowMs, item.name + ' Live'));
+                nowInserted = true;
+              }
+            });
+
+            if (!nowInserted && nowBelongsToDay) {
+              stack.appendChild(createNowDivider(nowMs, 'After Listed Sets'));
               nowInserted = true;
             }
-            const empty = document.createElement('div');
-            empty.className = 'empty-card';
-            empty.textContent = 'No items match this filter on ' + day.title + '.';
-            dayBlock.appendChild(empty);
+
+            dayBlock.appendChild(stack);
             feed.appendChild(dayBlock);
+          });
+
+          var jumpBtn = document.getElementById('jumpNowBtn');
+          if (jumpBtn) {
+            if (nowInserted && currentTab === 'schedule') {
+              jumpBtn.classList.remove('hidden');
+            } else {
+              jumpBtn.classList.add('hidden');
+            }
+          }
+        }
+
+        /* --------------------------------------------------------------------
+           6. RENDER PAGE 2: CUSTOMIZE TAGS & NOTES
+           -------------------------------------------------------------------- */
+        function renderCustomize() {
+          var feed = document.getElementById('customizeFeed');
+          if (!feed) return;
+          feed.innerHTML = '';
+
+          var q = customSearch.trim().toLowerCase();
+          var days = SCHEDULE_DATA.filter(function (d) {
+            return customDay === 'all' || d.id === customDay;
+          });
+
+          var tagOptions = [
+            { key: 'veryhigh', label: 'The Boot (1)', hasBoot: true },
+            { key: 'high', label: 'High' },
+            { key: 'modhigh', label: 'Mod-High' },
+            { key: 'neutral', label: 'Neutral' },
+            { key: 'low', label: 'Do Not Go' },
+            { key: 'break', label: 'Break' }
+          ];
+
+          days.forEach(function (day) {
+            var matches = day.items.map(getResolvedItem).filter(function (it) {
+              if (!q) return true;
+              return it.name.toLowerCase().indexOf(q) !== -1 ||
+                     it.genre.toLowerCase().indexOf(q) !== -1 ||
+                     it.note.toLowerCase().indexOf(q) !== -1;
+            });
+
+            if (matches.length === 0) return;
+
+            var banner = document.createElement('div');
+            banner.className = 'day-banner';
+            banner.innerHTML =
+              '<div class="day-banner-top">' +
+                '<h2>' + escapeHtml(day.title) + '</h2>' +
+                '<span class="day-count-tag">' + matches.length + ' items</span>' +
+              '</div>';
+            feed.appendChild(banner);
+
+            matches.forEach(function (item) {
+              var card = document.createElement('div');
+              var isBoot = item.tier === 'veryhigh';
+              card.className = 'edit-card tier-' + item.tier;
+
+              var pillsHtml = tagOptions.map(function (opt) {
+                var isSel = item.tier === opt.key;
+                var innerLabel = opt.hasBoot ? getBootSvg(13) + '<span>' + escapeHtml(opt.label) + '</span>' : escapeHtml(opt.label);
+                return '<button type="button" class="tag-choice-btn' + (isSel ? ' selected-' + opt.key : '') + '" data-choose-tier="' + opt.key + '" data-item-id="' + escapeHtml(item.id) + '">' + innerLabel + '</button>';
+              }).join('');
+
+              card.innerHTML =
+                (isBoot ? getBootWatermarkSvg() : '') +
+                '<div class="edit-card-top">' +
+                  '<div>' +
+                    '<div class="edit-card-sub">' + escapeHtml(item.time) + ' • ' + escapeHtml(item.genre) + '</div>' +
+                    '<div class="edit-card-title">' + escapeHtml(item.name) + '</div>' +
+                  '</div>' +
+                  (item.isEdited ? '<button type="button" class="reset-single-btn" data-reset-id="' + escapeHtml(item.id) + '">Reset</button>' : '') +
+                '</div>' +
+                '<div class="tag-selector-row">' + pillsHtml + '</div>' +
+                '<label class="note-label">Personal Note:</label>' +
+                '<textarea class="field-textarea" rows="2" data-note-id="' + escapeHtml(item.id) + '">' + escapeHtml(item.note) + '</textarea>';
+
+              feed.appendChild(card);
+            });
+          });
+
+          if (!feed.hasChildNodes()) {
+            feed.innerHTML = '<div class="empty-card">No acts match your search.</div>';
+          }
+        }
+
+        /* --------------------------------------------------------------------
+           7. BROWSER & PROTOCOL DETECTION FOR TAILORED INSTALL STEPS
+           -------------------------------------------------------------------- */
+        function detectEnvironment() {
+          var ua = navigator.userAgent || '';
+          var proto = window.location.protocol;
+          var isLocal = proto === 'file:' || proto === 'content:';
+          var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+          var isInApp = /FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|Twitter|Snapchat/i.test(ua);
+          var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+          var isAndroid = /Android/i.test(ua);
+          var isSamsung = /SamsungBrowser/i.test(ua);
+          var isFirefox = /Firefox|FxiOS/i.test(ua);
+          var isEdge = /EdgA|EdgiOS|Edg\//i.test(ua);
+          var isBrave = /Brave/i.test(ua);
+          var isChrome = /Chrome|CriOS/i.test(ua) && !isEdge && !isSamsung && !isBrave;
+          var isSafari = /Safari/i.test(ua) && !isChrome && !isFirefox && !isEdge && !isSamsung && !isBrave;
+
+          var profile = 'desktop';
+          var browserName = 'Desktop Browser';
+
+          if (isInApp) {
+            profile = 'inapp-messenger';
+            browserName = 'In-App Browser (Facebook / Messenger)';
+          } else if (isAndroid) {
+            if (isSamsung) {
+              profile = 'android-samsung';
+              browserName = 'Samsung Internet';
+            } else if (isFirefox || isBrave) {
+              profile = 'android-firefox';
+              browserName = isBrave ? 'Android Brave' : 'Android Firefox';
+            } else {
+              profile = isLocal ? 'android-chrome-local' : 'android-chrome-web';
+              browserName = isEdge ? 'Android Edge' : 'Android Chrome';
+            }
+          } else if (isIOS) {
+            profile = 'ios-safari';
+            browserName = isSafari ? 'iOS Safari' : 'iPhone / iPad Browser';
+          } else {
+            browserName = isSafari ? 'Mac Safari' : 'Desktop Chrome / Edge';
+          }
+
+          return { profile: profile, browserName: browserName, isLocal: isLocal, isStandalone: isStandalone, proto: proto };
+        }
+
+        function renderInstallModal() {
+          var env = detectEnvironment();
+          var detectedBrowserEl = document.getElementById('detectedBrowserTag');
+          if (detectedBrowserEl) detectedBrowserEl.textContent = env.browserName;
+
+          var modeEl = document.getElementById('detectedModeTag');
+          if (modeEl) {
+            if (env.isStandalone) {
+              modeEl.textContent = 'Installed App Mode';
+            } else if (env.isLocal) {
+              modeEl.textContent = 'Local File (' + env.proto + ')';
+            } else {
+              modeEl.textContent = 'Web URL (' + env.proto + ')';
+            }
+          }
+
+          var overrideEl = document.getElementById('browserOverrideSelect');
+          var sel = overrideEl ? overrideEl.value : 'auto';
+          var activeProfile = sel === 'auto' ? env.profile : sel;
+
+          var guides = {
+            'inapp-messenger':
+              '<div class="alert-box">' +
+                '<strong>Opened inside Facebook / Messenger / Instagram:</strong> Built-in in-app browsers hide the "Add to Home Screen" option.' +
+              '</div>' +
+              '<div class="info-box">' +
+                '<h3>How to Install in 2 Steps:</h3>' +
+                '<ol>' +
+                  '<li>Tap the <strong>•••</strong> or <strong>⋮</strong> menu in the top-right (or Share icon at the bottom) and select <strong>"Open in Chrome"</strong> or <strong>"Open in Safari"</strong>.</li>' +
+                  '<li>Once open in your main browser, tap <strong>⋮ → Install app / Add to Home screen</strong> (Android) or <strong>Share → Add to Home Screen</strong> (iPhone).</li>' +
+                '</ol>' +
+              '</div>',
+            'android-chrome-local':
+              '<div class="alert-box">' +
+                '<strong>Why "Add to Home Screen" is missing right now:</strong> You opened this file directly from local storage (<code>' + escapeHtml(env.proto) + '//</code>). Android Chrome blocks home-screen installation on local files.' +
+              '</div>' +
+              '<div class="info-box">' +
+                '<h3>3 Ways to Pin It on Android:</h3>' +
+                '<ol>' +
+                  '<li><strong>Open the Hosted Web Link (Best for Chrome):</strong> Open the GitHub Pages URL (<code>https://dookscremp.github.io/mmf26/</code>) in Chrome and tap <strong>⋮ → Install app / Add to Home screen</strong>. Once opened once, it caches 100% offline.</li>' +
+                  '<li><strong>Open in Firefox or Brave (No Upload):</strong> Open this downloaded HTML file in <strong>Firefox</strong> or <strong>Brave</strong> on Android, tap <strong>⋮</strong>, and tap <strong>Install / Add to Home screen</strong>.</li>' +
+                  '<li><strong>Shortcut Maker App:</strong> Use <em>Shortcut Maker</em> → <strong>Files</strong> → select this HTML file and choose the Echidna icon.</li>' +
+                '</ol>' +
+              '</div>',
+            'android-chrome-web':
+              '<div class="info-box">' +
+                '<h3>Install on Android Chrome:</h3>' +
+                '<ol>' +
+                  '<li>Tap <strong>Install App Directly to Home Screen</strong> above (if shown), or tap the <strong>three-dot menu (⋮)</strong> in the top-right corner.</li>' +
+                  '<li>Tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</li>' +
+                  '<li>The <strong>Meredith Echidna icon</strong> will appear on your home screen and work 100% offline at the Sup\'.</li>' +
+                '</ol>' +
+              '</div>',
+            'android-samsung':
+              '<div class="info-box">' +
+                '<h3>Install on Samsung Internet:</h3>' +
+                '<ol>' +
+                  '<li>Tap the <strong>Menu icon (≡)</strong> in the bottom-right corner.</li>' +
+                  '<li>Tap <strong>"Add page to"</strong> → <strong>"Home screen"</strong>.</li>' +
+                  '<li>Tap <strong>Add</strong> to save the shortcut for offline festival access.</li>' +
+                '</ol>' +
+              '</div>',
+            'android-firefox':
+              '<div class="info-box">' +
+                '<h3>Install on Android Firefox / Brave:</h3>' +
+                '<ol>' +
+                  '<li>Tap the <strong>three-dot menu (⋮)</strong> in the browser toolbar.</li>' +
+                  '<li>Tap <strong>"Install"</strong> or <strong>"Add to Home screen"</strong>.</li>' +
+                  '<li>Works even from local files, placing the Meredith Echidna icon directly on your home screen.</li>' +
+                '</ol>' +
+              '</div>',
+            'ios-safari':
+              '<div class="info-box">' +
+                '<h3>Install on iPhone / iPad (Safari):</h3>' +
+                '<ol>' +
+                  '<li>Open this link in <strong>Safari</strong> (not Facebook/Instagram\'s in-app browser).</li>' +
+                  '<li>Tap the <strong>Share icon</strong> (square with upward arrow) at the bottom of the screen.</li>' +
+                  '<li>Scroll down and tap <strong>"Add to Home Screen"</strong>, then tap <strong>Add</strong>.</li>' +
+                '</ol>' +
+              '</div>',
+            'desktop':
+              '<div class="info-box">' +
+                '<h3>Desktop Browser:</h3>' +
+                '<ol>' +
+                  '<li>In Chrome or Edge, click the <strong>Install icon</strong> in the right side of the address bar (or <strong>⋮ → Save and share → Install page as app</strong>).</li>' +
+                  '<li>In Mac Safari, click <strong>File → Add to Dock</strong>.</li>' +
+                  '<li>Or click <strong>Download Standalone HTML</strong> below to transfer the file to your phone.</li>' +
+                '</ol>' +
+              '</div>'
+          };
+
+          var container = document.getElementById('browserInstructionsContainer');
+          if (container) {
+            container.innerHTML = guides[activeProfile] || guides['android-chrome-web'];
+          }
+        }
+
+        /* --------------------------------------------------------------------
+           8. HELPER ACTIONS & UNIFIED DOCUMENT-LEVEL EVENT DELEGATION
+           -------------------------------------------------------------------- */
+        function closeAllModals() {
+          document.querySelectorAll('.modal-backdrop').forEach(function (m) {
+            m.classList.add('hidden');
+          });
+          pendingConfirmAction = null;
+        }
+
+        function openConfirmModal(type) {
+          pendingConfirmAction = type;
+          var modal = document.getElementById('confirmActionModal');
+          var titleEl = document.getElementById('confirmModalHeading');
+          var subEl = document.getElementById('confirmModalSub');
+          var bodyEl = document.getElementById('confirmModalBodyText');
+          var proceedBtn = document.getElementById('proceedConfirmBtn');
+          if (!modal) return;
+
+          if (type === 'blank-slate') {
+            titleEl.textContent = 'Clear All Tags (Blank Slate)?';
+            subEl.textContent = 'Start fresh with your own ratings';
+            bodyEl.innerHTML = 'This will set every non-break act across Friday, Saturday, and Sunday to <strong>Neutral</strong> (including clearing <strong>The Boot</strong>). Your personal notes and ticked boxes will stay untouched.';
+            proceedBtn.textContent = 'Yes, Clear All Tags';
+            proceedBtn.className = 'foot-btn btn-maroon';
+          } else {
+            titleEl.textContent = "Reset to DookScremp's Picks?";
+            subEl.textContent = 'Restore original Meredith 2026 defaults';
+            bodyEl.innerHTML = "This will restore all 44 sets back to <strong>DookScremp's default priority tags</strong> (with <strong>D Train &amp; Mondo Freaks</strong> holding <strong>The Boot</strong>) and default genre notes.";
+            proceedBtn.textContent = 'Yes, Reset Defaults';
+            proceedBtn.className = 'foot-btn btn-danger';
+          }
+
+          modal.classList.remove('hidden');
+        }
+
+        function switchTab(tabName) {
+          currentTab = tabName;
+          var schedView = document.getElementById('pageSchedule');
+          var custView = document.getElementById('pageCustomize');
+          var btnSched = document.getElementById('tabScheduleBtn');
+          var btnCust = document.getElementById('tabCustomizeBtn');
+
+          if (tabName === 'schedule') {
+            schedView.classList.remove('hidden');
+            custView.classList.add('hidden');
+            btnSched.classList.add('active');
+            btnCust.classList.remove('active');
+            renderSchedule();
+          } else {
+            schedView.classList.add('hidden');
+            custView.classList.remove('hidden');
+            btnSched.classList.remove('active');
+            btnCust.classList.add('active');
+            var jumpBtn = document.getElementById('jumpNowBtn');
+            if (jumpBtn) jumpBtn.classList.add('hidden');
+            renderCustomize();
+          }
+        }
+
+        function syncSliderForDay(dayKey) {
+          simActiveDay = dayKey;
+          document.querySelectorAll('.sim-day-btn').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-sim-day') === dayKey);
+          });
+          var win = DAY_WINDOWS[dayKey];
+          var spanMins = Math.round((win.end - win.start) / 60000);
+          var simSlider = document.getElementById('simRangeSlider');
+          if (!simSlider) return;
+          simSlider.max = String(spanMins);
+          if (simTimeMs === null || simTimeMs < win.start || simTimeMs > win.end) {
+            var midMins = Math.round(spanMins * 0.35);
+            simSlider.value = String(midMins);
+            simTimeMs = win.start + midMins * 60000;
+          } else {
+            simSlider.value = String(Math.round((simTimeMs - win.start) / 60000));
+          }
+        }
+
+        // Single, Rock-Solid Delegated Click Handler for Every Interactive Element
+        document.addEventListener('click', function (e) {
+          var target = e.target;
+
+          // Close modal if user taps directly on the dark backdrop outside modal-card
+          if (target && target.classList && target.classList.contains('modal-backdrop')) {
+            closeAllModals();
             return;
           }
 
-          const stack = document.createElement('div');
-          stack.className = 'cards-stack';
-
-          filteredItems.forEach(function (item, idx) {
-            const startMs = new Date(item.start).getTime();
-            const endMs = new Date(item.end).getTime();
-            const prevEndMs = idx > 0 ? new Date(filteredItems[idx - 1].end).getTime() : (dayStartMs - 3600000);
-
-            if (!nowInserted && nowBelongsToDay && nowMs >= prevEndMs && nowMs < startMs) {
-              stack.appendChild(createNowDivider(nowMs, 'Changeover / Up Next'));
-              nowInserted = true;
+          // 1. Named Header / Modal / Batch Actions
+          var actionBtn = target.closest('[data-action]');
+          if (actionBtn) {
+            var act = actionBtn.getAttribute('data-action');
+            if (act === 'open-guide') {
+              document.getElementById('guideModal').classList.remove('hidden');
+              return;
             }
-
-            const isLive = nowMs >= startMs && nowMs < endMs;
-            const isPast = nowMs >= endMs;
-            const isTicked = tickedSet.has(item.id);
-
-            let pct = 0;
-            if (isLive && endMs > startMs) {
-              pct = Math.min(100, Math.max(0, Math.round(((nowMs - startMs) / (endMs - startMs)) * 100)));
+            if (act === 'toggle-sim') {
+              var simDrawer = document.getElementById('simDrawer');
+              simDrawer.classList.toggle('hidden');
+              if (!simDrawer.classList.contains('hidden')) {
+                if (simTimeMs === null) syncSliderForDay(simActiveDay);
+                renderSchedule();
+              }
+              return;
             }
-
-            const card = document.createElement('article');
-            card.className = 'event-card tier-' + item.tier +
-              (isLive ? ' is-live' : '') +
-              (isPast && !isLive ? ' is-past' : '');
-
-            const liveProgressHtml = isLive
-              ? '<div class="live-progress-wrap">' +
-                  '<div class="live-progress-labels"><span>ON STAGE NOW</span><span>' + pct + '% elapsed</span></div>' +
-                  '<div class="live-progress-track"><div class="live-progress-fill" style="width:' + pct + '%"></div></div>' +
-                '</div>'
-              : '';
-
-            const watermarkHtml = item.tier === 'very-high'
-              ? bootSvg(96, 'card-boot-watermark')
-              : '';
-
-            card.innerHTML =
-              '<div class="card-strip"></div>' +
-              watermarkHtml +
-              '<div class="card-main">' +
-                '<div class="card-meta-row">' +
-                  '<span class="card-time">' + escapeHtml(item.time) + '</span>' +
-                  '<span class="tier-pill">' + renderTierBadgeInner(item.tier) + '</span>' +
-                  (item.isEdited ? '<span class="edited-tag">EDITED</span>' : '') +
-                  (isLive ? '<span class="live-pill">LIVE</span>' : '') +
-                '</div>' +
-                '<h3 class="card-title' + (isTicked ? ' is-ticked' : '') + '">' + escapeHtml(item.name) + '</h3>' +
-                '<div class="card-genre">' + escapeHtml(item.genre) + '</div>' +
-                '<p class="card-note">' + escapeHtml(item.note) + '</p>' +
-                liveProgressHtml +
-              '</div>' +
-              '<div class="card-tick-col">' +
-                '<button type="button" class="tick-box' + (isTicked ? ' checked' : '') + '" data-tick-id="' + escapeHtml(item.id) + '" aria-label="Tick ' + escapeHtml(item.name) + '" aria-pressed="' + isTicked + '">' +
-                  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">' +
-                    '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>' +
-                  '</svg>' +
-                '</button>' +
-              '</div>';
-
-            stack.appendChild(card);
-
-            if (!nowInserted && isLive) {
-              stack.appendChild(createNowDivider(nowMs, item.name + ' Live'));
-              nowInserted = true;
+            if (act === 'open-install') {
+              renderInstallModal();
+              document.getElementById('installModal').classList.remove('hidden');
+              return;
             }
-          });
-
-          if (!nowInserted && nowBelongsToDay) {
-            stack.appendChild(createNowDivider(nowMs, 'After Listed Sets'));
-            nowInserted = true;
+            if (act === 'jump-now') {
+              var marker = document.getElementById('liveNowMarker');
+              if (marker) marker.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              return;
+            }
+            if (act === 'reset-live-clock') {
+              simTimeMs = null;
+              document.getElementById('simDrawer').classList.add('hidden');
+              renderSchedule();
+              return;
+            }
+            if (act === 'clear-filters') {
+              activeFilters.clear();
+              syncFilterChipUI();
+              renderSchedule();
+              return;
+            }
+            if (act === 'confirm-blank-slate') {
+              openConfirmModal('blank-slate');
+              return;
+            }
+            if (act === 'confirm-reset-default') {
+              openConfirmModal('reset-default');
+              return;
+            }
+            if (act === 'execute-confirmed-action') {
+              var typeToRun = pendingConfirmAction;
+              closeAllModals();
+              if (typeToRun === 'blank-slate') {
+                SCHEDULE_DATA.forEach(function (day) {
+                  day.items.forEach(function (it) {
+                    if (it.tier !== 'break') {
+                      if (!customMap[it.id]) customMap[it.id] = {};
+                      customMap[it.id].tier = 'neutral';
+                    }
+                  });
+                });
+                saveState();
+                renderCustomize();
+                showToast('<strong>Blank Slate ready!</strong> All non-break tags set to Neutral.', false);
+              } else if (typeToRun === 'reset-default') {
+                customMap = {};
+                saveState();
+                renderCustomize();
+                showToast("<strong>Reset complete!</strong> Restored DookScremp's picks with <strong>D Train &amp; Mondo Freaks</strong> holding <strong>The Boot</strong>.", true);
+              }
+              return;
+            }
+            if (act === 'open-export') {
+              var shareBox = document.getElementById('shareCodeBox');
+              var shareTextarea = document.getElementById('shareCodeTextarea');
+              shareBox.classList.remove('hidden');
+              document.getElementById('shareBoxHeading').textContent = 'Share / Backup Code (Copy & Send to Mates)';
+              document.getElementById('copyCodeActionBtn').classList.remove('hidden');
+              document.getElementById('loadCodeActionBtn').classList.add('hidden');
+              document.getElementById('shareStatusMsg').textContent = '';
+              shareTextarea.value = JSON.stringify({
+                app: 'meredith-2026',
+                ticks: Array.from(tickedSet),
+                custom: customMap
+              });
+              shareTextarea.select();
+              return;
+            }
+            if (act === 'open-import') {
+              var shareBoxIn = document.getElementById('shareCodeBox');
+              var shareTextareaIn = document.getElementById('shareCodeTextarea');
+              shareBoxIn.classList.remove('hidden');
+              document.getElementById('shareBoxHeading').textContent = "Paste Mate's Share Code Below";
+              document.getElementById('copyCodeActionBtn').classList.add('hidden');
+              document.getElementById('loadCodeActionBtn').classList.remove('hidden');
+              document.getElementById('shareStatusMsg').textContent = '';
+              shareTextareaIn.value = '';
+              shareTextareaIn.focus();
+              return;
+            }
+            if (act === 'close-share') {
+              document.getElementById('shareCodeBox').classList.add('hidden');
+              return;
+            }
+            if (act === 'copy-share-code') {
+              var taCopy = document.getElementById('shareCodeTextarea');
+              taCopy.select();
+              try {
+                document.execCommand('copy');
+                document.getElementById('shareStatusMsg').textContent = 'Copied to clipboard!';
+              } catch (err) {
+                document.getElementById('shareStatusMsg').textContent = 'Select text and copy manually.';
+              }
+              return;
+            }
+            if (act === 'load-share-code') {
+              var rawCode = document.getElementById('shareCodeTextarea').value.trim();
+              try {
+                var obj = JSON.parse(rawCode);
+                if (obj && obj.app === 'meredith-2026') {
+                  if (Array.isArray(obj.ticks)) tickedSet = new Set(obj.ticks);
+                  if (obj.custom && typeof obj.custom === 'object') {
+                    // Enforce single-Boot rule when importing
+                    var seenBoot = false;
+                    Object.keys(obj.custom).forEach(function (k) {
+                      if (obj.custom[k] && obj.custom[k].tier === 'veryhigh') {
+                        if (seenBoot) obj.custom[k].tier = 'high';
+                        else seenBoot = true;
+                      }
+                    });
+                    customMap = obj.custom;
+                  }
+                  saveState();
+                  renderCustomize();
+                  document.getElementById('shareStatusMsg').textContent = 'Loaded lineup & picks!';
+                } else {
+                  document.getElementById('shareStatusMsg').textContent = 'Invalid share code.';
+                }
+              } catch (err) {
+                document.getElementById('shareStatusMsg').textContent = 'Could not parse code.';
+              }
+              return;
+            }
+            if (act === 'trigger-native-install') {
+              if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt = null;
+              }
+              closeAllModals();
+              return;
+            }
+            if (act === 'download-html') {
+              var fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+              var blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+              var url = URL.createObjectURL(blob);
+              var a = document.createElement('a');
+              a.href = url;
+              a.download = 'Meredith_2026_Planner.html';
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+              return;
+            }
+            if (act === 'close-modals') {
+              closeAllModals();
+              return;
+            }
           }
 
-          dayBlock.appendChild(stack);
-          feed.appendChild(dayBlock);
-        });
-
-        const jumpBtn = document.getElementById('jumpNowBtn');
-        if (nowInserted && currentTab === 'schedule') {
-          jumpBtn.classList.remove('hidden');
-        } else {
-          jumpBtn.classList.add('hidden');
-        }
-      }
-
-      /* ----------------------------------------------------------------------
-         7. RENDER PAGE 2: CUSTOMIZE TAGS & NOTES
-         ---------------------------------------------------------------------- */
-      function renderCustomize() {
-        const feed = document.getElementById('customizeFeed');
-        feed.innerHTML = '';
-
-        const q = customSearch.trim().toLowerCase();
-        const days = DEFAULT_SCHEDULE.filter(function (d) {
-          return customDay === 'all' || d.id === customDay;
-        });
-
-        const tagOptions = [
-          { key: 'very-high', label: 'The Boot (1)', boot: true },
-          { key: 'high', label: 'High' },
-          { key: 'mod-high', label: 'Mod–High' },
-          { key: 'neutral', label: 'Neutral' },
-          { key: 'avoid', label: 'Do Not Go' },
-          { key: 'break', label: 'Break' }
-        ];
-
-        days.forEach(function (day) {
-          const matches = day.items.map(getResolvedItem).filter(function (it) {
-            if (!q) return true;
-            return it.name.toLowerCase().indexOf(q) !== -1 ||
-                   it.genre.toLowerCase().indexOf(q) !== -1 ||
-                   it.note.toLowerCase().indexOf(q) !== -1;
-          });
-
-          if (matches.length === 0) return;
-
-          const banner = document.createElement('div');
-          banner.className = 'day-banner';
-          banner.innerHTML =
-            '<div class="day-banner-top">' +
-              '<h2>' + escapeHtml(day.title) + '</h2>' +
-              '<span class="day-count-tag">' + matches.length + ' items</span>' +
-            '</div>';
-          feed.appendChild(banner);
-
-          matches.forEach(function (item) {
-            const card = document.createElement('div');
-            card.className = 'edit-card tier-' + item.tier;
-
-            const pillsHtml = tagOptions.map(function (opt) {
-              const isSel = item.tier === opt.key;
-              const inner = (opt.boot ? bootSvg(14) : '') + '<span>' + escapeHtml(opt.label) + '</span>';
-              return '<button type="button" class="tag-choice-btn' + (isSel ? ' selected-' + opt.key : '') + '" data-choose-tier="' + opt.key + '" data-item-id="' + escapeHtml(item.id) + '">' + inner + '</button>';
-            }).join('');
-
-            const editWatermarkHtml = item.tier === 'very-high'
-              ? bootSvg(92, 'card-boot-watermark')
-              : '';
-
-            card.innerHTML =
-              editWatermarkHtml +
-              '<div class="edit-card-top">' +
-                '<div>' +
-                  '<div class="edit-card-sub">' + escapeHtml(item.time) + ' • ' + escapeHtml(item.genre) + '</div>' +
-                  '<div class="edit-card-title">' + escapeHtml(item.name) + '</div>' +
-                '</div>' +
-                (item.isEdited ? '<button type="button" class="reset-single-btn" data-reset-id="' + escapeHtml(item.id) + '">Reset</button>' : '') +
-              '</div>' +
-              '<div class="tag-selector-row">' + pillsHtml + '</div>' +
-              '<label class="note-label">Personal Note:</label>' +
-              '<textarea class="field-textarea" rows="2" data-note-id="' + escapeHtml(item.id) + '">' + escapeHtml(item.note) + '</textarea>';
-
-            feed.appendChild(card);
-          });
-        });
-
-        if (!feed.hasChildNodes()) {
-          feed.innerHTML = '<div class="empty-card">No acts match your search.</div>';
-        }
-      }
-
-      /* ----------------------------------------------------------------------
-         8. BROWSER & PROTOCOL DETECTION FOR TAILORED INSTALL STEPS
-         ---------------------------------------------------------------------- */
-      function detectEnvironment() {
-        const ua = navigator.userAgent || '';
-        const proto = window.location.protocol;
-        const isLocal = proto === 'file:' || proto === 'content:';
-        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-
-        const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-        const isAndroid = /Android/i.test(ua);
-        const isSamsung = /SamsungBrowser/i.test(ua);
-        const isFirefox = /Firefox|FxiOS/i.test(ua);
-        const isEdge = /EdgA|EdgiOS|Edg\//i.test(ua);
-        const isBrave = /Brave/i.test(ua);
-        const isChrome = /Chrome|CriOS/i.test(ua) && !isEdge && !isSamsung && !isBrave;
-        const isSafari = /Safari/i.test(ua) && !isChrome && !isFirefox && !isEdge && !isSamsung && !isBrave;
-        const isInApp = /FBAN|FBAV|Messenger|Instagram|Line\/|MicroMessenger/i.test(ua);
-
-        let profile = 'desktop';
-        let browserName = 'Desktop Browser';
-
-        if (isInApp) {
-          profile = 'inapp-messenger';
-          browserName = 'In-App Browser (Messenger / Social)';
-        } else if (isAndroid) {
-          if (isSamsung) {
-            profile = 'android-samsung';
-            browserName = 'Samsung Internet';
-          } else if (isFirefox || isBrave) {
-            profile = 'android-firefox';
-            browserName = isBrave ? 'Android Brave' : 'Android Firefox';
-          } else {
-            profile = isLocal ? 'android-chrome-local' : 'android-chrome-web';
-            browserName = isEdge ? 'Android Edge' : 'Android Chrome';
+          // 2. Main Page Switcher Tabs
+          var tabBtn = target.closest('[data-tab]');
+          if (tabBtn) {
+            switchTab(tabBtn.getAttribute('data-tab'));
+            return;
           }
-        } else if (isIOS) {
-          profile = 'ios-safari';
-          browserName = isSafari ? 'iOS Safari' : 'iPhone / iPad';
-        } else {
-          browserName = isSafari ? 'Mac Safari' : 'Desktop Chrome / Edge';
-        }
 
-        return { profile: profile, browserName: browserName, isLocal: isLocal, isStandalone: isStandalone, proto: proto };
-      }
-
-      function renderInstallModal() {
-        const env = detectEnvironment();
-        document.getElementById('detectedBrowserTag').textContent = env.browserName;
-
-        const modeEl = document.getElementById('detectedModeTag');
-        if (env.isStandalone) {
-          modeEl.textContent = 'Installed App Mode';
-        } else if (env.isLocal) {
-          modeEl.textContent = 'Local File (' + env.proto + ')';
-        } else {
-          modeEl.textContent = 'Web URL (' + env.proto + ')';
-        }
-
-        const sel = document.getElementById('browserOverrideSelect').value;
-        const activeProfile = sel === 'auto' ? env.profile : sel;
-
-        const guides = {
-          'inapp-messenger':
-            '<div class="alert-box">' +
-              '<strong>Opened inside Messenger / Instagram?</strong> In-app browsers block "Add to Home Screen". Open this link in your main browser first!' +
-            '</div>' +
-            '<div class="info-box">' +
-              '<h3>2 Quick Steps:</h3>' +
-              '<ol>' +
-                '<li>Tap the <strong>three dots (⋮ / •••)</strong> or <strong>Share icon</strong> in the corner of Messenger/Instagram and tap <strong>"Open in Chrome"</strong> or <strong>"Open in Safari"</strong>.</li>' +
-                '<li>Once open in Chrome or Safari, tap <strong>Install app</strong> / <strong>Add to Home Screen</strong> to pin the Echidna icon for offline use at the Sup\'.</li>' +
-              '</ol>' +
-            '</div>',
-          'android-chrome-local':
-            '<div class="alert-box">' +
-              '<strong>Why "Add to Home Screen" is missing right now:</strong> You opened this file directly from local storage (<code>' + escapeHtml(env.proto) + '//</code>). Android Chrome blocks home-screen installation on local files.' +
-            '</div>' +
-            '<div class="info-box">' +
-              '<h3>3 Ways to Pin It on Android:</h3>' +
-              '<ol>' +
-                '<li><strong>Host on GitHub Pages (Best for Chrome):</strong> Upload this single HTML file to a free GitHub Pages repo (<code>https://...</code>), open that link in Chrome, and tap <strong>⋮ → Install app / Add to Home screen</strong>. Once opened once, it caches 100% offline.</li>' +
-                '<li><strong>Open in Firefox or Brave (No Upload):</strong> Open this downloaded HTML file in <strong>Firefox</strong> or <strong>Brave</strong> on Android, tap <strong>⋮</strong>, and tap <strong>Install / Add to Home screen</strong>.</li>' +
-                '<li><strong>Shortcut Maker App:</strong> Use <em>Shortcut Maker</em> (by Rushikesh Kamewar) → <strong>Files</strong> → select this HTML file and choose a custom Echidna icon.</li>' +
-              '</ol>' +
-            '</div>',
-          'android-chrome-web':
-            '<div class="info-box">' +
-              '<h3>Install on Android Chrome:</h3>' +
-              '<ol>' +
-                '<li>Tap <strong>Install App Directly to Home Screen</strong> above (if shown), or tap the <strong>three-dot menu (⋮)</strong> in the top-right corner.</li>' +
-                '<li>Tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</li>' +
-                '<li>The <strong>Meredith Echidna icon</strong> will appear on your home screen and work 100% offline at the Sup\'.</li>' +
-              '</ol>' +
-            '</div>',
-          'android-samsung':
-            '<div class="info-box">' +
-              '<h3>Install on Samsung Internet:</h3>' +
-              '<ol>' +
-                '<li>Tap the <strong>Menu icon (≡)</strong> in the bottom-right corner.</li>' +
-                '<li>Tap <strong>"Add page to"</strong> → <strong>"Home screen"</strong>.</li>' +
-                '<li>Tap <strong>Add</strong> to save the shortcut for offline festival access.</li>' +
-              '</ol>' +
-            '</div>',
-          'android-firefox':
-            '<div class="info-box">' +
-              '<h3>Install on Android Firefox / Brave:</h3>' +
-              '<ol>' +
-                '<li>Tap the <strong>three-dot menu (⋮)</strong> in the browser toolbar.</li>' +
-                '<li>Tap <strong>"Install"</strong> or <strong>"Add to Home screen"</strong>.</li>' +
-                '<li>Works even from local files, placing the Meredith Echidna icon directly on your home screen.</li>' +
-              '</ol>' +
-            '</div>',
-          'ios-safari':
-            '<div class="info-box">' +
-              '<h3>Install on iPhone / iPad (Safari):</h3>' +
-              '<ol>' +
-                '<li>Open this link or file in <strong>Safari</strong>.</li>' +
-                '<li>Tap the <strong>Share icon</strong> (square with upward arrow) at the bottom of the screen.</li>' +
-                '<li>Scroll down and tap <strong>"Add to Home Screen"</strong>, then tap <strong>Add</strong>.</li>' +
-              '</ol>' +
-            '</div>',
-          'desktop':
-            '<div class="info-box">' +
-              '<h3>Desktop Browser:</h3>' +
-              '<ol>' +
-                '<li>In Chrome or Edge, click the <strong>Install icon</strong> in the right side of the address bar (or <strong>⋮ → Save and share → Install page as app</strong>).</li>' +
-                '<li>In Mac Safari, click <strong>File → Add to Dock</strong>.</li>' +
-                '<li>Or click <strong>Download Standalone HTML</strong> below to transfer the file to your phone.</li>' +
-              '</ol>' +
-            '</div>'
-        };
-
-        document.getElementById('browserInstructionsContainer').innerHTML = guides[activeProfile] || guides['android-chrome-web'];
-      }
-
-      /* ----------------------------------------------------------------------
-         9. EVENT WIRING, STANDALONE INSTALL HIDING & INTERACTIONS
-         ---------------------------------------------------------------------- */
-      function updateInstallButtonVisibility() {
-        const isStandalone =
-          window.matchMedia('(display-mode: standalone)').matches ||
-          window.matchMedia('(display-mode: fullscreen)').matches ||
-          window.matchMedia('(display-mode: minimal-ui)').matches ||
-          window.navigator.standalone === true;
-
-        const installButtons = document.querySelectorAll(
-          '#openInstallBtn, .install-btn, [data-install-btn]'
-        );
-
-        installButtons.forEach(function (btn) {
-          btn.style.display = isStandalone ? 'none' : '';
-        });
-      }
-
-      updateInstallButtonVisibility();
-      try {
-        window.matchMedia('(display-mode: standalone)').addEventListener('change', updateInstallButtonVisibility);
-      } catch (e) {}
-
-      // Populate static boot icon slots (legend, instructions modal)
-      document.querySelectorAll('[data-boot-slot]').forEach(function (slot) {
-        const sz = Number(slot.getAttribute('data-boot-slot')) || 15;
-        slot.innerHTML = bootSvg(sz);
-      });
-
-      function switchTab(tabName) {
-        currentTab = tabName;
-        const schedView = document.getElementById('pageSchedule');
-        const custView = document.getElementById('pageCustomize');
-        const btnSched = document.getElementById('tabScheduleBtn');
-        const btnCust = document.getElementById('tabCustomizeBtn');
-
-        if (tabName === 'schedule') {
-          schedView.classList.remove('hidden');
-          custView.classList.add('hidden');
-          btnSched.classList.add('active');
-          btnCust.classList.remove('active');
-          renderSchedule();
-        } else {
-          schedView.classList.add('hidden');
-          custView.classList.remove('hidden');
-          btnSched.classList.remove('active');
-          btnCust.classList.add('active');
-          document.getElementById('jumpNowBtn').classList.add('hidden');
-          renderCustomize();
-        }
-      }
-
-      document.getElementById('tabScheduleBtn').addEventListener('click', function () { switchTab('schedule'); });
-      document.getElementById('tabCustomizeBtn').addEventListener('click', function () { switchTab('customize'); });
-
-      // Day & Unified Legend Filter Pills
-      document.querySelectorAll('.day-pill').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          filterDay = btn.getAttribute('data-day');
-          document.querySelectorAll('.day-pill').forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          renderSchedule();
-        });
-      });
-
-      function syncLegendChipState() {
-        const isAllActive = activeFilters.size === 0;
-        document.querySelectorAll('.legend-chip').forEach(function (b) {
-          const cat = b.getAttribute('data-cat');
-          const isMatch = cat === 'all' ? isAllActive : activeFilters.has(cat);
-          b.classList.toggle('active', isMatch);
-          b.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
-        });
-
-        const hintEl = document.getElementById('legendFilterHint');
-        const clearBtn = document.getElementById('clearFiltersBtn');
-        if (hintEl) {
-          if (activeFilters.size === 0) {
-            hintEl.textContent = 'Tap multiple tags to combine filters';
-          } else if (activeFilters.size === 1) {
-            hintEl.textContent = '1 filter active • tap more tags to combine';
-          } else {
-            hintEl.textContent = activeFilters.size + ' filters combined (showing matching sets)';
+          // 3. Day Filter Pills
+          var dayBtn = target.closest('.day-pill[data-day]');
+          if (dayBtn) {
+            filterDay = dayBtn.getAttribute('data-day');
+            document.querySelectorAll('.day-pill').forEach(function (b) {
+              b.classList.toggle('active', b === dayBtn);
+            });
+            renderSchedule();
+            return;
           }
-        }
-        if (clearBtn) {
-          clearBtn.classList.toggle('hidden', activeFilters.size < 2);
-        }
-      }
 
-      document.querySelectorAll('.legend-chip').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const clickedCat = btn.getAttribute('data-cat');
-          if (clickedCat === 'all') {
-            activeFilters.clear();
-          } else if (activeFilters.has(clickedCat)) {
-            activeFilters.delete(clickedCat);
-          } else {
-            activeFilters.add(clickedCat);
-          }
-          syncLegendChipState();
-          renderSchedule();
-        });
-      });
-
-      const clearFiltersBtn = document.getElementById('clearFiltersBtn');
-      if (clearFiltersBtn) {
-        clearFiltersBtn.addEventListener('click', function () {
-          activeFilters.clear();
-          syncLegendChipState();
-          renderSchedule();
-        });
-      }
-
-      // Checkbox Toggle Delegation
-      document.getElementById('scheduleFeed').addEventListener('click', function (e) {
-        const tickBtn = e.target.closest('[data-tick-id]');
-        if (!tickBtn) return;
-        const id = tickBtn.getAttribute('data-tick-id');
-        if (tickedSet.has(id)) {
-          tickedSet.delete(id);
-        } else {
-          tickedSet.add(id);
-        }
-        saveState();
-        renderSchedule();
-      });
-
-      // Jump to NOW Marker
-      document.getElementById('jumpNowBtn').addEventListener('click', function () {
-        const marker = document.getElementById('liveNowMarker');
-        if (marker) {
-          marker.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      });
-
-      // Time Simulator Drawer & Day Selector
-      const simDrawer = document.getElementById('simDrawer');
-      const simSlider = document.getElementById('simRangeSlider');
-
-      function syncSliderForDay(dayKey) {
-        simActiveDay = dayKey;
-        document.querySelectorAll('.sim-day-btn').forEach(function (b) {
-          b.classList.toggle('active', b.getAttribute('data-sim-day') === dayKey);
-        });
-        const win = DAY_WINDOWS[dayKey];
-        const spanMins = Math.round((win.end - win.start) / 60000);
-        simSlider.max = String(spanMins);
-        if (simTimeMs === null || simTimeMs < win.start || simTimeMs > win.end) {
-          const midMins = Math.round(spanMins * 0.35);
-          simSlider.value = String(midMins);
-          simTimeMs = win.start + midMins * 60000;
-        } else {
-          simSlider.value = String(Math.round((simTimeMs - win.start) / 60000));
-        }
-      }
-
-      function toggleSimDrawer() {
-        const isCurrentlyActive = simTimeMs !== null || !simDrawer.classList.contains('hidden');
-        if (isCurrentlyActive) {
-          simTimeMs = null;
-          simDrawer.classList.add('hidden');
-        } else {
-          simDrawer.classList.remove('hidden');
-          syncSliderForDay(simActiveDay);
-        }
-        renderSchedule();
-      }
-
-      document.getElementById('toggleSimBtn').addEventListener('click', toggleSimDrawer);
-
-      document.querySelectorAll('.sim-day-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          syncSliderForDay(btn.getAttribute('data-sim-day'));
-          if (currentTab !== 'schedule') switchTab('schedule');
-          else renderSchedule();
-        });
-      });
-
-      simSlider.addEventListener('input', function () {
-        const win = DAY_WINDOWS[simActiveDay];
-        simTimeMs = win.start + Number(simSlider.value) * 60000;
-        renderSchedule();
-      });
-
-      document.querySelectorAll('[data-sim-iso]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const targetMs = new Date(btn.getAttribute('data-sim-iso')).getTime();
-          simTimeMs = targetMs;
-          if (targetMs < DAY_WINDOWS.sat.start) syncSliderForDay('fri');
-          else if (targetMs < DAY_WINDOWS.sun.start) syncSliderForDay('sat');
-          else syncSliderForDay('sun');
-
-          if (currentTab !== 'schedule') switchTab('schedule');
-          else renderSchedule();
-
-          setTimeout(function () {
-            const marker = document.getElementById('liveNowMarker');
-            if (marker) marker.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }, 80);
-        });
-      });
-
-      document.getElementById('resetLiveClockBtn').addEventListener('click', function () {
-        simTimeMs = null;
-        simDrawer.classList.add('hidden');
-        renderSchedule();
-      });
-
-      // Page 2: Customize Tags & Notes Interactions
-      document.getElementById('customizeFeed').addEventListener('click', function (e) {
-        const tierBtn = e.target.closest('[data-choose-tier]');
-        if (tierBtn) {
-          const id = tierBtn.getAttribute('data-item-id');
-          const tier = tierBtn.getAttribute('data-choose-tier');
-          if (!customMap[id]) customMap[id] = {};
-          customMap[id].tier = tier;
-          if (tier === 'very-high') {
-            enforceSingleBoot(id, true);
-          }
-          saveState();
-          renderCustomize();
-          return;
-        }
-
-        const resetBtn = e.target.closest('[data-reset-id]');
-        if (resetBtn) {
-          const id = resetBtn.getAttribute('data-reset-id');
-          delete customMap[id];
-          enforceSingleBoot(null, false);
-          saveState();
-          renderCustomize();
-        }
-      });
-
-      document.getElementById('customizeFeed').addEventListener('input', function (e) {
-        const ta = e.target.closest('[data-note-id]');
-        if (!ta) return;
-        const id = ta.getAttribute('data-note-id');
-        if (!customMap[id]) customMap[id] = {};
-        customMap[id].note = ta.value;
-        saveState();
-      });
-
-      document.getElementById('customSearchInput').addEventListener('input', function (e) {
-        customSearch = e.target.value;
-        renderCustomize();
-      });
-
-      document.getElementById('customDaySelect').addEventListener('change', function (e) {
-        customDay = e.target.value;
-        renderCustomize();
-      });
-
-      document.getElementById('blankSlateBtn').addEventListener('click', function () {
-        DEFAULT_SCHEDULE.forEach(function (day) {
-          day.items.forEach(function (it) {
-            if (it.tier !== 'break') {
-              if (!customMap[it.id]) customMap[it.id] = {};
-              customMap[it.id].tier = 'neutral';
+          // 4. Unified Legend & Multi-Select Filter Chips
+          var chipBtn = target.closest('.legend-chip[data-cat]');
+          if (chipBtn) {
+            var cat = chipBtn.getAttribute('data-cat');
+            if (cat === 'all') {
+              activeFilters.clear();
+            } else if (activeFilters.has(cat)) {
+              activeFilters.delete(cat);
+            } else {
+              activeFilters.add(cat);
             }
-          });
-        });
-        saveState();
-        renderCustomize();
-      });
+            syncFilterChipUI();
+            renderSchedule();
+            return;
+          }
 
-      document.getElementById('resetDefaultBtn').addEventListener('click', function () {
-        customMap = {};
-        tickedSet = buildDefaultTicks();
-        enforceSingleBoot('sat-23', false);
-        saveState();
-        renderCustomize();
-      });
-
-      // Share / Backup JSON Code
-      const shareBox = document.getElementById('shareCodeBox');
-      const shareTextarea = document.getElementById('shareCodeTextarea');
-      const shareStatus = document.getElementById('shareStatusMsg');
-
-      document.getElementById('openExportBtn').addEventListener('click', function () {
-        shareBox.classList.remove('hidden');
-        document.getElementById('shareBoxHeading').textContent = 'Share / Backup Code (Copy & Send to Mates)';
-        document.getElementById('copyCodeActionBtn').classList.remove('hidden');
-        document.getElementById('loadCodeActionBtn').classList.add('hidden');
-        shareStatus.textContent = '';
-        shareTextarea.value = JSON.stringify({
-          app: 'meredith-2026',
-          ticks: Array.from(tickedSet),
-          custom: customMap
-        });
-        shareTextarea.select();
-      });
-
-      document.getElementById('openImportBtn').addEventListener('click', function () {
-        shareBox.classList.remove('hidden');
-        document.getElementById('shareBoxHeading').textContent = 'Paste Mate\'s Share Code Below';
-        document.getElementById('copyCodeActionBtn').classList.add('hidden');
-        document.getElementById('loadCodeActionBtn').classList.remove('hidden');
-        shareStatus.textContent = '';
-        shareTextarea.value = '';
-        shareTextarea.focus();
-      });
-
-      document.getElementById('closeShareBoxBtn').addEventListener('click', function () {
-        shareBox.classList.add('hidden');
-      });
-
-      document.getElementById('copyCodeActionBtn').addEventListener('click', function () {
-        shareTextarea.select();
-        try {
-          document.execCommand('copy');
-          shareStatus.textContent = 'Copied to clipboard!';
-        } catch (e) {
-          shareStatus.textContent = 'Select text and copy manually.';
-        }
-      });
-
-      document.getElementById('loadCodeActionBtn').addEventListener('click', function () {
-        try {
-          const obj = JSON.parse(shareTextarea.value.trim());
-          if (obj && obj.app === 'meredith-2026') {
-            if (Array.isArray(obj.ticks)) {
-              tickedSet = new Set(obj.ticks);
-            }
-            if (obj.custom && typeof obj.custom === 'object') {
-              customMap = obj.custom;
-              enforceSingleBoot(null, false);
+          // 5. Schedule Card Checkbox Toggle
+          var tickBtn = target.closest('[data-tick-id]');
+          if (tickBtn) {
+            var tickId = tickBtn.getAttribute('data-tick-id');
+            if (tickedSet.has(tickId)) {
+              tickedSet.delete(tickId);
+            } else {
+              tickedSet.add(tickId);
             }
             saveState();
-            renderCustomize();
-            shareStatus.textContent = 'Loaded lineup & picks (1 Boot enforced)!';
-          } else {
-            shareStatus.textContent = 'Invalid share code.';
+            renderSchedule();
+            return;
           }
-        } catch (e) {
-          shareStatus.textContent = 'Could not parse code.';
+
+          // 6. Time Simulator Day Tabs & Quick Presets
+          var simDayBtn = target.closest('.sim-day-btn[data-sim-day]');
+          if (simDayBtn) {
+            syncSliderForDay(simDayBtn.getAttribute('data-sim-day'));
+            if (currentTab !== 'schedule') switchTab('schedule');
+            else renderSchedule();
+            return;
+          }
+
+          var presetBtn = target.closest('[data-sim-iso]');
+          if (presetBtn) {
+            var targetMs = new Date(presetBtn.getAttribute('data-sim-iso')).getTime();
+            simTimeMs = targetMs;
+            if (targetMs < DAY_WINDOWS.sat.start) syncSliderForDay('fri');
+            else if (targetMs < DAY_WINDOWS.sun.start) syncSliderForDay('sat');
+            else syncSliderForDay('sun');
+
+            if (currentTab !== 'schedule') switchTab('schedule');
+            else renderSchedule();
+
+            setTimeout(function () {
+              var marker = document.getElementById('liveNowMarker');
+              if (marker) marker.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+            return;
+          }
+
+          // 7. Page 2: Priority Tag Pill Selection (with Strict Single-Boot Enforcement)
+          var chooseTierBtn = target.closest('[data-choose-tier]');
+          if (chooseTierBtn) {
+            var itemId = chooseTierBtn.getAttribute('data-item-id');
+            var newTier = chooseTierBtn.getAttribute('data-choose-tier');
+
+            if (newTier === 'veryhigh') {
+              var prevBoot = getCurrentBootItem();
+              if (prevBoot && prevBoot.id !== itemId) {
+                if (!customMap[prevBoot.id]) customMap[prevBoot.id] = {};
+                customMap[prevBoot.id].tier = 'high';
+                var nextItemObj = null;
+                SCHEDULE_DATA.forEach(function (d) {
+                  d.items.forEach(function (it) { if (it.id === itemId) nextItemObj = it; });
+                });
+                var nextName = nextItemObj ? nextItemObj.name : 'Selected act';
+                showToast('<strong>The Boot</strong> transferred from <strong>' + escapeHtml(prevBoot.name) + '</strong> (now High Match) to <strong>' + escapeHtml(nextName) + '</strong>.', true);
+              }
+            }
+
+            if (!customMap[itemId]) customMap[itemId] = {};
+            customMap[itemId].tier = newTier;
+            saveState();
+            renderCustomize();
+            return;
+          }
+
+          // 8. Page 2: Reset Single Card
+          var resetSingleBtn = target.closest('[data-reset-id]');
+          if (resetSingleBtn) {
+            var rId = resetSingleBtn.getAttribute('data-reset-id');
+            var rawDefaultItem = null;
+            SCHEDULE_DATA.forEach(function (d) {
+              d.items.forEach(function (it) { if (it.id === rId) rawDefaultItem = it; });
+            });
+            if (rawDefaultItem && rawDefaultItem.tier === 'veryhigh') {
+              var currBoot = getCurrentBootItem();
+              if (currBoot && currBoot.id !== rId) {
+                if (!customMap[currBoot.id]) customMap[currBoot.id] = {};
+                customMap[currBoot.id].tier = 'high';
+              }
+            }
+            delete customMap[rId];
+            saveState();
+            renderCustomize();
+            return;
+          }
+        });
+
+        // Delegated Input / Change Listeners (Slider, Search, Day Dropdown, Personal Notes, Browser Override)
+        document.addEventListener('input', function (e) {
+          var target = e.target;
+          if (!target) return;
+
+          if (target.id === 'simRangeSlider') {
+            var win = DAY_WINDOWS[simActiveDay];
+            simTimeMs = win.start + Number(target.value) * 60000;
+            renderSchedule();
+            return;
+          }
+
+          if (target.id === 'customSearchInput') {
+            customSearch = target.value;
+            renderCustomize();
+            return;
+          }
+
+          if (target.hasAttribute('data-note-id')) {
+            var noteId = target.getAttribute('data-note-id');
+            if (!customMap[noteId]) customMap[noteId] = {};
+            customMap[noteId].note = target.value;
+            saveState();
+          }
+        });
+
+        document.addEventListener('change', function (e) {
+          var target = e.target;
+          if (!target) return;
+
+          if (target.id === 'customDaySelect') {
+            customDay = target.value;
+            renderCustomize();
+            return;
+          }
+
+          if (target.id === 'browserOverrideSelect') {
+            renderInstallModal();
+          }
+        });
+
+        // Escape Key Closes Any Open Modal
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeAllModals();
+          }
+        });
+
+        // Native Install Prompt Capture
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          deferredPrompt = e;
+          var wrap = document.getElementById('nativePromptWrap');
+          if (wrap) wrap.classList.remove('hidden');
+        });
+
+        /* --------------------------------------------------------------------
+           9. INITIAL RENDER & 15-SECOND REAL-TIME CLOCK LOOP
+           -------------------------------------------------------------------- */
+        updateAllCounters();
+        syncFilterChipUI();
+        renderSchedule();
+
+        setInterval(function () {
+          if (simTimeMs === null && currentTab === 'schedule') {
+            renderSchedule();
+          }
+        }, 15000);
+      } catch (err) {
+        var banner = document.getElementById('appErrorBanner');
+        if (banner) {
+          banner.textContent = 'Init Error: ' + (err && err.message ? err.message : String(err));
+          banner.classList.remove('hidden');
         }
-      });
-
-      // Modals (Instructions & Install App)
-      const guideModal = document.getElementById('guideModal');
-      document.getElementById('openGuideBtn').addEventListener('click', function () { guideModal.classList.remove('hidden'); });
-      document.getElementById('closeGuideBtn').addEventListener('click', function () { guideModal.classList.add('hidden'); });
-      document.getElementById('doneGuideBtn').addEventListener('click', function () { guideModal.classList.add('hidden'); });
-
-      const installModal = document.getElementById('installModal');
-      window.addEventListener('beforeinstallprompt', function (e) {
-        e.preventDefault();
-        deferredPrompt = e;
-        document.getElementById('nativePromptWrap').classList.remove('hidden');
-      });
-
-      document.getElementById('nativePromptBtn').addEventListener('click', function () {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        deferredPrompt = null;
-        installModal.classList.add('hidden');
-      });
-
-      document.getElementById('openInstallBtn').addEventListener('click', function () {
-        renderInstallModal();
-        installModal.classList.remove('hidden');
-      });
-      document.getElementById('browserOverrideSelect').addEventListener('change', renderInstallModal);
-      document.getElementById('closeInstallBtn').addEventListener('click', function () { installModal.classList.add('hidden'); });
-      document.getElementById('doneInstallBtn').addEventListener('click', function () { installModal.classList.add('hidden'); });
-
-      document.getElementById('downloadHtmlBtn').addEventListener('click', function () {
-        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'Meredith_2026_Planner.html';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-      });
-
-      /* ----------------------------------------------------------------------
-         10. INITIALIZE & START 15-SECOND REAL-TIME CLOCK LOOP
-         ---------------------------------------------------------------------- */
-      saveState();
-      renderSchedule();
-
-      setInterval(function () {
-        if (simTimeMs === null && currentTab === 'schedule') {
-          renderSchedule();
-        }
-      }, 15000);
+      }
     }
 
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', bootApp);
+      document.addEventListener('DOMContentLoaded', initMeredithApp);
     } else {
-      bootApp();
+      initMeredithApp();
     }
   </script>
 </body>
