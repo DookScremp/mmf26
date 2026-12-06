@@ -1,6 +1,6 @@
 /* Meredith 34 Sup' Pocket Timetable — offline cache
    Host this file next to mmf.html (same folder, HTTPS). */
-const CACHE = 'dookscremp-mmf26-v21';
+const CACHE = 'dookscremp-mmf26-v22';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
