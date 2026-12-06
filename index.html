@@ -584,16 +584,35 @@
     }
     @media (min-width: 768px) { #installBanner { bottom: 1rem; left: auto; right: 1rem; margin: 0; width: 24rem; } }
 
-    #scrollTopBtn {
+    #floatingActions {
       position: fixed; z-index: 34; right: 0.8rem;
       bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px));
+      display: flex; align-items: center; gap: 0.5rem;
+      pointer-events: none;
+    }
+    @media (min-width: 768px) { #floatingActions { bottom: 1.2rem; } }
+    body.has-install-banner #floatingActions {
+      bottom: calc(9.8rem + env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-width: 768px) { body.has-install-banner #floatingActions { bottom: 5.8rem; } }
+
+    #scrollTopBtn {
+      pointer-events: auto;
       width: 2.8rem; height: 2.8rem; border-radius: 9999px;
       background: #231A16; color: #FFFDF9; border: 2px solid #F4A623;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 6px 16px rgba(35,26,22,0.3);
     }
-    @media (min-width: 768px) { #scrollTopBtn { bottom: 1.2rem; } }
-    body.has-install-banner #scrollTopBtn { display: none; }
+
+    #jumpNowBtn {
+      pointer-events: auto;
+      height: 2.8rem; padding: 0 0.9rem; border-radius: 9999px;
+      background: #C81E1E; color: #FFFDF9; border: 2px solid #F4A623;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      font-size: 0.75rem; font-weight: 900; letter-spacing: 0.01em;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(35,26,22,0.3);
+    }
 
     /* Card grids on wide screens */
     .card-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
@@ -720,9 +739,6 @@
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="jumpNowBtn" data-action="jump-now" class="hidden px-2.5 py-1 rounded-lg bg-[#C81E1E] text-white text-[11px] font-extrabold shadow-sm">
-            Jump to Live
-          </button>
           <button type="button" id="toggleSimDrawerBtn" data-action="toggle-sim-drawer" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-[11px] font-bold text-[#E8D8C8]">
             Time Sim
           </button>
@@ -1049,9 +1065,15 @@
     <button type="button" data-action="dismiss-install-banner" aria-label="Dismiss install banner" class="w-8 h-8 rounded-full bg-white/10 text-sm font-black shrink-0">✕</button>
   </div>
 
-  <button type="button" id="scrollTopBtn" data-action="scroll-top" class="hidden" aria-label="Back to top">
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
-  </button>
+  <div id="floatingActions">
+    <button type="button" id="scrollTopBtn" data-action="scroll-top" class="hidden" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+    <button type="button" id="jumpNowBtn" data-action="jump-now" class="hidden" aria-label="Jump to live set">
+      <span class="w-2 h-2 rounded-full bg-white live-pulse-dot" aria-hidden="true"></span>
+      <span>Jump to Live</span>
+    </button>
+  </div>
 
   <!-- ========================================================================
        4. TOAST NOTIFICATION BANNER
@@ -1803,6 +1825,7 @@
         var deferredInstallPrompt = null;
         var pendingConfirmType = null;
         var toastTimer = null;
+        var hasLiveTarget = false;
 
         function buildDefaultTiers() {
           var map = {};
@@ -2439,11 +2462,34 @@
           }
         }
 
+        function isLiveMarkerVisible() {
+          if (activeView !== 'schedule') return false;
+          var marker = document.getElementById('liveNowMarker');
+          if (!marker) return false;
+          var rect = marker.getBoundingClientRect();
+          if (rect.width === 0 && rect.height === 0) return false;
+          var dayTabs = document.getElementById('dayTabsBar');
+          var headerEl = document.getElementById('appHeader');
+          var topBound = (dayTabs && dayTabs.offsetHeight)
+            ? dayTabs.getBoundingClientRect().bottom
+            : (headerEl ? headerEl.getBoundingClientRect().bottom : 0);
+          var bottomNav = document.querySelector('.bottom-nav');
+          var bottomBound = (bottomNav && bottomNav.offsetHeight)
+            ? bottomNav.getBoundingClientRect().top
+            : window.innerHeight;
+          return rect.bottom > topBound + 20 && rect.top < bottomBound - 20;
+        }
+
+        function updateJumpNowVisibility() {
+          var jumpBtn = document.getElementById('jumpNowBtn');
+          if (!jumpBtn) return;
+          jumpBtn.classList.toggle('hidden', !hasLiveTarget || isLiveMarkerVisible());
+        }
+
         function updateClockAndLiveSummary() {
           var nowMs = getEffectiveNowMs();
           var clockEl = document.getElementById('melbourneClockText');
           var summaryEl = document.getElementById('liveStatusSummary');
-          var jumpBtn = document.getElementById('jumpNowBtn');
           var simReadout = document.getElementById('simCurrentReadout');
 
           var formatted = formatMelbourneTime(nowMs);
@@ -2464,10 +2510,10 @@
 
           if (liveItem) {
             if (summaryEl) summaryEl.textContent = 'LIVE NOW: ' + liveItem.name;
-            if (jumpBtn) jumpBtn.classList.remove('hidden');
+            hasLiveTarget = true;
           } else if (nowMs < firstStart) {
             if (summaryEl) summaryEl.textContent = 'Gates Open Fri 11 Dec • Smoking Ceremony 3:10 PM';
-            if (jumpBtn) jumpBtn.classList.add('hidden');
+            hasLiveTarget = false;
           } else if (isFestivalWindow) {
             var nextItem = DEFAULT_SCHEDULE.find(function (item) {
               return Date.parse(item.startIso) > nowMs;
@@ -2475,11 +2521,12 @@
             if (summaryEl) {
               summaryEl.textContent = nextItem ? ('Up Next: ' + nextItem.name + ' (' + nextItem.timeText.split('–')[0].trim() + ')') : 'Changeover in the Sup\'';
             }
-            if (jumpBtn) jumpBtn.classList.remove('hidden');
+            hasLiveTarget = true;
           } else {
             if (summaryEl) summaryEl.textContent = 'Meredith 34 Wrapped • Drive Safely Home';
-            if (jumpBtn) jumpBtn.classList.add('hidden');
+            hasLiveTarget = false;
           }
+          updateJumpNowVisibility();
         }
 
         function syncSimControlsUI() {
@@ -2730,6 +2777,7 @@
           });
 
           container.innerHTML = htmlParts.join('');
+          updateJumpNowVisibility();
         }
 
         function renderCustomize() {
@@ -3266,12 +3314,37 @@
           }
 
           if (action === 'jump-now') {
+            if (activeView !== 'schedule') {
+              activeView = 'schedule';
+              var schedView = document.getElementById('scheduleView');
+              var custView = document.getElementById('customizeView');
+              var navSched = document.getElementById('navScheduleBtn');
+              var navCust = document.getElementById('navCustomizeBtn');
+              if (schedView) schedView.classList.remove('hidden');
+              if (custView) custView.classList.add('hidden');
+              if (navSched) navSched.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition bg-[#231A16] text-[#FFFDF9] shadow-sm';
+              if (navCust) navCust.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition text-[#231A16] hover:bg-white/50';
+              syncNavUI();
+              renderAll();
+            }
             var nowMs = getEffectiveNowMs();
-            var liveItem = DEFAULT_SCHEDULE.find(function (item) {
+            var targetItem = DEFAULT_SCHEDULE.find(function (item) {
               return nowMs >= Date.parse(item.startIso) && nowMs < Date.parse(item.endIso);
+            }) || DEFAULT_SCHEDULE.find(function (item) {
+              return Date.parse(item.startIso) > nowMs;
             });
-            if (liveItem && activeDay !== 'all' && activeDay !== liveItem.day) {
-              activeDay = liveItem.day;
+            if (targetItem && activeDay !== 'all' && activeDay !== targetItem.day) {
+              activeDay = targetItem.day;
+              renderSchedule();
+            }
+            if (!document.getElementById('liveNowMarker')) {
+              activeFilters.clear();
+              activeFilters.add('all');
+              var sInp = document.getElementById('scheduleSearchInput');
+              var sClr = document.getElementById('clearScheduleSearchBtn');
+              if (sInp) sInp.value = '';
+              if (sClr) sClr.classList.add('hidden');
+              updateLegendCountsAndChips();
               renderSchedule();
             }
             var marker = document.getElementById('liveNowMarker');
@@ -3474,7 +3547,7 @@
           });
         }
 
-        window.addEventListener('resize', function () { updateHeaderHeightVar(); updateStatusMarquee(); });
+        window.addEventListener('resize', function () { updateHeaderHeightVar(); updateStatusMarquee(); updateJumpNowVisibility(); });
         if (window.MutationObserver) {
           var statusEl = document.getElementById('liveStatusSummary');
           if (statusEl) new MutationObserver(updateStatusMarquee).observe(statusEl, { childList: true, characterData: true, subtree: true });
@@ -3492,6 +3565,7 @@
           scrollTicking = true;
           requestAnimationFrame(function () {
             if (scrollTopEl) scrollTopEl.classList.toggle('hidden', window.scrollY < 600);
+            updateJumpNowVisibility();
             scrollTicking = false;
           });
         }, { passive: true });
