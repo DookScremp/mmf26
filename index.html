@@ -729,6 +729,8 @@
     .sim-range { touch-action: pan-y; }
   </style>
   <style>
+    article[data-item-id="sat-skyshow"] { cursor: pointer; }
+    #laserCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 38; }
     #antLayer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 36; }
     #antLayer.hidden { display: none; }
     .ant { position: absolute; left: 0; top: 0; will-change: transform; pointer-events: auto; cursor: pointer; touch-action: manipulation; filter: drop-shadow(0 0 1px rgba(255,253,249,.85)); }
@@ -2741,6 +2743,80 @@
 
         try { if (localStorage.getItem(ANT_KEY) === '1') startAnts(); } catch (err) {}
 
+        /* --------------------------------------------------------------------
+           LASER SHOW: tap the Meredith Sky Show card for 5 seconds of lasers
+           -------------------------------------------------------------------- */
+        var LASER_MS = 5000;
+        var laserRunning = false;
+
+        function runLaserShow() {
+          if (laserRunning) return;
+          laserRunning = true;
+          var cv = document.createElement('canvas');
+          cv.id = 'laserCanvas';
+          cv.setAttribute('aria-hidden', 'true');
+          var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          var W = window.innerWidth, H = window.innerHeight;
+          cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+          document.body.appendChild(cv);
+          var ctx = cv.getContext('2d');
+          ctx.scale(dpr, dpr);
+          var calm = false;
+          try { calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (err) {}
+          var spd = calm ? 0.35 : 1;
+          var palette = ['0,255,120', '255,40,200', '0,210,255', '255,70,60', '170,90,255'];
+          var L = Math.sqrt(W * W + H * H) * 1.25;
+          var beams = [], i;
+          for (i = 0; i < 8; i++) {                       // fan from the bottom edge
+            beams.push({ x: W * (i + 0.5) / 8, y: H + 4, base: -Math.PI / 2, spread: 0.9 + (i % 3) * 0.15,
+              sp: (0.9 + (i % 4) * 0.28) * (i % 2 ? 1 : -1), ph: i * 0.8, col: palette[i % palette.length] });
+          }
+          for (i = 0; i < 4; i++) {                       // criss-cross from the top corners
+            var left = i < 2;
+            beams.push({ x: left ? -4 : W + 4, y: -4, base: left ? Math.PI / 4 : (3 * Math.PI) / 4, spread: 0.7,
+              sp: (1.1 + i * 0.3) * (left ? 1 : -1), ph: i * 1.7, col: palette[(i + 2) % palette.length] });
+          }
+          var t0 = performance.now();
+
+          function frame(now) {
+            var el = now - t0;
+            if (el >= LASER_MS) {
+              if (cv.parentNode) cv.parentNode.removeChild(cv);
+              laserRunning = false;
+              return;
+            }
+            var env = Math.min(1, el / 400, (LASER_MS - el) / 800);   // soft fade in / out
+            var t = el / 1000;
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.clearRect(0, 0, W, H);
+            ctx.fillStyle = 'rgba(8,4,20,' + (0.5 * env).toFixed(3) + ')';   // night-sky tint so beams pop
+            ctx.fillRect(0, 0, W, H);
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.lineCap = 'round';
+            beams.forEach(function (b) {
+              var a = b.base + Math.sin(t * b.sp * spd + b.ph) * b.spread;
+              var x2 = b.x + Math.cos(a) * L, y2 = b.y + Math.sin(a) * L;
+              ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(x2, y2);
+              ctx.strokeStyle = 'rgba(' + b.col + ',' + (0.07 * env).toFixed(3) + ')'; ctx.lineWidth = 18; ctx.stroke();
+              ctx.strokeStyle = 'rgba(' + b.col + ',' + (0.2 * env).toFixed(3) + ')'; ctx.lineWidth = 7; ctx.stroke();
+              ctx.strokeStyle = 'rgba(255,255,255,' + (0.85 * env).toFixed(3) + ')'; ctx.lineWidth = 1.6; ctx.stroke();
+              // lens flare at the emitter
+              var g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, 70);
+              g.addColorStop(0, 'rgba(255,255,255,' + (0.8 * env).toFixed(3) + ')');
+              g.addColorStop(0.25, 'rgba(' + b.col + ',' + (0.4 * env).toFixed(3) + ')');
+              g.addColorStop(1, 'rgba(' + b.col + ',0)');
+              ctx.fillStyle = g; ctx.fillRect(b.x - 70, b.y - 70, 140, 140);
+            });
+            requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        }
+
+        document.addEventListener('click', function (e) {
+          var card = e.target && e.target.closest ? e.target.closest('article[data-item-id="sat-skyshow"]') : null;
+          if (card && !e.target.closest('button, a')) runLaserShow();
+        });
+
         var SHARE_APP_URL = 'https://dookscremp.github.io/mmf26/';
 
         function copyShareLink() {
@@ -3194,7 +3270,7 @@
             }
 
             htmlParts.push(
-              '<article ' + (isLive ? 'id="liveNowMarker" ' : '') + 'class="' + cardClasses + '">' +
+              '<article data-item-id="' + item.id + '" ' + (isLive ? 'id="liveNowMarker" ' : '') + 'class="' + cardClasses + '">' +
               (tier === 'veryhigh' ? getBootWatermarkSvg() : '') +
               '<div class="flex items-start justify-between gap-3 relative z-10">' +
               '<div class="min-w-0 flex-1">' +
