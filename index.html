@@ -728,18 +728,41 @@
     input[type="search"] { -webkit-appearance: none; appearance: none; }
     .sim-range { touch-action: pan-y; }
   </style>
+  <style>
+    #antLayer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 36; }
+    #antLayer.hidden { display: none; }
+    .ant { position: absolute; left: 0; top: 0; will-change: transform; pointer-events: auto; cursor: pointer; touch-action: manipulation; filter: drop-shadow(0 0 1px rgba(255,253,249,.85)); }
+    .ant::before { content: ''; position: absolute; inset: -14px; }
+    .ant svg { transition: transform .12s ease-out, opacity .7s ease; }
+    .ant.squished { pointer-events: none; }
+    .ant.squished svg { transform: scale(1.35, .3); opacity: .85; }
+    .ant.squished .leg, .ant.squished .feel { animation-play-state: paused; }
+    .ant.squished.fade svg { opacity: 0; }
+    #antHint { position: fixed; z-index: 37; pointer-events: none; padding: 3px 9px; border-radius: 9999px; font-size: 11px; font-weight: 700;
+      background: rgba(35,26,22,.82); color: #E8D8C8; opacity: 0; transform: translateY(-3px); transition: opacity .25s ease, transform .25s ease; white-space: nowrap; }
+    #antHint.show { opacity: 1; transform: translateY(0); }
+    .ant svg { display: block; overflow: visible; }
+    .ant .leg { transform-origin: 0 0; animation: antLeg .22s ease-in-out infinite alternate; }
+    .ant .leg.b { animation-direction: alternate-reverse; }
+    .ant .feel { transform-origin: 0 0; animation: antFeel .7s ease-in-out infinite alternate; }
+    .ant.idle .leg { animation-play-state: paused; }
+    @keyframes antLeg { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
+    @keyframes antFeel { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+  </style>
 </head>
 <body>
   <!-- ========================================================================
        1. TOP MASTHEAD & LIVE MELBOURNE AEDT STATUS BAR
        ======================================================================== -->
+  <div id="antLayer" class="hidden" aria-hidden="true"></div>
+
   <header id="appHeader" class="masthead-card sticky top-0 z-30">
     <div class="rainbow-bar"></div>
     <div class="app-wrap max-w-3xl mx-auto px-3.5 sm:px-5 py-3">
       <div class="flex items-center justify-between gap-2">
         <!-- Brand & Echidna Mascot -->
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#F6EFE2] border-2 border-[#F4A623] flex items-center justify-center shrink-0 shadow-md p-1" aria-hidden="true">
+          <button type="button" id="echidnaBtn" data-action="toggle-ants" aria-pressed="false" aria-label="Toggle ants" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#F6EFE2] border-2 border-[#F4A623] flex items-center justify-center shrink-0 shadow-md p-1 cursor-pointer active:scale-95 transition-transform">
             <svg viewBox="0 0 120 100" class="w-full h-full">
               <polygon points="24,62 12,34 38,48" fill="#A8382B" />
               <polygon points="32,54 26,20 48,42" fill="#F4A623" />
@@ -754,7 +777,7 @@
               <ellipse cx="42" cy="81" rx="7" ry="4" fill="#4A2E22" />
               <ellipse cx="74" cy="81" rx="7" ry="4" fill="#4A2E22" />
             </svg>
-          </div>
+          </button>
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="text-[10px] sm:text-[11px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-[#F4A623] text-[#231A16]">Meredith 34</span>
@@ -2554,6 +2577,170 @@
           return ok;
         }
 
+        /* --------------------------------------------------------------------
+           ANTS: tap the echidna to toggle ~5 little ants wandering the screen
+           -------------------------------------------------------------------- */
+        var ANT_COUNT = 5;
+        var ANT_MAX = 25;
+        var antHintTimer = 0;
+        var ANT_KEY = 'dookscremp_ants_on';
+        var antsOn = false, antList = [], antRaf = 0, antLast = 0;
+
+        function antSvg() {
+          // Top-down ant facing right (+x). Legs pivot at the body; tripod gait via .a/.b phases.
+          var legs = [
+            // [x, y, angle(deg), phase]  left side = y<0, right side = y>0
+            [ 3, -1.6, -55, 'a'], [ 0, -1.8, -90, 'b'], [-3, -1.6, -125, 'a'],
+            [ 3,  1.6,  55, 'b'], [ 0,  1.8,  90, 'a'], [-3,  1.6,  125, 'b']
+          ];
+          var g = legs.map(function (l) {
+            return '<g transform="translate(' + l[0] + ' ' + l[1] + ') rotate(' + l[2] + ')">' +
+              '<g class="leg ' + l[3] + '"><path d="M0 0 L5.5 0 L8 2.2" fill="none" stroke="#2A1B14" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g></g>';
+          }).join('');
+          var feel = '<g transform="translate(8.4 -1) rotate(-30)"><g class="feel"><path d="M0 0 L4 0 L5.5 -1.8" fill="none" stroke="#2A1B14" stroke-width=".8" stroke-linecap="round"/></g></g>' +
+                     '<g transform="translate(8.4 1) rotate(30)"><g class="feel"><path d="M0 0 L4 0 L5.5 1.8" fill="none" stroke="#2A1B14" stroke-width=".8" stroke-linecap="round"/></g></g>';
+          return '<svg width="26" height="16" viewBox="-12 -8 26 16" xmlns="http://www.w3.org/2000/svg">' +
+            g + feel +
+            '<ellipse cx="-6.5" cy="0" rx="5.2" ry="3.4" fill="#2A1B14"/>' +
+            '<ellipse cx="-0.4" cy="0" rx="2.6" ry="2" fill="#3A281D"/>' +
+            '<ellipse cx="5.4" cy="0" rx="2.7" ry="2.3" fill="#2A1B14"/>' +
+          '</svg>';
+        }
+
+        function antPlace(a, fromEdge) {
+          var w = window.innerWidth, h = window.innerHeight, m = 40;
+          var side = Math.floor(Math.random() * 4), t = Math.random();
+          if (side === 0) { a.x = -m; a.y = t * h; a.dir = 0; }
+          else if (side === 1) { a.x = w + m; a.y = t * h; a.dir = Math.PI; }
+          else if (side === 2) { a.x = t * w; a.y = -m; a.dir = Math.PI / 2; }
+          else { a.x = t * w; a.y = h + m; a.dir = -Math.PI / 2; }
+          // aim loosely at a random point on screen
+          a.tx = Math.random() * w; a.ty = Math.random() * h;
+          a.dir = Math.atan2(a.ty - a.y, a.x === a.tx ? 1 : a.tx - a.x);
+          a.speed = 28 + Math.random() * 22;
+          a.scale = 0.8 + Math.random() * 0.4;
+          a.wob = Math.random() * 6.28;
+          a.pause = 0;
+          a.wait = fromEdge ? Math.random() * 6000 : 0;
+          a.gone = false;
+        }
+
+        function antStep(ts) {
+          if (!antsOn) return;
+          var dt = Math.min(0.05, (ts - antLast) / 1000 || 0.016);
+          antLast = ts;
+          var w = window.innerWidth, h = window.innerHeight;
+          antList.forEach(function (a) {
+            if (a.wait > 0) { a.wait -= dt * 1000; a.el.style.visibility = 'hidden'; return; }
+            a.el.style.visibility = 'visible';
+            if (a.pause > 0) {
+              a.pause -= dt;
+              a.el.classList.add('idle');
+            } else {
+              a.el.classList.remove('idle');
+              if (Math.random() < dt * 0.12) a.pause = 0.4 + Math.random() * 1.1;   // occasional stop
+              a.wob += dt * (1.5 + Math.random());
+              // pick a new wander target now and then; ants then drift on past the edge
+              if (Math.random() < dt * 0.25) {
+                var ang = a.dir + (Math.random() - 0.5) * 1.8;
+                a.tx = a.x + Math.cos(ang) * 260; a.ty = a.y + Math.sin(ang) * 260;
+              }
+              var want = Math.atan2(a.ty - a.y, a.tx - a.x) + Math.sin(a.wob) * 0.35;
+              var diff = Math.atan2(Math.sin(want - a.dir), Math.cos(want - a.dir));
+              a.dir += diff * Math.min(1, dt * 2.2);
+              a.x += Math.cos(a.dir) * a.speed * dt;
+              a.y += Math.sin(a.dir) * a.speed * dt;
+            }
+            a.el.style.transform = 'translate(' + a.x.toFixed(1) + 'px,' + a.y.toFixed(1) + 'px) rotate(' + a.dir.toFixed(3) + 'rad) scale(' + a.scale.toFixed(2) + ') translate(-13px,-8px)';
+            // left the screen for good? send a fresh ant in from an edge after a short delay
+            var far = 70;
+            if (a.x < -far || a.x > w + far || a.y < -far || a.y > h + far) antPlace(a, true);
+          });
+          antRaf = requestAnimationFrame(antStep);
+        }
+
+        function createAnt(delayMs) {
+          var layer = document.getElementById('antLayer');
+          if (!layer || antList.length >= ANT_MAX) return;
+          var el = document.createElement('div');
+          el.className = 'ant';
+          el.innerHTML = antSvg();
+          layer.appendChild(el);
+          var a = { el: el };
+          el._ant = a;
+          antPlace(a, true);
+          a.wait = delayMs;
+          antList.push(a);
+        }
+
+        function squishAnt(el) {
+          var a = el && el._ant;
+          if (!a || el.classList.contains('squished')) return;
+          var idx = antList.indexOf(a);
+          if (idx > -1) antList.splice(idx, 1);       // frozen where it was squished
+          el.classList.add('squished');
+          try { if (navigator.vibrate) navigator.vibrate(12); } catch (err) {}
+          setTimeout(function () { el.classList.add('fade'); }, 900);
+          setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1700);
+          // two more turn up in its place (never more than ANT_MAX walking)
+          for (var k = 0; k < 2; k++) createAnt(500 + k * 700 + Math.random() * 1200);
+        }
+
+        function antHint(text) {
+          var hint = document.getElementById('antHint');
+          if (!hint) {
+            hint = document.createElement('div');
+            hint.id = 'antHint';
+            document.body.appendChild(hint);
+          }
+          var eb = document.getElementById('echidnaBtn');
+          if (eb) {
+            var r = eb.getBoundingClientRect();
+            hint.style.left = Math.max(6, r.left) + 'px';
+            hint.style.top = (r.bottom + 6) + 'px';
+          }
+          hint.textContent = text;
+          hint.classList.add('show');
+          clearTimeout(antHintTimer);
+          antHintTimer = setTimeout(function () { hint.classList.remove('show'); }, 1300);
+        }
+
+        (function () {
+          var layer = document.getElementById('antLayer');
+          if (layer) layer.addEventListener('pointerdown', function (e) {
+            var t = e.target && e.target.closest ? e.target.closest('.ant') : null;
+            if (t) { e.preventDefault(); squishAnt(t); }
+          });
+        })();
+
+        function startAnts() {
+          var layer = document.getElementById('antLayer');
+          if (!layer || antsOn) return;
+          layer.innerHTML = ''; antList = [];
+          for (var i = 0; i < ANT_COUNT; i++) createAnt(i * 900 + Math.random() * 1500);   // stagger so they trickle in
+          layer.classList.remove('hidden');
+          antsOn = true; antLast = performance.now();
+          antRaf = requestAnimationFrame(antStep);
+          var eb = document.getElementById('echidnaBtn'); if (eb) eb.setAttribute('aria-pressed', 'true');
+        }
+
+        function stopAnts() {
+          antsOn = false;
+          if (antRaf) cancelAnimationFrame(antRaf);
+          var layer = document.getElementById('antLayer');
+          if (layer) { layer.classList.add('hidden'); layer.innerHTML = ''; }
+          antList = [];
+          var eb = document.getElementById('echidnaBtn'); if (eb) eb.setAttribute('aria-pressed', 'false');
+        }
+
+        function toggleAnts() {
+          if (antsOn) { stopAnts(); antHint('Ants off'); }
+          else { startAnts(); antHint('Ants on'); }
+          try { localStorage.setItem(ANT_KEY, antsOn ? '1' : '0'); } catch (err) {}
+        }
+
+        try { if (localStorage.getItem(ANT_KEY) === '1') startAnts(); } catch (err) {}
+
         var SHARE_APP_URL = 'https://dookscremp.github.io/mmf26/';
 
         function copyShareLink() {
@@ -3506,6 +3693,11 @@
 
           if (action === 'execute-confirmed-action') {
             executeConfirmedAction();
+            return;
+          }
+
+          if (action === 'toggle-ants') {
+            toggleAnts();
             return;
           }
 
