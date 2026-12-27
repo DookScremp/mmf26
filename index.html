@@ -751,6 +751,9 @@
     @keyframes antLeg { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
     @keyframes antFeel { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
   </style>
+  <!-- GoatCounter (privacy-friendly, cookieless visit counter) -->
+  <script data-goatcounter="https://btvpocketplanner26.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
   <!-- ========================================================================
@@ -2380,7 +2383,21 @@
         function registerServiceWorker() {
           if (!('serviceWorker' in navigator) || window.location.protocol !== 'https:') return;
           // Preferred: sw.js hosted next to this page (full offline cache incl. CDN assets)
-          navigator.serviceWorker.register('sw.js').catch(function () {
+          // If a new service worker takes over while this page is open, reload once so the new version shows.
+          var swHadController = !!navigator.serviceWorker.controller, swReloading = false;
+          navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (!swHadController || swReloading) { swHadController = true; return; }
+            swReloading = true;
+            showToast('Updated — reloading…');
+            setTimeout(function () { window.location.reload(); }, 900);
+          });
+          navigator.serviceWorker.register('sw.js').then(function (reg) {
+            // Look for updates on open and whenever the app comes back to the foreground
+            try { reg.update(); } catch (err) {}
+            document.addEventListener('visibilitychange', function () {
+              if (document.visibilityState === 'visible') { try { reg.update(); } catch (err) {} }
+            });
+          }).catch(function () {
             // Fallback for single-file use (most browsers refuse blob: workers, which is harmless)
             try {
               var swCode =
