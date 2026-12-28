@@ -1,6 +1,6 @@
 /* Meredith 34 Sup' Pocket Timetable — offline cache
    Host this file next to index.html (same folder, HTTPS). */
-const CACHE = 'dookscremp-mmf26-v30';
+const CACHE = 'dookscremp-mmf26-v31';
 const NAV_TIMEOUT_MS = 3000; // on bad festival reception, fall back to the cached page after this long
 
 const TAILWIND_URL = 'https://cdn.tailwindcss.com';
