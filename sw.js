@@ -1,6 +1,6 @@
 /* Meredith 34 Sup' Pocket Timetable — offline cache
    Host this file next to index.html (same folder, HTTPS). */
-const CACHE = 'dookscremp-mmf26-v29';
+const CACHE = 'dookscremp-mmf26-v30';
 const NAV_TIMEOUT_MS = 3000; // on bad festival reception, fall back to the cached page after this long
 
 const TAILWIND_URL = 'https://cdn.tailwindcss.com';
@@ -12,6 +12,11 @@ async function precache(cache) {
   try { // cache:'reload' skips the browser HTTP cache so we store the genuinely latest page
     const r = await fetch(scope, { cache: 'reload' });
     if (r.ok) await cache.put(scope, r);
+  } catch (e) {}
+  try { // the 3D site map
+    const u = new URL('map.html', scope).href;
+    const r = await fetch(u, { cache: 'reload' });
+    if (r.ok) await cache.put(u, r);
   } catch (e) {}
   try { // Tailwind (cross-origin script => opaque response is fine)
     const r = await fetch(TAILWIND_URL, { mode: 'no-cors' });
