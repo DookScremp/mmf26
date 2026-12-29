@@ -5,7 +5,7 @@
 |---|---|---|
 | `festivals.json` | The list in the festival drop-down | Adding a festival |
 | `mmf26.json`, `gp27.json` | One per festival: days, key times, sets | Set times drop or change |
-| `index.html`, `map.html`, `sw.js`, `site-map.svg`, `site-map.pdf` | The app | Only when the app itself changes |
+| `index.html`, `map.html`, `sw.js` | The app | Only when the app itself changes |
 
 ## Before set times: the lineup
 `"lineup"` lists the acts so people can heart them. It shows while `"sets"` is empty.
@@ -52,3 +52,7 @@ Layout styles are built into `index.html`, so new Tailwind class names added by 
 ## Check it
 Open the app after uploading. If a file has a mistake, the app names the file and the problem.
 The map and survival guide are shared by all festivals.
+
+## Disclaimer
+
+Unofficial, fan-made tool. Not affiliated with or endorsed by MMF Pty Ltd. For official updates and changes, see [mmf.com.au](https://mmf.com.au).
