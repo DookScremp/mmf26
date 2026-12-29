@@ -55,4 +55,4 @@ The map and survival guide are shared by all festivals.
 
 ## Disclaimer
 
-Unofficial, fan-made tool. Not affiliated with or endorsed by MMF Pty Ltd. For official updates and changes, see [mmf.com.au](https://mmf.com.au).
+Unofficial, fan-made tool. Not affiliated with or endorsed by MMF Pty Ltd. For official updates and changes, see [mmf.com.au](https://mmf.com.au) (Meredith) or [goldenplains.com.au](https://goldenplains.com.au/) (Golden Plains).
