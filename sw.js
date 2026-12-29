@@ -1,7 +1,7 @@
 /* Meredith 34 Sup' Planner — offline cache
    Host this file next to index.html (same folder, HTTPS). */
 // Named after this folder, so two copies on one account never delete each other's offline files.
-const CACHE = 'sup-planner-v36:' + self.registration.scope;
+const CACHE = 'sup-planner-v38:' + self.registration.scope;
 const isMine = (k) => k.endsWith(':' + self.registration.scope) ||
   (k.startsWith('dookscremp-mmf26-') && self.registration.scope.endsWith('/mmf26/'));
 
@@ -37,6 +37,8 @@ async function precache(cache) {
     const r = await fetch(u, { cache: 'reload' });
     if (r.ok) await cache.put(u, r);
   } catch (e) {}
+  await Promise.all(['site-map.svg', 'site-map.pdf'] // the official site map
+    .map((f) => cache.add(new URL(f, scope).href).catch(() => {})));
   try { // Google Fonts stylesheet + the font files it points at (font files are fetched with CORS)
     const r = await fetch(FONT_CSS_URL, { mode: 'cors' });
     if (r.ok) {

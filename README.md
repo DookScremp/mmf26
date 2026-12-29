@@ -5,7 +5,7 @@
 |---|---|---|
 | `festivals.json` | The list in the festival drop-down | Adding a festival |
 | `mmf26.json`, `gp27.json` | One per festival: days, key times, sets | Set times drop or change |
-| `index.html`, `map.html`, `sw.js` | The app | Only when the app itself changes |
+| `index.html`, `map.html`, `sw.js`, `site-map.svg`, `site-map.pdf` | The app | Only when the app itself changes |
 
 ## Before set times: the lineup
 `"lineup"` lists the acts so people can heart them. It shows while `"sets"` is empty.
@@ -43,6 +43,11 @@ For festivals between April and early October set `"utcOffset": "+10:00"`.
 In the festival's file, `"theme"` sets the colours (six-digit codes like `#211C45`) and `"icon"` names the badge shown top left
 (upload that `.svg` beside the file). Tap the badge to toggle the ants.
 The home-screen icon (`icon-*.png`, `apple-touch-icon.png`, `manifest.webmanifest`) is shared by all festivals.
+
+## Updates
+The app opens from its saved copy, then checks for newer files. If it finds any, it refreshes itself,
+or shows "Update ready" if you are already using it.
+Layout styles are built into `index.html`, so new Tailwind class names added by hand will not work until they are rebuilt.
 
 ## Check it
 Open the app after uploading. If a file has a mistake, the app names the file and the problem.
