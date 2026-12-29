@@ -1,12 +1,10 @@
 /* Meredith 34 Sup' Planner — offline cache
    Host this file next to index.html (same folder, HTTPS). */
 // Named after this folder, so two copies on one account never delete each other's offline files.
-const CACHE = 'sup-planner-v35:' + self.registration.scope;
+const CACHE = 'sup-planner-v36:' + self.registration.scope;
 const isMine = (k) => k.endsWith(':' + self.registration.scope) ||
   (k.startsWith('dookscremp-mmf26-') && self.registration.scope.endsWith('/mmf26/'));
-const NAV_TIMEOUT_MS = 3000; // on bad festival reception, fall back to the cached page after this long
 
-const TAILWIND_URL = 'https://cdn.tailwindcss.com';
 const FONT_CSS_URL = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Inter:wght@400;500;600;700;800;900&display=swap';
 
 // Best-effort precache of the page and the styling it depends on, so a fresh cache is never "page only".
@@ -38,10 +36,6 @@ async function precache(cache) {
     const u = new URL('map.html', scope).href;
     const r = await fetch(u, { cache: 'reload' });
     if (r.ok) await cache.put(u, r);
-  } catch (e) {}
-  try { // Tailwind (cross-origin script => opaque response is fine)
-    const r = await fetch(TAILWIND_URL, { mode: 'no-cors' });
-    if (r && (r.ok || r.type === 'opaque')) await cache.put(TAILWIND_URL, r);
   } catch (e) {}
   try { // Google Fonts stylesheet + the font files it points at (font files are fetched with CORS)
     const r = await fetch(FONT_CSS_URL, { mode: 'cors' });
@@ -91,32 +85,34 @@ self.addEventListener('fetch', (event) => {
   const host = new URL(req.url).hostname;
   if (host === 'gc.zgo.at' || host.endsWith('.goatcounter.com')) return;
 
-  // Page loads: NETWORK-FIRST (with a short timeout) so an update shows on the first refresh.
-  // No signal / slow signal -> fall back to the cached copy, so it still works offline.
-  // Set-times files are treated the same way, so a new timetable shows on the first open.
+  // The page, map and set-times files: SAVED COPY FIRST, so the app opens at once even on weak signal.
+  // A fresh copy is fetched behind it; if it differs, the page is told so it can refresh.
   const url = new URL(req.url);
   const isData = url.origin === self.location.origin && url.pathname.endsWith('.json');
   if (req.mode === 'navigate' || isData) {
-    event.respondWith(
-      caches.open(CACHE).then((cache) => {
-        const network = fetch(req, { cache: 'no-cache' }).then((resp) => {
-          if (resp && resp.ok) cache.put(req, resp.clone());
-          return resp;
-        });
-        const timeout = new Promise((resolve) => setTimeout(() => resolve(null), NAV_TIMEOUT_MS));
-        return Promise.race([network.catch(() => null), timeout]).then((resp) =>
-          resp ||
-          cache.match(req, { ignoreSearch: true })
-            .then((c) => c || (isData ? null : cache.match(self.registration.scope)))
-            .then((c) => c || network)
-        );
-      })
-    );
+    const key = url.origin + url.pathname.replace(/index\.html$/, ''); // ?ref=qr is the same page
+    const opened = caches.open(CACHE);
+    const saved = opened.then((cache) => cache.match(key));
+    const old = saved.then((c) => (c ? c.clone().text() : null));
+    const fresh = fetch(req.mode === 'navigate' ? req.url : req, { cache: 'no-cache' });
+    const update = fresh.then(async (resp) => {
+      if (!resp.ok) return;
+      const copy = resp.clone();
+      const text = await resp.clone().text();
+      const before = await old;
+      await (await opened).put(key, copy);
+      if (before !== null && before !== text) {
+        const pages = await self.clients.matchAll({ type: 'window' });
+        pages.forEach((p) => p.postMessage({ contentUpdated: true }));
+      }
+    }).catch(() => {});
+    event.waitUntil(update);
+    event.respondWith(saved.then((c) => c || fresh.then((r) => r.clone())));
     return;
   }
 
-  // Everything else (Tailwind CDN script, Google Fonts, etc.): stale-while-revalidate.
-  // Opaque cross-origin responses are cached too, so styling still works with zero signal.
+  // Everything else (fonts, icons): stale-while-revalidate.
+  // Opaque cross-origin responses are cached too, so fonts still work with zero signal.
   event.respondWith(
     caches.open(CACHE).then((cache) =>
       cache.match(req).then((cached) => {
