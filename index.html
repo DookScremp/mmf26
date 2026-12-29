@@ -4570,9 +4570,10 @@ var qrcode = function() {
           var box = document.getElementById('shareQrBox'), label = document.getElementById('shareQrUrl');
           if (label) label.textContent = SHARE_APP_URL.replace(/^https?:\/\//, '').replace(/\/$/, '');
           if (!box || typeof qrcode !== 'function') return;
-          var qr = qrcode(0, 'M'); qr.addData(SHARE_APP_URL); qr.make();
+          var QR_URL = SHARE_APP_URL + '?ref=qr&campaign=qr'; // lets GoatCounter tell scans apart
+          var qr = qrcode(0, 'M'); qr.addData(QR_URL); qr.make();
           box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 16, scalable: true });
-          var svg = box.firstChild; svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'QR code linking to ' + SHARE_APP_URL);
+          var svg = box.firstChild; svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'QR code linking to ' + QR_URL);
         })();
 
         function copyShareLink() {
