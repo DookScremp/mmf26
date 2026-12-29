@@ -1,7 +1,7 @@
 /* Meredith 34 Sup' Planner — offline cache
    Host this file next to index.html (same folder, HTTPS). */
 // Named after this folder, so two copies on one account never delete each other's offline files.
-const CACHE = 'sup-planner-v43:' + self.registration.scope;
+const CACHE = 'sup-planner-v44:' + self.registration.scope;
 const isMine = (k) => k.endsWith(':' + self.registration.scope) ||
   (k.startsWith('dookscremp-mmf26-') && self.registration.scope.endsWith('/mmf26/'));
 
@@ -30,7 +30,7 @@ async function precache(cache) {
       }));
     }
   } catch (e) {}
-  await Promise.all(['manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png']
+  await Promise.all(['manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'licences.txt']
     .map((f) => cache.add(new URL(f, scope).href).catch(() => {})));
   try { // the 3D site map
     const u = new URL('map.html', scope).href;
