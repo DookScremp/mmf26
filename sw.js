@@ -1,6 +1,9 @@
-/* Meredith 34 Sup' Pocket Timetable — offline cache
+/* Meredith 34 Sup' Planner — offline cache
    Host this file next to index.html (same folder, HTTPS). */
-const CACHE = 'dookscremp-mmf26-v31';
+// Named after this folder, so two copies on one account never delete each other's offline files.
+const CACHE = 'sup-planner-v35:' + self.registration.scope;
+const isMine = (k) => k.endsWith(':' + self.registration.scope) ||
+  (k.startsWith('dookscremp-mmf26-') && self.registration.scope.endsWith('/mmf26/'));
 const NAV_TIMEOUT_MS = 3000; // on bad festival reception, fall back to the cached page after this long
 
 const TAILWIND_URL = 'https://cdn.tailwindcss.com';
@@ -13,6 +16,24 @@ async function precache(cache) {
     const r = await fetch(scope, { cache: 'reload' });
     if (r.ok) await cache.put(scope, r);
   } catch (e) {}
+  try { // the festival list and every set-times file it names
+    const u = new URL('festivals.json', scope).href;
+    const r = await fetch(u, { cache: 'reload' });
+    if (r.ok) {
+      const list = await r.clone().json();
+      await cache.put(u, r);
+      await Promise.all(list.festivals.map(async (f) => {
+        const file = new URL(f.file, scope).href;
+        const x = await fetch(file, { cache: 'reload' }).catch(() => null);
+        if (!x || !x.ok) return;
+        const icon = (await x.clone().json()).icon;
+        await cache.put(file, x);
+        if (icon) await cache.add(new URL(icon, scope).href).catch(() => {});
+      }));
+    }
+  } catch (e) {}
+  await Promise.all(['manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png']
+    .map((f) => cache.add(new URL(f, scope).href).catch(() => {})));
   try { // the 3D site map
     const u = new URL('map.html', scope).href;
     const r = await fetch(u, { cache: 'reload' });
@@ -45,13 +66,12 @@ self.addEventListener('activate', (event) => {
     const cache = await caches.open(CACHE);
     const keys = await caches.keys();
     for (const k of keys) {
-      if (k === CACHE) continue;
-      // Carry over cross-origin assets (Tailwind, fonts) from the old cache so styling never vanishes
-      // between versions; the page itself is always re-fetched fresh.
+      if (k === CACHE || !isMine(k)) continue;
+      // Carry over anything the new cache could not fetch, so a patchy signal during an update
+      // never leaves the app without its styling or set times.
       try {
         const old = await caches.open(k);
         for (const req of await old.keys()) {
-          if (new URL(req.url).origin === self.location.origin) continue;
           if (await cache.match(req)) continue;
           const resp = await old.match(req);
           if (resp) await cache.put(req, resp);
@@ -73,7 +93,10 @@ self.addEventListener('fetch', (event) => {
 
   // Page loads: NETWORK-FIRST (with a short timeout) so an update shows on the first refresh.
   // No signal / slow signal -> fall back to the cached copy, so it still works offline.
-  if (req.mode === 'navigate') {
+  // Set-times files are treated the same way, so a new timetable shows on the first open.
+  const url = new URL(req.url);
+  const isData = url.origin === self.location.origin && url.pathname.endsWith('.json');
+  if (req.mode === 'navigate' || isData) {
     event.respondWith(
       caches.open(CACHE).then((cache) => {
         const network = fetch(req, { cache: 'no-cache' }).then((resp) => {
@@ -84,7 +107,7 @@ self.addEventListener('fetch', (event) => {
         return Promise.race([network.catch(() => null), timeout]).then((resp) =>
           resp ||
           cache.match(req, { ignoreSearch: true })
-            .then((c) => c || cache.match(self.registration.scope))
+            .then((c) => c || (isData ? null : cache.match(self.registration.scope)))
             .then((c) => c || network)
         );
       })

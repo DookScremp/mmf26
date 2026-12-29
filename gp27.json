@@ -1,0 +1,55 @@
+{
+  "id": "gp27",
+  "name": "Golden Plains XIX",
+  "fullName": "Golden Plains Nineteen",
+  "utcOffset": "+11:00",
+  "gatesOpen": "2027-03-06T08:00",
+  "savedAs": "dookscremp_gp27_v1",
+  "shareCode": "golden-plains-2027",
+  "allSubtitle": "Golden Plains Nineteen at the Meredith Supernatural Amphitheatre",
+  "musicStarts": "2027-03-06T13:10",
+  "icon": "icon-gp27.svg",
+  "theme": {"ink": "#151670", "ink2": "#24268A", "header": "#1D1F86", "header2": "#7A35B8", "bg": "#F2EDFF", "panel": "#E7DBFF", "card": "#FFFDFF", "border": "#D2BCF4", "accent": "#FFB800", "muted": "#4F4689", "text": "#2C2868", "onDark": "#EBC4FF", "neutral": "#5B4BB0", "glow": "#D36CF5", "glow2": "#5AD1FF"},
+  "days": [
+    {"id":"sat","date":"2027-03-06","subtitle":""},
+    {"id":"sun","date":"2027-03-07","subtitle":""},
+    {"id":"mon","date":"2027-03-08","subtitle":""}
+  ],
+  "keyTimes": [
+    {"label":"Gates Open","text":"Saturday 6 March at 8:00 AM."},
+    {"label":"Music","text":"Saturday 1:10 PM to 5:00 AM Sunday, then Sunday 10:00 AM to 7:00 AM Monday."},
+    {"label":"Camping","text":"Two nights camping and parking are included in your ticket. There is no camping on Monday night."},
+    {"label":"Gates Close","text":"Monday 8 March at 1:00 PM. Everyone must be out by then."},
+    {"label":"Public Holiday","text":"Monday is a public holiday in Victoria and some other states."}
+  ],
+  "lineup": [
+    {"name":"Geese","genre":"Art rock / indie rock / post-punk","note":"Rowdy, theatrical, chaotic groove."},
+    {"name":"Underworld","genre":"Electronic / progressive house / techno","note":"Euphoric, hypnotic late-night rave anthems."},
+    {"name":"Angine de Poitrine","genre":"Experimental math rock / progressive psych rock","note":"Surreal, intricate, wonderfully unhinged."},
+    {"name":"Miss Kaninna","genre":"Hip-hop / soul / R&B","note":"Fierce, defiant, high-voltage power."},
+    {"name":"Peter Garrett & The Alter Egos","genre":"Aussie pub rock / political rock","note":"Urgent, anthemic classic rock catharsis."},
+    {"name":"Tinariwen","genre":"Desert blues / Tuareg rock","note":"Hypnotic, sun-baked Saharan groove."},
+    {"name":"Haute & Freddy","genre":"Alternative pop / synth-pop / new wave","note":"Campy, glossy, theatrical party pop."},
+    {"name":"Westside Cowboy","genre":"Indie rock / alt-country / Americana","note":"Warm, ragged harmony-led sing-alongs."},
+    {"name":"Maria Arnal","genre":"Avant-pop / electronic / contemporary folk","note":"Ethereal, futuristic, spellbinding."},
+    {"name":"Peach","genre":"House / techno / UK club / breaks","note":"Silky, mischievous, fast-paced dancefloor energy."},
+    {"name":"Dove Ellis","genre":"Indie folk","note":"Tender, hushed afternoon intimacy."},
+    {"name":"daine","genre":"Hyperpop / alt-pop / emo-electronic","note":"Glossy, angst-ridden late-night club pop."},
+    {"name":"iKeda","genre":"Sound-system pop / club / bass","note":"Bratty, bouncy, bass-heavy fun."},
+    {"name":"Orcutt Shelley Miller","genre":"Avant-rock / experimental noise rock","note":"Raw, blistering guitar chaos."},
+    {"name":"Swapmeet","genre":"Indie rock / lo-fi folk rock","note":"Earthy, dreamy sunset warmth."},
+    {"name":"Maurice Fulton","genre":"House / disco / funk / leftfield electronic","note":"Freakish, rubbery, pure dancefloor joy."},
+    {"name":"Station Model Violence","genre":"Punk / post-punk","note":"Visceral, loud, relentless pit energy."},
+    {"name":"Salimata","genre":"House / soulful electronic","note":"Warm, fluid, groove-led house."},
+    {"name":"Intermood","genre":"Nu-disco / psych-jazz / live dance","note":"Breezy, sun-drenched live dance grooves."},
+    {"name":"Shock Corridor","genre":"Experimental / psych / art rock","note":"Unpredictable, tense, explosive."},
+    {"name":"Immy Owusu","genre":"Afrodelik (Ghanaian Highlife / psych rock / surf rock)","note":"Joyous, fuzzy sunshine grooves."},
+    {"name":"Rydeen & SOVBLKPSSY","genre":"Footwork / Baltimore club / Jersey club / grime","note":"Sweaty, fast, mutant club chaos."},
+    {"name":"Tongue Dissolver","genre":"Electronic / leftfield dance / beats","note":"Oddball, hypnotic, warped beats."},
+    {"name":"Nono Gigsta","genre":"Eclectic / leftfield club / bass / genre-bending DJ","note":"Adventurous, surprising, seamless curveballs."},
+    {"name":"Storytelling With Uncle Barry","genre":"Spoken word / First Nations storytelling","note":"Grounding, warm, deeply resonant.","type":"break"},
+    {"name":"Silence Is Golden","type":"break"}
+  ],
+  "sets": [
+  ]
+}

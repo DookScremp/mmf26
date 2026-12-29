@@ -1,0 +1,15 @@
+{
+  "default": "gp27",
+  "festivals": [
+    {
+      "id": "mmf26",
+      "name": "Meredith 34",
+      "file": "mmf26.json"
+    },
+    {
+      "id": "gp27",
+      "name": "Golden Plains XIX",
+      "file": "gp27.json"
+    }
+  ]
+}
