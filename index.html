@@ -4951,19 +4951,9 @@ var qrcode = function() {
 
           if (activeFilters.has('all')) return true;
 
-          var tier = state.tiers[item.id] || item.tier;
-          var isTicked = !!state.ticked[item.id];
-          var tierFilters = ['veryhigh', 'high', 'modhigh', 'neutral', 'low', 'break'].filter(function (f) {
-            return activeFilters.has(f);
-          });
-
-          if (activeFilters.has('ticked') && tierFilters.length > 0) {
-            return isTicked && tierFilters.indexOf(tier) !== -1;
-          }
-          if (activeFilters.has('ticked')) {
-            return isTicked;
-          }
-          return tierFilters.indexOf(tier) !== -1;
+          // several chips = OR: show anything that matches at least one of them (the search box still narrows the result)
+          if (activeFilters.has('ticked') && state.ticked[item.id]) return true;
+          return activeFilters.has(state.tiers[item.id] || item.tier);
         }
 
         /* --------------------------------------------------------------------
