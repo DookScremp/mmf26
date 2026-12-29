@@ -31,7 +31,7 @@ Add one line per set inside `"sets"`, **in running order**, with a comma between
 - `start` and `end` are 24-hour times.
 - Traditions and breaks: add `"type":"break"`.
 - Your pick: add `"pick"` as `veryhigh` (The Boot, one only), `high`, `modhigh`, `neutral` or `low`.
-- Lasers when the card is tapped: add `"effect":"lasers"`. Eyelids and stars: `"effect":"blink"`.
+- Lasers when the card is tapped: add `"effect":"lasers"`. Eyelids and a warm glow: `"effect":"blink"`.
 - Also fill in `gatesOpen` (like `2027-03-06T08:00`) for the countdown, and `keyTimes`.
 
 ## A new festival
