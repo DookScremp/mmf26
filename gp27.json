@@ -47,6 +47,9 @@
     {"name":"Rydeen & SOVBLKPSSY","genre":"Footwork / Baltimore club / Jersey club / grime","note":"Sweaty, fast, mutant club chaos."},
     {"name":"Tongue Dissolver","genre":"Electronic / leftfield dance / beats","note":"Oddball, hypnotic, warped beats."},
     {"name":"Nono Gigsta","genre":"Eclectic / leftfield club / bass / genre-bending DJ","note":"Adventurous, surprising, seamless curveballs."},
+    {"name":"Smoking Ceremony","genre":"Traditional ceremony","note":"A moment to gather and arrive on Country.","type":"break"},
+    {"name":"Welcome To Country","genre":"First Nations welcome","note":"Listen, pay respect, settle in.","type":"break"},
+    {"name":"Nolesy’s Long Blink","genre":"Opening tradition","note":"Co-founder Chris Nolan's long blink opens the festival. Cheer loud.","type":"break"},
     {"name":"Storytelling With Uncle Barry","genre":"Spoken word / First Nations storytelling","note":"Grounding, warm, deeply resonant.","type":"break"},
     {"name":"Silence Is Golden","type":"break"}
   ],
