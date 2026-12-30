@@ -2340,6 +2340,12 @@
           openConfirmModal('blank');
         },
         'close-confirm-modal': closeConfirmModal,
+        'lock-festival': function () {
+          try {
+            localStorage.removeItem(UNLOCKED_KEY + FEST.raw.id);
+          } catch (err) {}
+          window.location.href = '../';
+        },
         'close-password': function () {
           show('passwordModal', false);
         },
@@ -2719,6 +2725,10 @@
           if (isLocked(link)) return askPassword(link);
           openLink(link);
         });
+        // the Lock button, on a password festival's own page, once this phone has been let in
+        try {
+          show('lockWrap', !!localStorage.getItem(UNLOCKED_KEY + FEST.raw.id));
+        } catch (err) {}
         function openLink(link) {
           if (link.choose) remember(CHOICE_KEY, link.choose);
           window.location.href = link.open;
