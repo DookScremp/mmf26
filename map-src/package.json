@@ -1,0 +1,6 @@
+{
+  "name": "sup-planner-map",
+  "private": true,
+  "scripts": { "build": "node build.js" },
+  "devDependencies": { "esbuild": "^0.28.2", "three": "^0.169.0" }
+}

@@ -1,11 +1,17 @@
-# Sup' Planner: adding a festival
+# Sup' Planner
 
 ## Files
 | File | What it is | When you change it |
 |---|---|---|
 | `festivals.json` | The list in the festival drop-down | Adding a festival |
 | `mmf26.json`, `gp27.json` | One per festival: days, key times, sets | Set times drop or change |
-| `index.html`, `map.html`, `sw.js`, `licences.txt` | The app | Only when the app itself changes |
+| `index.html` | The page: screens and dialogs | Changing wording or layout |
+| `styles.css` | How it looks (the generated Tailwind block is at the bottom) | Changing styling |
+| `app.js` | How it works | Changing behaviour |
+| `qrcode.js` | QR code library (third party) | Never |
+| `sw.js` | Offline use and updating | Rarely |
+| `map.html` | The site map, built from `map-src/` | Map changes (see `map-src/README.md`) |
+| `licences.txt`, `manifest.webmanifest`, icons | Credits and home-screen install | Rarely |
 
 ## Before set times: the lineup
 `"lineup"` lists the acts so people can heart them. It shows while `"sets"` is empty.
@@ -47,7 +53,13 @@ The home-screen icon (`icon-*.png`, `apple-touch-icon.png`, `manifest.webmanifes
 ## Updates
 The app opens from its saved copy, then checks for newer files. If it finds any, it refreshes itself,
 or shows "Update ready" if you are already using it.
-Layout styles are built into `index.html`, so new Tailwind class names added by hand will not work until they are rebuilt.
+`index.html`, `styles.css`, `app.js` and `qrcode.js` are swapped together, so upload related changes in one commit.
+You don't need to touch `sw.js` for an ordinary change. Raise the number in its `CACHE` name only to make every
+phone download everything again.
+
+## Styling
+`styles.css` ends with a generated block of Tailwind classes. A Tailwind class that isn't already there does
+nothing, so write a normal CSS rule above that block instead.
 
 ## Check it
 Open the app after uploading. If a file has a mistake, the app names the file and the problem.
