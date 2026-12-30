@@ -616,6 +616,7 @@
     frame.addEventListener('load', function () {
       if (frame.getAttribute('src')) {
         hint.textContent = 'Tap to explore';
+        document.getElementById('mapStatus').textContent = 'Tap to explore in 2D or 3D.';
         document.getElementById('map3dBox').classList.remove('loading');
       }
       sendMapMode();
