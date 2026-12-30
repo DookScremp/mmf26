@@ -10,15 +10,16 @@
 
 // Named after this folder, so two copies on one account never delete each other's offline files.
 const SCOPE = self.registration.scope;
-const CACHE = 'sup-planner-v62:' + SCOPE;
+const CACHE = 'sup-planner-v63:' + SCOPE;
 const NEXT = 'sup-planner-next:' + SCOPE; // a downloaded update, waiting for the next open
 const isMine = (k) =>
   k.endsWith(':' + SCOPE) || (k.startsWith('dookscremp-mmf26-') && SCOPE.endsWith('/mmf26/'));
 
 const url = (file) => new URL(file, SCOPE).href;
-// A folder with its own copy of the page can reuse this file: it says where the shared files are, and if there's no map.
+// A folder with its own copy of the page can reuse this file: it says where the shared files are, which extra files
+// it has (SUP_FILES), and if there's no map.
 const SHARED = self.SUP_SHARED || '';
-const SHELL = ['', SHARED + 'styles.css', SHARED + 'app.js', SHARED + 'qrcode.js'].map(url);
+const SHELL = ['', SHARED + 'styles.css', SHARED + 'app.js', SHARED + 'qrcode.js', ...(self.SUP_FILES || [])].map(url);
 const COMPLETE = url('update-complete'); // marker: every SHELL file made it into NEXT
 const MAP = self.SUP_NO_MAP ? '' : url('map.html');
 // Saved in the background: EXTRAS, fonts, the map, then EXTRAS_LAST. The 512px icons are left out: only installing needs them, with signal.
