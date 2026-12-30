@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+    <style>
+      html,
+      body {
+        touch-action: pan-x pan-y;
+      }
+    </style>
+    <script>
+      /* no page zoom: iOS Safari ignores user-scalable=no */ ['gesturestart', 'gesturechange'].forEach(function (t) {
+        document.addEventListener(
+          t,
+          function (e) {
+            e.preventDefault();
+          },
+          { passive: false },
+        );
+      });
+    </script>
+    <meta name="theme-color" content="#2b302b" />
+    <title>Meredith 34 • 3D Site Map</title>
+    <style>
+      :root{--mint:#c8f4da;--ink:#0f2a33}
+      *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+      html,body{margin:0;height:100%;overflow:hidden;background:#2b302b;font-family:Inter,system-ui,-apple-system,sans-serif;color:#fff;overscroll-behavior:none}
+      #gl,#labels{position:fixed;inset:0;overflow:hidden} #gl{touch-action:none} #gl canvas{display:block}
+      #labels{pointer-events:none}
+      #labels button{touch-action:none}
+      #labels button{position:absolute;left:0;top:0;pointer-events:auto;border:0;cursor:pointer;visibility:hidden;font-family:inherit;padding:0}
+      .card{background:#fbf5df;color:#1d1a14;border:1px solid #cbbf9a!important;border-radius:4px;padding:4px 7px!important;font-size:9.5px;font-weight:900;letter-spacing:.03em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+      .card{display:flex;align-items:center;gap:4px}
+      .card svg{width:20px;height:20px;flex:none}
+      .card.main svg{width:28px;height:28px}
+      #list button{display:flex!important;align-items:center;gap:10px}
+      #list svg{width:24px;height:24px;flex:none;background:#fbf5df;border-radius:6px;padding:2px}
+      .card.main{font-size:12px;padding:6px 11px!important}
+      #labels>span{position:absolute;left:0;top:0;visibility:hidden;white-space:pre;text-align:center;line-height:1.15;font-weight:900;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 2px #000}
+      #labels.far .card:not(.main) svg+span{display:none}
+      .area{font-size:10px}.area.big{font-size:13px;color:#ffc2a3}
+      .road{font-size:9px;letter-spacing:.04em;color:#fff3cf}
+      .pin{width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;margin-top:-4px}
+      .pin svg{width:16px;height:16px}
+      .group{background:none}
+      .group i{width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+      .group i svg{width:18px;height:18px}
+      .group ul{display:none;list-style:none;margin:0;padding:5px 8px;background:#fbf5df;color:#1d1a14;border:1px solid #cbbf9a;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.45);text-align:left}
+      .group li{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:900;white-space:nowrap;line-height:1.2;padding:1.5px 0}
+      .group li svg{width:15px;height:15px;flex:none}
+      #labels.near .group i{display:none} #labels.near .group ul{display:block}
+      .pin b{position:absolute;left:50%;top:0;margin:-2px 0 0 0;translate:-50% 0;visibility:hidden;white-space:nowrap;pointer-events:none;font-size:9.5px;font-weight:900;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 2px #000}
+      .pin::after{content:'';position:absolute;bottom:-4px;left:50%;margin-left:-4px;border:4px solid transparent;border-bottom:0;border-top:5px solid #fff}
+      #me{position:absolute;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#009bff;border:3px solid #fff;display:none;box-shadow:0 0 0 9px rgba(0,155,255,.3),0 2px 8px #000}
+      .top{position:fixed;z-index:5;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);display:flex;gap:8px}
+      .search{flex:1;height:52px;border-radius:26px;background:var(--mint);display:flex;align-items:center;gap:10px;padding:0 8px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+      .logo{width:38px;height:38px;border-radius:50%;background:#009bff;display:flex;align-items:center;justify-content:center;font-size:19px}
+      .search input{flex:1;min-width:0;border:0;background:none;font-size:16px;color:var(--ink);outline:none}
+      .fab{width:52px;height:52px;border-radius:50%;border:0;background:var(--mint);color:var(--ink);font-weight:900;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+      #compass{position:fixed;z-index:5;left:12px;top:calc(env(safe-area-inset-top) + 72px);width:44px;height:44px;border-radius:50%;border:0;padding:0;background:var(--mint)}
+      #compass svg{width:100%;height:100%}
+      .rail{position:fixed;z-index:5;right:0;bottom:calc(env(safe-area-inset-bottom) + 40px);background:var(--mint);border-radius:12px 0 0 12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+      .rail button{width:64px;padding:9px 0;border:0;background:none;color:var(--ink);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;font-family:inherit}
+      .rail button span{font-size:21px;line-height:1} .rail button.on{background:#009bff;color:#fff}
+      #elevStatus{position:fixed;z-index:4;left:10px;right:84px;bottom:calc(env(safe-area-inset-bottom) + 8px);font-size:10px;color:rgba(255,255,255,.7);pointer-events:none;text-shadow:0 1px 3px #000}
+      #banner{position:fixed;z-index:8;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 122px);max-width:70vw;background:#f4a623;color:#231a16;font-weight:800;font-size:12px;padding:7px 12px;border-radius:14px;display:none;text-align:center}
+      .sheet{position:fixed;z-index:10;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);max-height:60vh;overflow:auto;background:#12241f;border-radius:20px;padding:14px;display:none;box-shadow:0 8px 30px #000a}
+      .sheet.open{display:block}
+      .sheet button{border:0;border-radius:12px;padding:10px 13px;font-weight:800;font-size:13px;background:var(--mint);color:var(--ink);font-family:inherit}
+      #list button{display:block;width:100%;text-align:left;margin:6px 0;background:rgba(255,255,255,.08);color:#fff}
+      .row{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:12.5px}
+      .row label{width:74px;font-weight:800;color:var(--mint)} .row input{flex:1;min-width:0;accent-color:#f4a623} .row span{width:66px;text-align:right}
+      .note{font-size:11.5px;color:#b8cfc6;line-height:1.45}
+      #btnCal{display:none!important}
+      #elevStatus a{color:inherit;text-decoration:underline;pointer-events:auto}
+      body.preview .top,body.preview #compass,body.preview .rail,body.preview .sheet,body.preview #elevStatus{display:none!important}
+      body.full .top{right:96px}
+      .top>*{min-width:0}.top input{min-width:0;width:100%}.top button{flex-shrink:0}
+      #views{position:fixed;z-index:6;right:12px;top:calc(env(safe-area-inset-top) + 72px);display:flex;gap:2px;padding:3px;border-radius:23px;background:var(--mint);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+      #views button{border:0;border-radius:20px;background:none;color:var(--ink);font:800 13px/1 inherit;font-family:inherit;min-width:46px;height:38px;padding:0 13px;cursor:pointer}
+      #views button.on{background:#009bff;color:#fff}
+      body.preview #views,body.preview
+    </style>
+  </head>
+  <body>
+    <div id="gl"></div>
+    <div id="labels"></div>
+    <div class="top">
+      <div class="search">
+        <div class="logo">🪩</div>
+        <input id="q" placeholder="Search here" autocomplete="off" />
+      </div>
+    </div>
+    <div id="views" role="group" aria-label="Map type"><button data-view="2d">2D</button><button data-view="3d">3D</button></div>
+    <button id="compass" aria-label="Turn map back to start">
+      <svg viewBox="0 0 44 44" id="compassSvg">
+        <polygon points="22,6 28,22 16,22" fill="#e5493a" />
+        <polygon points="22,38 28,22 16,22" fill="#0f2a33" />
+      </svg>
+    </button>
+    <div id="banner"></div>
+    <div class="rail">
+      <button id="btnMe"><span>◎</span>me</button><button id="btnHome"><span>⌂</span>event</button
+      ><button id="btnCal"><span>🧭</span>align</button>
+    </div>
+    <div id="elevStatus"></div>
+    <div class="sheet" id="sheetExplore">
+      <div id="list"></div>
+      <button data-close>Close</button>
+    </div>
+    <div class="sheet" id="sheetCal">
+      <div class="row">
+        <label>Scale</label><input type="range" id="rScale" min="0.3" max="1.5" step="0.005" /><span id="vScale"></span>
+      </div>
+      <div class="row">
+        <label>Bearing</label><input type="range" id="rRot" min="0" max="360" step="0.5" /><span id="vRot"></span>
+      </div>
+      <div class="row">
+        <label>Hill height</label><input type="range" id="rHill" min="1" max="6" step="0.5" /><span id="vHill"></span>
+      </div>
+      <div class="row"><button id="btnPick">📍 I'm standing here…</button><button id="btnReset">Reset</button></div>
+      <p class="note">
+        Stand at a spot you can recognise, tap "I'm standing here", then tap that spot. Check a second place and adjust Scale and
+        Bearing if needed.
+      </p>
+      <p class="note" id="gpsStatus">GPS: not started</p>
+      <button data-close>Done</button>
+    </div>
+    <script>
+      /*__JS__*/
+    </script>
+  </body>
+</html>
