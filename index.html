@@ -133,7 +133,14 @@
       onload="this.media = 'all'"
     />
     <!-- GoatCounter (privacy-friendly, cookieless visit counter) -->
-    <script data-goatcounter="https://mmfpocketplanner26.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <!-- a fixed version: the browser refuses the file if it ever differs from this fingerprint -->
+    <script
+      data-goatcounter="https://mmfpocketplanner26.goatcounter.com/count"
+      async
+      src="https://gc.zgo.at/count.v5.js"
+      crossorigin="anonymous"
+      integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"
+    ></script>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>

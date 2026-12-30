@@ -766,7 +766,8 @@
           var ov = src[item.id];
           if (!ov || typeof ov !== 'object') return;
           var entry = {};
-          if (typeof ov.tier === 'string' && TIER_LABELS[ov.tier]) entry.tier = ov.tier;
+          if (typeof ov.tier === 'string' && Object.prototype.hasOwnProperty.call(TIER_LABELS, ov.tier))
+            entry.tier = ov.tier;
           if (typeof ov.note === 'string') entry.note = ov.note;
           if (entry.tier !== undefined || entry.note !== undefined) clean[item.id] = entry;
         });
