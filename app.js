@@ -649,7 +649,7 @@
   }
 
   /* ================= the planner ================= */
-  function startApp(FEST, FESTIVALS) {
+  function startApp(FEST, FESTIVALS, LINKS) {
     try {
       /* ---------- settings for the chosen festival ---------- */
       var STORAGE_KEY = FEST.raw.savedAs || 'dookscremp_' + FEST.raw.id + '_v1';
@@ -2701,9 +2701,19 @@
             escapeHtml(x.name) +
             '</option>'
           );
-        }).join('');
+        })
+          .concat(
+            LINKS.map(function (x, i) {
+              return '<option value="link:' + i + '">' + escapeHtml(x.name) + '</option>';
+            })
+          )
+          .join('');
         sel.addEventListener('change', function () {
-          chooseFestival(sel.value);
+          var link = LINKS[sel.value.replace(/^link:/, '')];
+          if (!link || sel.value.indexOf('link:') !== 0) return chooseFestival(sel.value);
+          sel.value = FEST.raw.id; // so the menu is right if they come back with the back button
+          if (link.choose) remember(CHOICE_KEY, link.choose);
+          window.location.href = link.open;
         });
         el('festDates').textContent = (ONE_DAY ? FEST.days[0].short : FEST.range) + ' • ' + (FEST.raw.place || "The Sup'");
         // assembled here so the address is not sitting in the page source for spam bots
@@ -2826,10 +2836,35 @@
     e.preventDefault();
     earlyInstallEvent = e;
   });
-  function chooseFestival(id) {
+  function remember(key, value) {
     try {
-      localStorage.setItem(CHOICE_KEY, id);
+      localStorage.setItem(key, value);
     } catch (err) {}
+  }
+  // Festivals that live in another folder ("links" in festivals.json). "until" is when one disappears;
+  // "onlyIfOpened" keeps it out of the menu until its own link has been opened on this phone.
+  var OPENED_KEY = 'dookscremp_opened_';
+  function isOver(x) {
+    return !!x.until && Date.now() >= Date.parse(x.until);
+  }
+  function linksToShow(index) {
+    return (index.links || []).filter(function (x) {
+      var opened = null;
+      try {
+        opened = localStorage.getItem(OPENED_KEY + x.id);
+      } catch (err) {}
+      return !isOver(x) && (!x.onlyIfOpened || !!opened);
+    });
+  }
+  function showOver(name) {
+    document.documentElement.classList.remove('booting');
+    document.title = name;
+    document.body.innerHTML =
+      '<div class="over-page"><h1></h1><p>This page is no longer available.</p><a href="../">Open Sup\' Planner</a></div>';
+    document.querySelector('.over-page h1').textContent = name + ' has finished';
+  }
+  function chooseFestival(id) {
+    remember(CHOICE_KEY, id);
     window.location.href = window.location.pathname; // drops any ?f= so the new choice applies
   }
   function getJson(file) {
@@ -2866,6 +2901,13 @@
   getJson('festivals.json')
     .then(function (index) {
       LIST = index.festivals;
+      if (isOver(index)) return showOver(LIST[0].name);
+      if (index.until) {
+        remember(OPENED_KEY + LIST[0].id, '1');
+        setInterval(function () {
+          if (isOver(index)) window.location.reload(); // still open when time runs out
+        }, 60000);
+      }
       var wanted = new URLSearchParams(window.location.search).get('f');
       if (!wanted) {
         try {
@@ -2888,7 +2930,7 @@
         } catch (err) {
           throw new Error(pick.file + ': ' + err.message);
         }
-        startApp(fest, LIST);
+        startApp(fest, LIST, linksToShow(index));
         document.documentElement.classList.remove('booting');
       });
     })
