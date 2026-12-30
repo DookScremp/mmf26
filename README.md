@@ -53,8 +53,11 @@ The home-screen icon (`icon-*.png`, `apple-touch-icon.png`, `manifest.webmanifes
 The app opens from its saved copy, then checks for newer files. If it finds any, it refreshes itself,
 or shows "Update ready" if you are already using it.
 `index.html`, `styles.css`, `app.js` and `qrcode.js` are swapped together, so upload related changes in one commit.
-You don't need to touch `sw.js` for an ordinary change. Raise the number in its `CACHE` name only to make every
-phone download everything again.
+Raise the number in the `CACHE` name in `sw.js` with every release. The footer shows it, so you can tell which version a phone has.
+Each phone then checks every file but only downloads the ones that changed.
+
+On a first visit the app and set times are saved first, then it works offline. Fonts and the map follow in the background,
+and carry on where they stopped if the signal drops.
 
 ## Styling
 `styles.css` ends with a generated block of Tailwind classes. A Tailwind class that isn't already there does

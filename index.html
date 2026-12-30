@@ -590,12 +590,12 @@
               <h2 class="font-editorial text-lg sm:text-xl font-black text-[var(--ink-espresso)] mt-1">
                 Meredith Supernatural Amphitheatre Map
               </h2>
-              <p class="text-xs text-[var(--ink-muted)]">Tap to explore in 2D or 3D.</p>
+              <p id="mapStatus" class="text-xs text-[var(--ink-muted)]">Loading map…</p>
             </div>
           </div>
 
           <div id="map3dSlot">
-            <div id="map3dBox">
+            <div id="map3dBox" class="loading">
               <iframe
                 id="map3dFrame"
                 title="3D map of the Meredith Supernatural Amphitheatre"
@@ -603,7 +603,7 @@
                 data-src="map.html"
               ></iframe>
               <button type="button" id="map3dOpen" data-action="open-map-fullscreen" aria-label="Open the 3D map full screen">
-                <span>Tap to explore</span>
+                <span>Loading map…</span>
               </button>
               <button type="button" id="map3dDone" data-action="close-map-fullscreen">Done</button>
             </div>
@@ -736,7 +736,7 @@
         <p>
           <a id="licencesLink" href="licences.txt" target="_blank" rel="noopener noreferrer" style="text-decoration: underline"
             >Credits &amp; licences</a
-          >
+          ><span id="appVersion"></span>
         </p>
         <p class="pt-1">
           <button

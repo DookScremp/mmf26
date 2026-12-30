@@ -1381,6 +1381,15 @@ article[data-effect="blink"] {
 #map3dBox.full #map3dDone {
   display: block;
 }
+/* "Loading map…" sits in the middle, full screen too, until the map is ready */
+#map3dBox.loading #map3dOpen {
+  align-items: center;
+  padding-bottom: 0;
+}
+#map3dBox.full.loading #map3dOpen {
+  display: flex;
+  pointer-events: none;
+}
 
 /* ============================================================================
    GENERATED: Tailwind 3.4 utility classes used by index.html and app.js.

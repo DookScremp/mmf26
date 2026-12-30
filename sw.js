@@ -4,11 +4,13 @@
    - The app's own four files (SHELL) are only ever swapped as a complete set, so a new page is never paired
      with old code. A new set waits in its own cache until the next time the app is opened.
    - Set times (.json), the map and the licences are each refreshed on their own.
-   Bump the number in CACHE to make every phone download everything again. */
+   - First visit on weak signal: the app and set times are saved first, and the app then works offline. Fonts, the
+     map and icons (EXTRAS) follow one at a time in the background, and carry on where they stopped next time.
+   Bump the number in CACHE with every release: phones re-check every file, and the footer shows the number. */
 
 // Named after this folder, so two copies on one account never delete each other's offline files.
 const SCOPE = self.registration.scope;
-const CACHE = 'sup-planner-v56:' + SCOPE;
+const CACHE = 'sup-planner-v57:' + SCOPE;
 const NEXT = 'sup-planner-next:' + SCOPE; // a downloaded update, waiting for the next open
 const isMine = (k) =>
   k.endsWith(':' + SCOPE) || (k.startsWith('dookscremp-mmf26-') && SCOPE.endsWith('/mmf26/'));
@@ -16,21 +18,16 @@ const isMine = (k) =>
 const url = (file) => new URL(file, SCOPE).href;
 const SHELL = ['', 'styles.css', 'app.js', 'qrcode.js'].map(url);
 const COMPLETE = url('update-complete'); // marker: every SHELL file made it into NEXT
-const EXTRAS = [
-  'manifest.webmanifest',
-  'icon.svg',
-  'icon-192.png',
-  'icon-512.png',
-  'icon-maskable-512.png',
-  'apple-touch-icon.png',
-  'licences.txt',
-  'map.html'
-];
+const MAP = url('map.html');
+// Saved in the background, in this order. The 512px icons are left out: only installing needs them, with signal.
+const EXTRAS = ['manifest.webmanifest', 'icon.svg', 'licences.txt'].map(url);
+const EXTRAS_LAST = [MAP, url('icon-192.png'), url('apple-touch-icon.png')];
+const SAVED_LIST = url('saved-list'); // which of these files this version has already downloaded
 const FONT_CSS_URL =
   'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Inter:wght@400;500;600;700;800;900&display=swap';
 
-// cache: 'reload' skips the browser's HTTP cache, so what gets stored is genuinely the latest
-const latest = (address) => fetch(address, { cache: 'reload' });
+// cache: 'no-cache' always checks with the site, but doesn't download a file again if the copy we have is current
+const latest = (address) => fetch(address, { cache: 'no-cache' });
 
 async function tellPages() {
   const pages = await self.clients.matchAll({ type: 'window' });
@@ -39,51 +36,80 @@ async function tellPages() {
 
 /* ---------- first download ---------- */
 
-// Nice to have: a patchy signal here must not stop the app installing.
-async function saveExtras(cache) {
-  const save = (address) =>
-    latest(address)
-      .then((r) => (r.ok ? cache.put(address, r) : null))
-      .catch(() => {});
+const downloads = new Map(); // address -> promise, while a file is being saved
 
+// Returns save(address): downloads a file once per version. A patchy signal is fine, it is tried again later.
+async function saver(cache) {
+  const list = await cache.match(SAVED_LIST);
+  const done = new Set(list ? await list.json() : []);
+  return (address, get = latest) => {
+    if (done.has(address)) return Promise.resolve();
+    const job = get(address)
+      .then(async (response) => {
+        if (!response.ok) return;
+        await cache.put(address, response);
+        done.add(address);
+        await cache.put(SAVED_LIST, new Response(JSON.stringify([...done])));
+      })
+      .catch(() => {})
+      .then(() => downloads.delete(address));
+    downloads.set(address, job);
+    return job;
+  };
+}
+
+// The festival list, every set-times file it names, and their badges
+async function saveFestivals(cache, save) {
   try {
-    // the festival list, every set-times file it names, and their icons
     const listUrl = url('festivals.json');
-    const response = await latest(listUrl);
-    if (response.ok) {
-      const list = await response.clone().json();
-      await cache.put(listUrl, response);
-      await Promise.all(
-        list.festivals.map(async (festival) => {
-          const fileUrl = url(festival.file);
-          const file = await latest(fileUrl);
-          if (!file.ok) return;
-          const icon = (await file.clone().json()).icon;
-          await cache.put(fileUrl, file);
-          if (icon) await save(url(icon));
-        })
-      );
-    }
-  } catch (e) {}
-
-  await Promise.all(EXTRAS.map((file) => save(url(file))));
-
-  try {
-    // Google Fonts stylesheet and the font files it points at
-    const response = await fetch(FONT_CSS_URL, { mode: 'cors' });
-    if (!response.ok) return;
-    const css = await response.clone().text();
-    await cache.put(FONT_CSS_URL, response);
-    const fonts = Array.from(css.matchAll(/url\((https:[^)]+)\)/g), (m) => m[1]);
+    await save(listUrl);
+    const list = await (await cache.match(listUrl)).json();
     await Promise.all(
-      fonts.map((font) =>
-        fetch(font, { mode: 'cors' })
-          .then((r) => (r.ok ? cache.put(font, r) : null))
-          .catch(() => {})
-      )
+      list.festivals.map(async (festival) => {
+        const fileUrl = url(festival.file);
+        await save(fileUrl);
+        const icon = (await (await cache.match(fileUrl)).json()).icon;
+        if (icon) await save(url(icon));
+      })
     );
   } catch (e) {}
 }
+
+// Google Fonts stylesheet and the font files it points at, minus alphabets the app doesn't use.
+// (latin-ext stays: the act Nū needs it.)
+async function saveFonts(cache, save) {
+  try {
+    const get = (address) => fetch(address, { mode: 'cors' });
+    await save(FONT_CSS_URL, get);
+    const css = await (await cache.match(FONT_CSS_URL)).text();
+    const wanted = css.replace(/\/\* (?!latin)[\w-]+ \*\/[^}]*}/g, '');
+    const fonts = new Set(Array.from(wanted.matchAll(/url\((https:[^)]+)\)/g), (m) => m[1]));
+    for (const font of fonts) await save(font, get);
+  } catch (e) {}
+}
+
+let saving = null;
+function saveExtras() {
+  if (!saving)
+    saving = (async () => {
+      const cache = await caches.open(CACHE);
+      const save = await saver(cache);
+      await saveFestivals(cache, save);
+      for (const address of EXTRAS) await save(address);
+      await saveFonts(cache, save);
+      for (const address of EXTRAS_LAST) await save(address);
+    })()
+      .catch(() => {})
+      .then(() => {
+        saving = null;
+      });
+  return saving;
+}
+
+// The page asks for this once it is up and running, and again when signal returns
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.saveExtras) event.waitUntil(saveExtras());
+});
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -91,9 +117,9 @@ self.addEventListener('install', (event) => {
     (async () => {
       const cache = await caches.open(CACHE);
       // all or nothing: if any of the app's files fails, this install fails and the old version stays
-      await cache.addAll(SHELL.map((address) => new Request(address, { cache: 'reload' })));
+      await cache.addAll(SHELL.map((address) => new Request(address, { cache: 'no-cache' })));
       await caches.delete(NEXT);
-      await saveExtras(cache);
+      await saveFestivals(cache, await saver(cache));
     })()
   );
 });
@@ -108,7 +134,7 @@ self.addEventListener('activate', (event) => {
         try {
           const old = await caches.open(name);
           for (const request of await old.keys()) {
-            if (await cache.match(request)) continue;
+            if (request.url === SAVED_LIST || (await cache.match(request))) continue;
             const response = await old.match(request);
             if (response) await cache.put(request, response);
           }
@@ -168,17 +194,36 @@ const fromShell = (address, request) =>
 function openApp(event) {
   const ready = applyUpdate().catch(() => {});
   event.respondWith(ready.then(() => fromShell(SHELL[0], event.request)));
-  event.waitUntil(ready.then(checkForUpdate).catch(() => {})); // no signal: try again next time
+  event.waitUntil(
+    ready
+      .then(checkForUpdate)
+      .catch(() => {}) // no signal: try again next time
+      .then(saveExtras)
+  );
 }
 
 /* ---------- set times, map and licences: saved copy first, refreshed behind it ---------- */
+
+const mapNotSavedYet = () =>
+  new Response(
+    '<!DOCTYPE html><meta name="viewport" content="width=device-width"><body style="margin:0;height:100vh;display:grid;' +
+      'place-content:center;gap:16px;text-align:center;padding:24px;box-sizing:border-box;background:#2b302b;color:#fff;' +
+      'font:700 15px system-ui">The map hasn\u2019t downloaded yet. It needs signal once, then it works offline.' +
+      '<button onclick="location.reload()" style="justify-self:center;border:0;border-radius:99px;padding:12px 20px;' +
+      'background:#c8f4da;color:#0f2a33;font:inherit">Try again</button>' +
+      '<script>addEventListener("online",function(){location.reload()})</script>',
+    { headers: { 'content-type': 'text/html; charset=utf-8' } }
+  );
 
 function savedFirst(event, key) {
   const request = event.request;
   const opened = caches.open(CACHE);
   const saved = opened.then((cache) => cache.match(key));
   const before = saved.then((r) => (r ? r.clone().text() : null));
-  const fresh = fetch(request.mode === 'navigate' ? request.url : request, { cache: 'no-cache' });
+  // if the background download is already fetching this file, let it finish rather than fetch it twice
+  const fresh = (downloads.get(key) || Promise.resolve()).then(() =>
+    fetch(request.mode === 'navigate' ? request.url : request, { cache: 'no-cache' })
+  );
   event.waitUntil(
     fresh
       .then(async (response) => {
@@ -191,7 +236,16 @@ function savedFirst(event, key) {
       })
       .catch(() => {})
   );
-  event.respondWith(saved.then((r) => r || fresh.then((response) => response.clone())));
+  event.respondWith(
+    saved
+      .then((r) => r || fresh.then((response) => response.clone()))
+      .catch(async (error) => {
+        const late = await (await opened).match(key); // saved in the background while we waited
+        if (late) return late;
+        if (key === MAP) return mapNotSavedYet();
+        throw error;
+      })
+  );
 }
 
 self.addEventListener('fetch', (event) => {
