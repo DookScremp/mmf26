@@ -6,7 +6,7 @@
   var DOUBLE_TAP_MS = 300;
   var RISE = 1, // seconds: the worm is up
     SWALLOWED = 2.5, // the screen is all red and black, and the words land
-    BUTTON = 3500; // ms: the way out appears
+    BUTTON = 3.5; // the way out appears
   var MOUTH = { x: 500, y: 890, rx: 335, ry: 285 }; // in the 1000 x 1900 worm drawing
   var running = false,
     lastTap = 0;
@@ -382,7 +382,7 @@
     return { cracks: cracks, shards: shards };
   }
 
-  // Everything here drifts or swells slowly. Nothing flashes: fast red flashing can cause seizures.
+  // Everything here drifts or swells slowly, with no strobing: fast red flashing can cause seizures.
   function drawRifts(g, W, H, t, rifts) {
     var D = Math.sqrt(W * W + H * H),
       i;
@@ -574,10 +574,10 @@
       // desert dusk closes in behind the worm
       g.globalAlpha = Math.min(0.97, up * 1.4);
       g.fillStyle = stops(g.createLinearGradient(0, 0, 0, H), [
-        [0, '#1b0705'],
-        [0.4, '#8a2f0e'],
-        [0.75, '#e0761f'],
-        [1, '#3a1208']
+        [0, '#22140e'],
+        [0.4, '#7a4a2c'],
+        [0.75, '#cf9150'],
+        [1, '#4a2c1c']
       ]);
       g.fillRect(0, 0, W, H);
       g.globalAlpha = 1;
@@ -586,7 +586,7 @@
         rise = 1 - Math.pow(1 - up, 3) + Math.sin(up * Math.PI) * 0.06,
         grow = 1 + Math.pow(lunge, 3) * ((Math.sqrt(W * W + H * H) * 1.25) / (MOUTH.ry * fit * 0.55) - 1),
         scale = fit * grow,
-        shake = calm ? 0 : 9 * (1 - lunge * 0.5),
+        shake = calm ? 0 : 11 * (1 - lunge * 0.4),
         cx = W / 2 + Math.sin(t * 37) * shake,
         cy = H * 0.6 + (1 - rise) * H * 1.25 + Math.cos(t * 31) * shake;
       g.save();
@@ -641,16 +641,15 @@
           showTitle();
           words.style.display = 'flex';
         }
+        if (t >= BUTTON && !sorry.style.visibility) {
+          sorry.style.visibility = 'visible';
+          sorry.focus({ preventScroll: true });
+        }
         drawRifts(g, W, H, calm ? SWALLOWED : t, rifts);
       }
       frame = requestAnimationFrame(tick);
     }
     frame = requestAnimationFrame(tick);
-
-    setTimeout(function () {
-      sorry.style.visibility = 'visible';
-      sorry.focus({ preventScroll: true });
-    }, BUTTON);
 
     sorry.addEventListener('click', function () {
       if (navigator.vibrate) navigator.vibrate(0);
