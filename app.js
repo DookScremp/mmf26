@@ -91,7 +91,6 @@
         note: s.note || act.note || '',
         effect: s.effect || act.effect || '',
         tier: (s.type || act.type) === 'break' ? 'break' : 'neutral',
-        pick: s.pick || '',
         startIso: iso(d.date, n, s.start),
         endIso: iso(d.date, n + (s.end <= s.start ? 1 : 0), s.end),
         timeText: s.timeText || a.t + (a.ap === b.ap ? '' : ' ' + a.ap) + ' – ' + b.t + ' ' + b.ap + after
@@ -111,7 +110,6 @@
           note: a.note || '',
           effect: a.effect || '',
           tier: a.type === 'break' ? 'break' : 'neutral',
-          pick: a.pick || '',
           startIso: '',
           endIso: '',
           timeText: 'Set time TBA'
@@ -654,18 +652,6 @@
       FEST.days.forEach(function (d) {
         DAY_INFO[d.id] = { title: d.title, subtitle: d.subtitle };
       });
-      var DOOKSCREMP_PICKS = {}; // DookScremp's tags and notes, only applied when asked for
-      var HAS_PICKS = false,
-        BOOT_PICK = null;
-      DEFAULT_SCHEDULE.forEach(function (item) {
-        var entry = { note: item.note };
-        if (item.pick) {
-          entry.tier = item.pick;
-          HAS_PICKS = true;
-        }
-        if (item.pick === 'veryhigh') BOOT_PICK = item;
-        DOOKSCREMP_PICKS[item.id] = entry;
-      });
 
       /* ---------- tier labels and The Boot artwork ---------- */
       var TIER_LABELS = {
@@ -750,7 +736,7 @@
           }
         });
         if (bootIds.length > 1) {
-          var keepId = BOOT_PICK && bootIds.indexOf(BOOT_PICK.id) !== -1 ? BOOT_PICK.id : bootIds[0];
+          var keepId = bootIds[0];
           bootIds.forEach(function (id) {
             if (id !== keepId) {
               state.tiers[id] = 'high';
@@ -761,7 +747,7 @@
 
       // Saved and shared format:
       //   { ticks: [id, ...], custom: { id: { tier?, note? } } }
-      // 'custom' only holds values that differ from the built-in defaults.
+      // Anything 'custom' leaves out gets the default: Maybe / Wildcard and the festival file's note.
       function sanitizeCustom(src) {
         var clean = {};
         if (!src || typeof src !== 'object') return clean;
@@ -776,19 +762,7 @@
         return clean;
       }
 
-      // Picks base = blank defaults overlaid with DookScremp's picks.
-      function buildPicksBaseMaps() {
-        var tiers = buildDefaultTiers();
-        var notes = buildDefaultNotes();
-        var pk = sanitizeCustom(DOOKSCREMP_PICKS);
-        Object.keys(pk).forEach(function (id) {
-          if (pk[id].tier !== undefined) tiers[id] = pk[id].tier;
-          if (pk[id].note !== undefined) notes[id] = pk[id].note;
-        });
-        return { tiers: tiers, notes: notes };
-      }
-
-      function applySharedData(ticks, custom, base) {
+      function applySharedData(ticks, custom) {
         var validIds = {};
         DEFAULT_SCHEDULE.forEach(function (item) {
           validIds[item.id] = true;
@@ -802,15 +776,8 @@
         }
         if (custom !== undefined) {
           var clean = sanitizeCustom(custom);
-          if (base === 'blank') {
-            state.tiers = buildDefaultTiers();
-            state.notes = buildDefaultNotes();
-          } else {
-            // Older codes and saves only list changes from DookScremp's picks
-            var pb = buildPicksBaseMaps();
-            state.tiers = pb.tiers;
-            state.notes = pb.notes;
-          }
+          state.tiers = buildDefaultTiers();
+          state.notes = buildDefaultNotes();
           Object.keys(clean).forEach(function (id) {
             if (clean[id].tier !== undefined) state.tiers[id] = clean[id].tier;
             if (clean[id].note !== undefined) state.notes[id] = clean[id].note;
@@ -882,11 +849,11 @@
             var parsed = JSON.parse(raw);
             if (parsed && typeof parsed === 'object') {
               if (Array.isArray(parsed.ticks) || (parsed.custom && typeof parsed.custom === 'object')) {
-                applySharedData(parsed.ticks, parsed.custom || {}, 'picks');
+                applySharedData(parsed.ticks, parsed.custom || {});
               } else if (parsed.tiers || parsed.notes || parsed.ticked) {
                 // Migrate data previously saved by the old MMF-only format
                 var migrated = legacyToShared(parsed);
-                applySharedData(migrated.ticks, migrated.custom, 'picks');
+                applySharedData(migrated.ticks, migrated.custom);
               }
             }
           }
@@ -2022,7 +1989,7 @@
           return;
         }
 
-        applySharedData(ticks, custom, 'picks');
+        applySharedData(ticks, custom);
         saveState();
         renderAll();
         showToast('Loaded lineup & picks!');
@@ -2044,15 +2011,6 @@
           proceedBtn.textContent = 'Yes, Clear All Tags';
           proceedBtn.className =
             'px-4 py-2.5 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-xs sm:text-sm font-black text-[var(--card-ivory)] shadow-sm';
-        } else {
-          titleEl.textContent = "Apply DookScremp's Picks?";
-          bodyEl.textContent =
-            "This replaces the tag and note on every set with DookScremp's picks " +
-            (BOOT_PICK ? '(including ' + BOOT_PICK.name + ' as The Boot)' : '') +
-            '. Your own tag changes and notes will be overwritten; your hearts stay untouched.';
-          proceedBtn.textContent = 'Yes, Apply Picks';
-          proceedBtn.className =
-            'px-4 py-2.5 rounded-xl bg-[#A8382B] hover:bg-[#8E2E23] text-xs sm:text-sm font-black text-[var(--card-ivory)] shadow-sm';
         }
 
         modal.classList.remove('hidden');
@@ -2077,11 +2035,6 @@
           saveState();
           renderAll();
           showToast('All tags cleared to Maybe / Wildcard (Blank Slate)!');
-        } else if (actionType === 'reset') {
-          applySharedData(undefined, {}, 'picks');
-          saveState();
-          renderAll();
-          showToast("Applied DookScremp's picks!");
         }
       }
 
@@ -2269,9 +2222,6 @@
         },
         'prompt-blank-slate': function () {
           openConfirmModal('blank');
-        },
-        'prompt-reset-defaults': function () {
-          openConfirmModal('reset');
         },
         'close-confirm-modal': closeConfirmModal,
         'execute-confirmed-action': executeConfirmedAction,
@@ -2713,8 +2663,6 @@
               })
               .join('')
           : '<li>Times not released yet.</li>';
-        var picksBtn = document.querySelector('[data-action="prompt-reset-defaults"]');
-        if (picksBtn) picksBtn.classList.toggle('hidden', !HAS_PICKS);
         if (FEST.tba) {
           el('dayTabsBar').style.display = 'none';
           el('custDayButtons').parentNode.style.display = 'none';
