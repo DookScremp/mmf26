@@ -90,6 +90,7 @@
         genre: s.genre || act.genre || '',
         note: s.note || act.note || '',
         effect: s.effect || act.effect || '',
+        link: /^https:\/\//.test(s.link || '') ? s.link : '',
         tier: (s.type || act.type) === 'break' ? 'break' : 'neutral',
         startIso: iso(d.date, n, s.start),
         endIso: iso(d.date, n + (s.end <= s.start ? 1 : 0), s.end),
@@ -118,7 +119,9 @@
     var first = days[0],
       last = days[days.length - 1];
     var range =
-      first.short.split(' ')[1] === last.short.split(' ')[1]
+      first === last
+        ? first.short + ' ' + first.year
+        : first.short.split(' ')[1] === last.short.split(' ')[1]
         ? first.dom + '–' + last.short + ' ' + last.year
         : first.short + ' – ' + last.short + ' ' + last.year;
     return {
@@ -663,6 +666,8 @@
       FEST.days.forEach(function (d) {
         DAY_INFO[d.id] = { title: d.title, subtitle: d.subtitle };
       });
+      var ONE_DAY = FEST.days.length === 1; // no day tabs or "weekend" wording needed
+      if (ONE_DAY) DAY_INFO.all = DAY_INFO[FEST.days[0].id];
 
       /* ---------- tier labels and The Boot artwork ---------- */
       var TIER_LABELS = {
@@ -1740,7 +1745,7 @@
           var isLive = nowMs >= startMs && nowMs < endMs;
           var isPast = nowMs >= endMs;
 
-          if (activeDay === 'all' && item.day !== lastRenderedDay) {
+          if (activeDay === 'all' && !ONE_DAY && item.day !== lastRenderedDay) {
             lastRenderedDay = item.day;
             var sectionInfo = DAY_INFO[item.day];
             if (sectionInfo) {
@@ -1839,6 +1844,15 @@
                 ? '<p class="text-xs text-[var(--ink-body)] mt-1.5 leading-relaxed whitespace-pre-line">' +
                   escapeHtml(note) +
                   '</p>'
+                : '') +
+              (item.link
+                ? '<a class="set-link" href="' +
+                  escapeHtml(item.link) +
+                  '" target="_blank" rel="noopener noreferrer" aria-label="Listen to ' +
+                  escapeHtml(item.name) +
+                  '">▶ ' +
+                  (/^https:\/\/([\w-]+\.)?soundcloud\.com\//.test(item.link) ? 'Listen on SoundCloud' : 'Listen') +
+                  '</a>'
                 : '') +
               '</div>' +
               '<button type="button" data-action="toggle-tick" data-id="' +
@@ -2494,7 +2508,7 @@
         var firstName = FEST.tba ? 'Music starts' : FIRST_SET ? FIRST_SET.name : '';
         var target, phase;
 
-        if (!FIRST_SET || isNaN(GATES_OPEN_MS)) {
+        if (!FIRST_SET || isNaN(smokingMs)) {
           card.classList.add('hidden');
           return;
         }
@@ -2534,10 +2548,12 @@
           if (sub) sub.textContent = when(GATES_OPEN_MS);
           if (badge) badge.textContent = 'Melbourne time (AEDT)';
         } else {
-          if (kicker) kicker.textContent = 'Gates are open! Next up';
+          // with no gates time, this one countdown runs all the way to the first set
+          var noGates = isNaN(GATES_OPEN_MS);
+          if (kicker) kicker.textContent = noGates ? 'Countdown to ' + FEST.name : 'Gates are open! Next up';
           if (title) title.textContent = firstName;
-          if (sub) sub.textContent = when(smokingMs) + " in the Sup'";
-          if (badge) badge.textContent = 'Opens the music';
+          if (sub) sub.textContent = when(smokingMs) + (FEST.raw.place ? ' at ' + FEST.raw.place : " in the Sup'");
+          if (badge) badge.textContent = noGates ? 'Melbourne time (AEDT)' : 'Opens the music';
         }
 
         var diff = Math.max(0, Math.floor((target - now) / 1000));
@@ -2578,7 +2594,8 @@
       function updateSimAvailability() {
         var lastEnd = FIRST_SET ? Date.parse(DEFAULT_SCHEDULE[DEFAULT_SCHEDULE.length - 1].endIso) : NaN;
         var realNow = Date.now();
-        var inside = realNow >= GATES_OPEN_MS && realNow <= lastEnd;
+        var from = isNaN(GATES_OPEN_MS) && FIRST_SET ? Date.parse(FIRST_SET.startIso) : GATES_OPEN_MS;
+        var inside = realNow >= from && realNow <= lastEnd;
         var btn = document.getElementById('toggleSimDrawerBtn');
         var drawer = document.getElementById('simDrawer');
         if (btn) btn.classList.toggle('hidden', inside || !FIRST_SET || FEST.tba);
@@ -2688,7 +2705,7 @@
         sel.addEventListener('change', function () {
           chooseFestival(sel.value);
         });
-        el('festDates').textContent = FEST.range + " • The Sup'";
+        el('festDates').textContent = (ONE_DAY ? FEST.days[0].short : FEST.range) + ' • ' + (FEST.raw.place || "The Sup'");
         // assembled here so the address is not sitting in the page source for spam bots
         el('feedbackLink').href =
           'mailto:' +
@@ -2765,7 +2782,8 @@
               })
               .join('')
           : '<li>Times not released yet.</li>';
-        if (FEST.tba) {
+        if (ONE_DAY) el('simDayButtons').style.display = 'none';
+        if (FEST.tba || ONE_DAY) {
           el('dayTabsBar').style.display = 'none';
           el('custDayButtons').parentNode.style.display = 'none';
         }

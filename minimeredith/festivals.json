@@ -1,0 +1,10 @@
+{
+  "default": "minimeredith",
+  "festivals": [
+    {
+      "id": "minimeredith",
+      "name": "Mini Meredith",
+      "file": "minimeredith.json"
+    }
+  ]
+}

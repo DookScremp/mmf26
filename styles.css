@@ -299,6 +299,19 @@ button {
   text-decoration-color: rgba(35, 26, 22, 0.45);
 }
 
+.set-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  background: var(--ink-espresso);
+  color: var(--card-ivory);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
 .tier-badge {
   display: inline-flex;
   align-items: center;
