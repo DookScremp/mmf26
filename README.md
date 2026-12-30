@@ -57,7 +57,7 @@ Raise the number in the `CACHE` name in `sw.js` with every release. The footer s
 Each phone then checks every file but only downloads the ones that changed.
 
 On a first visit the app and set times are saved first, then it works offline. Fonts and the map follow in the background,
-and carry on where they stopped if the signal drops.
+and carry on where they stopped if the signal drops. A thin bar above the bottom tabs shows progress, then "Ready for offline ✓".
 
 ## Styling
 `styles.css` ends with a generated block of Tailwind classes. A Tailwind class that isn't already there does

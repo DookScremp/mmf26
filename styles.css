@@ -748,6 +748,61 @@ details.info-card[open] .info-chevron {
   }
 }
 
+/* Offline download progress: sits on top of the bottom tabs, and the floating helpers move up to make room */
+#saveBar {
+  position: fixed;
+  z-index: 39;
+  left: 0;
+  right: 0;
+  bottom: calc(4rem + 2px + env(safe-area-inset-bottom, 0px));
+  height: 1.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: var(--ink-espresso);
+  color: var(--card-ivory);
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+#saveBar.hidden {
+  display: none;
+}
+#saveBarTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.22);
+}
+#saveBarFill {
+  width: 0;
+  height: 100%;
+  background: var(--accent-ochre);
+  transition: width 0.6s ease;
+}
+#saveBar button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 3rem;
+  font-weight: 900;
+}
+.has-save-bar #toastBanner,
+.has-save-bar #installBanner,
+.has-save-bar #floatingActions,
+.has-save-bar #updateReady {
+  margin-bottom: 1.9rem;
+}
+@media (min-width: 768px) {
+  #saveBar {
+    bottom: 0;
+  }
+}
+
 #installBanner {
   position: fixed;
   z-index: 35;
@@ -1381,14 +1436,18 @@ article[data-effect="blink"] {
 #map3dBox.full #map3dDone {
   display: block;
 }
-/* "Loading map…" sits in the middle, full screen too, until the map is ready */
+/* "Loading map…" sits in the middle until the map is ready */
 #map3dBox.loading #map3dOpen {
   align-items: center;
   padding-bottom: 0;
+  cursor: default;
 }
-#map3dBox.full.loading #map3dOpen {
-  display: flex;
-  pointer-events: none;
+/* No map saved and no signal: show its "Try again" button instead */
+#map3dBox.missing #map3dOpen {
+  display: none;
+}
+#map3dBox.missing #map3dFrame {
+  pointer-events: auto;
 }
 
 /* ============================================================================
