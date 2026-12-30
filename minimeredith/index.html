@@ -1,0 +1,1076 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <style>
+      html,
+      body {
+        touch-action: pan-x pan-y;
+      }
+    </style>
+    <script>
+      /* no page zoom: iOS Safari ignores user-scalable=no */ ["gesturestart", "gesturechange"].forEach(function (t) {
+        document.addEventListener(
+          t,
+          function (e) {
+            e.preventDefault();
+          },
+          { passive: false },
+        );
+      });
+    </script>
+    <style>
+      /* Loading screen until the festival's colours and set times are on the page */
+      html.booting,
+      html.booting body {
+        background: #1b1438 !important;
+      }
+      html.booting body > * {
+        visibility: hidden !important;
+      }
+      html.booting::before {
+        content: "";
+        position: fixed;
+        left: 50%;
+        top: 45%;
+        width: 96px;
+        height: 96px;
+        margin: -48px 0 0 -48px;
+        z-index: 98;
+        background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48Y2xpcFBhdGggaWQ9ImMiPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIi8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjYykiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMUIxNDM4Ii8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiM1QTJBNTUiLz48c3RvcCBvZmZzZXQ9Ii44IiBzdG9wLWNvbG9yPSIjRTA3MDNBIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9InVybCgjc2t5KSIvPjxjaXJjbGUgY3g9IjE0MCIgY3k9IjkzIiByPSIxLjciIGZpbGw9IiNGRkY3REQiIG9wYWNpdHk9IjAuNjAiLz48Y2lyY2xlIGN4PSI5OSIgY3k9IjM5IiByPSIxLjYiIGZpbGw9IiNGRkY3REQiIG9wYWNpdHk9IjAuNjAiLz48Y2lyY2xlIGN4PSI0ODkiIGN5PSI5MCIgcj0iMy4xIiBmaWxsPSIjRkZGN0REIiBvcGFjaXR5PSIwLjc4Ii8+PGNpcmNsZSBjeD0iMTMzIiBjeT0iMTQ5IiByPSIyLjYiIGZpbGw9IiNGRkY3REQiIG9wYWNpdHk9IjAuNTQiLz48Y2lyY2xlIGN4PSIxMDgiIGN5PSI0MyIgcj0iMi4wIiBmaWxsPSIjRkZGN0REIiBvcGFjaXR5PSIwLjg3Ii8+PGNpcmNsZSBjeD0iMzMiIGN5PSI4MiIgcj0iMy4xIiBmaWxsPSIjRkZGN0REIiBvcGFjaXR5PSIwLjUwIi8+PGNpcmNsZSBjeD0iMTc4IiBjeT0iOTAiIHI9IjIuOCIgZmlsbD0iI0ZGRjdERCIgb3BhY2l0eT0iMC43NyIvPjxjaXJjbGUgY3g9IjQ1NyIgY3k9IjExMSIgcj0iMS43IiBmaWxsPSIjRkZGN0REIiBvcGFjaXR5PSIwLjcwIi8+PGNpcmNsZSBjeD0iMzYzIiBjeT0iMTE1IiByPSIyLjUiIGZpbGw9IiNGRkY3REQiIG9wYWNpdHk9IjAuNDkiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSI4NyIgcj0iMS43IiBmaWxsPSIjRkZGN0REIiBvcGFjaXR5PSIwLjg3Ii8+PGNpcmNsZSBjeD0iNDYzIiBjeT0iOTIiIHI9IjEuNSIgZmlsbD0iI0ZGRjdERCIgb3BhY2l0eT0iMC41NSIvPjxjaXJjbGUgY3g9IjM4MCIgY3k9Ijk1IiByPSIzLjIiIGZpbGw9IiNGRkY3REQiIG9wYWNpdHk9IjAuNjUiLz48Y2lyY2xlIGN4PSIyMzEiIGN5PSIxMjQiIHI9IjIuNyIgZmlsbD0iI0ZGRjdERCIgb3BhY2l0eT0iMC42MiIvPjxjaXJjbGUgY3g9IjEwMiIgY3k9Ijc1IiByPSIyLjEiIGZpbGw9IiNGRkY3REQiIG9wYWNpdHk9IjAuODEiLz48Y2lyY2xlIGN4PSI0MiIgY3k9IjM2IiByPSIxLjYiIGZpbGw9IiNGRkY3REQiIG9wYWNpdHk9IjAuNzEiLz48Y2lyY2xlIGN4PSIxNjMiIGN5PSIxNDgiIHI9IjIuNiIgZmlsbD0iI0ZGRjdERCIgb3BhY2l0eT0iMC42NCIvPjxjaXJjbGUgY3g9IjE5NSIgY3k9IjUzIiByPSIzLjUiIGZpbGw9IiNGRkY3REQiIG9wYWNpdHk9IjAuNTAiLz48Y2lyY2xlIGN4PSIyMzEiIGN5PSI2NyIgcj0iMi44IiBmaWxsPSIjRkZGN0REIiBvcGFjaXR5PSIwLjYyIi8+PGNpcmNsZSBjeD0iMTE0IiBjeT0iMTA3IiByPSIyLjQiIGZpbGw9IiNGRkY3REQiIG9wYWNpdHk9IjAuNjkiLz48Y2lyY2xlIGN4PSIzNDQiIGN5PSI2NiIgcj0iMy4zIiBmaWxsPSIjRkZGN0REIiBvcGFjaXR5PSIwLjQ1Ii8+PGNpcmNsZSBjeD0iNTEiIGN5PSI3NCIgcj0iMi4xIiBmaWxsPSIjRkZGN0REIiBvcGFjaXR5PSIwLjY5Ii8+PGNpcmNsZSBjeD0iNDYxIiBjeT0iNzYiIHI9IjEuNyIgZmlsbD0iI0ZGRjdERCIgb3BhY2l0eT0iMC44NyIvPjxjaXJjbGUgY3g9IjE2OCIgY3k9IjEzMyIgcj0iMS42IiBmaWxsPSIjRkZGN0REIiBvcGFjaXR5PSIwLjU4Ii8+PGNpcmNsZSBjeD0iNjIiIGN5PSI4OSIgcj0iMy4wIiBmaWxsPSIjRkZGN0REIiBvcGFjaXR5PSIwLjg4Ii8+PGNpcmNsZSBjeD0iMjkiIGN5PSI5OCIgcj0iMi4xIiBmaWxsPSIjRkZGN0REIiBvcGFjaXR5PSIwLjg4Ii8+PGNpcmNsZSBjeD0iNDE2IiBjeT0iMTIxIiByPSIzLjIiIGZpbGw9IiNGRkY3REQiIG9wYWNpdHk9IjAuODMiLz48cGF0aCBkPSJNMCAzNzIgUTE0MCAzNDAgMjcwIDM2MiBUNTEyIDM1MCBWNTEyIEgwWiIgZmlsbD0iIzJGM0IyMiIvPjxyZWN0IHg9IjEwOCIgeT0iMjYyIiB3aWR0aD0iMjk2IiBoZWlnaHQ9IjExMiIgZmlsbD0iIzIzMUExNiIvPjxwYXRoIGQ9Ik04NCAyNzQgTDIzMiAxODQgTDQyOCAyNjggTDQyOCAyODQgTDIzMiAyMDUgTDg0IDI5MFoiIGZpbGw9IiM4QjkwOTYiLz48cGF0aCBkPSJNMTA4IDI3NSBMMjMyIDIwNSBMNDA0IDI3NVoiIGZpbGw9IiMzQTJDMjUiLz48cmVjdCB4PSIxMzYiIHk9IjI4OCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSI3OCIgZmlsbD0iI0ZGQjUyRSIvPjxyZWN0IHg9IjEzNiIgeT0iMjg4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjRkY4QTNEIi8+PGcgZmlsbD0iIzIzMUExNiI+PHJlY3QgeD0iMTc4IiB5PSIzMzAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIzNiIvPjxjaXJjbGUgY3g9IjE4NSIgY3k9IjMyNCIgcj0iOSIvPjxyZWN0IHg9IjI0OSIgeT0iMzIyIiB3aWR0aD0iMTYiIGhlaWdodD0iNDQiLz48Y2lyY2xlIGN4PSIyNTciIGN5PSIzMTQiIHI9IjEwIi8+PHJlY3QgeD0iMzIwIiB5PSIzMzAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIzNiIvPjxjaXJjbGUgY3g9IjMyNyIgY3k9IjMyNCIgcj0iOSIvPjwvZz48ZyBmaWxsPSIjMTQxMDBFIj48cmVjdCB4PSI4NCIgeT0iMjQ0IiB3aWR0aD0iMzAiIGhlaWdodD0iMTMwIiByeD0iNCIvPjxyZWN0IHg9IjM5OCIgeT0iMjQ0IiB3aWR0aD0iMzAiIGhlaWdodD0iMTMwIiByeD0iNCIvPjwvZz48cmVjdCB4PSIxMDAiIHk9IjM2NiIgd2lkdGg9IjMxMiIgaGVpZ2h0PSIxNCIgZmlsbD0iIzE0MTAwRSIvPjxwYXRoIGQ9Ik0yMzIsMTg4IFExMjAsMjMwIDgsMTUwIiBmaWxsPSJub25lIiBzdHJva2U9IiNGNkVGRTIiIHN0cm9rZS13aWR0aD0iMyIgb3BhY2l0eT0iLjU1Ii8+PGNpcmNsZSBjeD0iMjAwLjAiIGN5PSIyMDcuNSIgcj0iMTkuMCIgZmlsbD0iI0E3OEJGQSIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMjAwLjAiIGN5PSIyMDcuNSIgcj0iMTAiIGZpbGw9IiNBNzhCRkEiLz48Y2lyY2xlIGN4PSIxNjguMCIgY3k9IjIxMi4wIiByPSIxOS4wIiBmaWxsPSIjRkY1QTVGIiBvcGFjaXR5PSIuMjgiLz48Y2lyY2xlIGN4PSIxNjguMCIgY3k9IjIxMi4wIiByPSIxMCIgZmlsbD0iI0ZGNUE1RiIvPjxjaXJjbGUgY3g9IjEzNi4wIiBjeT0iMjExLjYiIHI9IjE5LjAiIGZpbGw9IiNGRkM1MzEiIG9wYWNpdHk9Ii4yOCIvPjxjaXJjbGUgY3g9IjEzNi4wIiBjeT0iMjExLjYiIHI9IjEwIiBmaWxsPSIjRkZDNTMxIi8+PGNpcmNsZSBjeD0iMTA0LjAiIGN5PSIyMDYuMiIgcj0iMTkuMCIgZmlsbD0iIzNEREM5NyIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTA0LjAiIGN5PSIyMDYuMiIgcj0iMTAiIGZpbGw9IiMzRERDOTciLz48Y2lyY2xlIGN4PSI3Mi4wIiBjeT0iMTk1LjgiIHI9IjE5LjAiIGZpbGw9IiMzOEJERjgiIG9wYWNpdHk9Ii4yOCIvPjxjaXJjbGUgY3g9IjcyLjAiIGN5PSIxOTUuOCIgcj0iMTAiIGZpbGw9IiMzOEJERjgiLz48Y2lyY2xlIGN4PSI0MC4wIiBjeT0iMTgwLjQiIHI9IjE5LjAiIGZpbGw9IiNGNDcyQjYiIG9wYWNpdHk9Ii4yOCIvPjxjaXJjbGUgY3g9IjQwLjAiIGN5PSIxODAuNCIgcj0iMTAiIGZpbGw9IiNGNDcyQjYiLz48cGF0aCBkPSJNMjMyLDE4OCBRMzg0LDIyMiA1MDQsMTQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNGNkVGRTIiIHN0cm9rZS13aWR0aD0iMyIgb3BhY2l0eT0iLjU1Ii8+PGNpcmNsZSBjeD0iMjY5LjUiIGN5PSIyMDQuNyIgcj0iMTkuMCIgZmlsbD0iI0E3OEJGQSIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMjY5LjUiIGN5PSIyMDQuNyIgcj0iMTAiIGZpbGw9IiNBNzhCRkEiLz48Y2lyY2xlIGN4PSIzMDYuMCIgY3k9IjIwNy44IiByPSIxOS4wIiBmaWxsPSIjRkY1QTVGIiBvcGFjaXR5PSIuMjgiLz48Y2lyY2xlIGN4PSIzMDYuMCIgY3k9IjIwNy44IiByPSIxMCIgZmlsbD0iI0ZGNUE1RiIvPjxjaXJjbGUgY3g9IjM0MS41IiBjeT0iMjA3LjIiIHI9IjE5LjAiIGZpbGw9IiNGRkM1MzEiIG9wYWNpdHk9Ii4yOCIvPjxjaXJjbGUgY3g9IjM0MS41IiBjeT0iMjA3LjIiIHI9IjEwIiBmaWxsPSIjRkZDNTMxIi8+PGNpcmNsZSBjeD0iMzc2LjAiIGN5PSIyMDMuMCIgcj0iMTkuMCIgZmlsbD0iIzNEREM5NyIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMzc2LjAiIGN5PSIyMDMuMCIgcj0iMTAiIGZpbGw9IiMzRERDOTciLz48Y2lyY2xlIGN4PSI0MDkuNSIgY3k9IjE5NS4yIiByPSIxOS4wIiBmaWxsPSIjMzhCREY4IiBvcGFjaXR5PSIuMjgiLz48Y2lyY2xlIGN4PSI0MDkuNSIgY3k9IjE5NS4yIiByPSIxMCIgZmlsbD0iIzM4QkRGOCIvPjxjaXJjbGUgY3g9IjQ0Mi4wIiBjeT0iMTgzLjgiIHI9IjE5LjAiIGZpbGw9IiNGNDcyQjYiIG9wYWNpdHk9Ii4yOCIvPjxjaXJjbGUgY3g9IjQ0Mi4wIiBjeT0iMTgzLjgiIHI9IjEwIiBmaWxsPSIjRjQ3MkI2Ii8+PGNpcmNsZSBjeD0iNDczLjUiIGN5PSIxNjguNyIgcj0iMTkuMCIgZmlsbD0iI0E3OEJGQSIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iNDczLjUiIGN5PSIxNjguNyIgcj0iMTAiIGZpbGw9IiNBNzhCRkEiLz48cGF0aCBkPSJNMjMyLDE5NiBRMTIwLDMzMCAyMCw0NTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y2RUZFMiIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuNTUiLz48Y2lyY2xlIGN4PSIyMDQuMiIgY3k9IjI0MC4zIiByPSIyMC45IiBmaWxsPSIjQTc4QkZBIiBvcGFjaXR5PSIuMjgiLz48Y2lyY2xlIGN4PSIyMDQuMiIgY3k9IjI0MC4zIiByPSIxMSIgZmlsbD0iI0E3OEJGQSIvPjxjaXJjbGUgY3g9IjE3Ni44IiBjeT0iMjczLjIiIHI9IjIwLjkiIGZpbGw9IiNGRjVBNUYiIG9wYWNpdHk9Ii4yOCIvPjxjaXJjbGUgY3g9IjE3Ni44IiBjeT0iMjczLjIiIHI9IjExIiBmaWxsPSIjRkY1QTVGIi8+PGNpcmNsZSBjeD0iMTQ5LjciIGN5PSIzMDUuOCIgcj0iMjAuOSIgZmlsbD0iI0ZGQzUzMSIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTQ5LjciIGN5PSIzMDUuOCIgcj0iMTEiIGZpbGw9IiNGRkM1MzEiLz48Y2lyY2xlIGN4PSIxMjMuMCIgY3k9IjMzOC4wIiByPSIyMC45IiBmaWxsPSIjM0REQzk3IiBvcGFjaXR5PSIuMjgiLz48Y2lyY2xlIGN4PSIxMjMuMCIgY3k9IjMzOC4wIiByPSIxMSIgZmlsbD0iIzNEREM5NyIvPjxjaXJjbGUgY3g9Ijk2LjciIGN5PSIzNjkuOCIgcj0iMjAuOSIgZmlsbD0iIzM4QkRGOCIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iOTYuNyIgY3k9IjM2OS44IiByPSIxMSIgZmlsbD0iIzM4QkRGOCIvPjxjaXJjbGUgY3g9IjcwLjgiIGN5PSI0MDEuMiIgcj0iMjAuOSIgZmlsbD0iI0Y0NzJCNiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iNzAuOCIgY3k9IjQwMS4yIiByPSIxMSIgZmlsbD0iI0Y0NzJCNiIvPjxjaXJjbGUgY3g9IjQ1LjIiIGN5PSI0MzIuMyIgcj0iMjAuOSIgZmlsbD0iI0E3OEJGQSIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iNDUuMiIgY3k9IjQzMi4zIiByPSIxMSIgZmlsbD0iI0E3OEJGQSIvPjxwYXRoIGQ9Ik0yMzIsMTk2IFE0MDAsMzAwIDQ5Miw0NDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y2RUZFMiIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuNTUiLz48Y2lyY2xlIGN4PSIyNzIuOCIgY3k9IjIzMy43IiByPSIyMC45IiBmaWxsPSIjQTc4QkZBIiBvcGFjaXR5PSIuMjgiLz48Y2lyY2xlIGN4PSIyNzIuOCIgY3k9IjIzMy43IiByPSIxMSIgZmlsbD0iI0E3OEJGQSIvPjxjaXJjbGUgY3g9IjMxMS4yIiBjeT0iMjYxLjYiIHI9IjIwLjkiIGZpbGw9IiNGRjVBNUYiIG9wYWNpdHk9Ii4yOCIvPjxjaXJjbGUgY3g9IjMxMS4yIiBjeT0iMjYxLjYiIHI9IjExIiBmaWxsPSIjRkY1QTVGIi8+PGNpcmNsZSBjeD0iMzQ3LjMiIGN5PSIyOTAuOSIgcj0iMjAuOSIgZmlsbD0iI0ZGQzUzMSIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMzQ3LjMiIGN5PSIyOTAuOSIgcj0iMTEiIGZpbGw9IiNGRkM1MzEiLz48Y2lyY2xlIGN4PSIzODEuMCIgY3k9IjMyMS41IiByPSIyMC45IiBmaWxsPSIjM0REQzk3IiBvcGFjaXR5PSIuMjgiLz48Y2lyY2xlIGN4PSIzODEuMCIgY3k9IjMyMS41IiByPSIxMSIgZmlsbD0iIzNEREM5NyIvPjxjaXJjbGUgY3g9IjQxMi4zIiBjeT0iMzUzLjQiIHI9IjIwLjkiIGZpbGw9IiMzOEJERjgiIG9wYWNpdHk9Ii4yOCIvPjxjaXJjbGUgY3g9IjQxMi4zIiBjeT0iMzUzLjQiIHI9IjExIiBmaWxsPSIjMzhCREY4Ii8+PGNpcmNsZSBjeD0iNDQxLjIiIGN5PSIzODYuNiIgcj0iMjAuOSIgZmlsbD0iI0Y0NzJCNiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iNDQxLjIiIGN5PSIzODYuNiIgcj0iMTEiIGZpbGw9IiNGNDcyQjYiLz48Y2lyY2xlIGN4PSI0NjcuOCIgY3k9IjQyMS4yIiByPSIyMC45IiBmaWxsPSIjQTc4QkZBIiBvcGFjaXR5PSIuMjgiLz48Y2lyY2xlIGN4PSI0NjcuOCIgY3k9IjQyMS4yIiByPSIxMSIgZmlsbD0iI0E3OEJGQSIvPjwvZz48L3N2Zz4=")
+          center / contain no-repeat;
+      }
+      html.booting::after {
+        content: "";
+        position: fixed;
+        left: 50%;
+        top: calc(45% + 76px);
+        width: 32px;
+        height: 32px;
+        margin-left: -16px;
+        z-index: 98;
+        border: 4px solid rgba(255, 255, 255, 0.2);
+        border-top-color: #ffc531;
+        border-radius: 50%;
+        animation: bootSpin 0.8s linear infinite;
+      }
+      @keyframes bootSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+    <script>
+      // The app opens from its saved copy; if the offline cache then finds newer files, pick them up.
+      (function () {
+        if (!navigator.serviceWorker) return;
+        var opened = Date.now(),
+          touched = false,
+          asked = false;
+        ["pointerdown", "keydown"].forEach(function (t) {
+          addEventListener(
+            t,
+            function () {
+              touched = true;
+            },
+            true,
+          );
+        });
+        navigator.serviceWorker.addEventListener("message", function (e) {
+          if (!e.data || !e.data.contentUpdated) return;
+          var last = 0;
+          try {
+            last = +sessionStorage.getItem("sup_refreshed") || 0;
+          } catch (err) {}
+          if (!touched && Date.now() - opened < 12000 && Date.now() - last > 60000) {
+            // nothing to interrupt yet
+            try {
+              sessionStorage.setItem("sup_refreshed", String(Date.now()));
+            } catch (err) {}
+            location.reload();
+            return;
+          }
+          if (asked) return;
+          asked = true;
+          var b = document.createElement("button");
+          b.id = "updateReady";
+          b.type = "button";
+          b.textContent = "Update ready — tap to refresh";
+          b.style.cssText =
+            "position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:90;white-space:nowrap;background:#231A16;color:#fff;border:2px solid #FFC531;border-radius:999px;padding:12px 18px;font:800 13px system-ui";
+          b.onclick = function () {
+            location.reload();
+          };
+          document.body.appendChild(b);
+        });
+        if (navigator.serviceWorker.startMessages) navigator.serviceWorker.startMessages();
+      })();
+    </script>
+    <script>
+      document.documentElement.classList.add("booting");
+      setTimeout(function () {
+        document.documentElement.classList.remove("booting");
+      }, 8000); // never stay stuck
+    </script>
+    <title>Mini Meredith</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#2B1420" />
+    <meta name="description" content="Offline set times for Mini Meredith." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="color-scheme" content="light" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Mini Meredith" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <!-- GoatCounter (privacy-friendly, cookieless visit counter) -->
+    <!-- a fixed version: the browser refuses the file if it ever differs from this fingerprint -->
+    <script
+      data-goatcounter="https://mmfpocketplanner26.goatcounter.com/count"
+      async
+      src="https://gc.zgo.at/count.v5.js"
+      crossorigin="anonymous"
+      integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"
+    ></script>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <!-- Header and live status -->
+    <div id="antLayer" class="hidden" aria-hidden="true"></div>
+
+    <header id="appHeader" class="masthead-card sticky top-0 z-30">
+      <div class="rainbow-bar"></div>
+      <div class="app-wrap max-w-3xl mx-auto px-3.5 sm:px-5 py-3">
+        <div class="flex items-center justify-between gap-2">
+          <!-- Brand & Echidna Mascot -->
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button
+              type="button"
+              id="echidnaBtn"
+              data-action="toggle-ants"
+              aria-pressed="false"
+              aria-label="Toggle ants"
+              class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[var(--bg-sand)] border-2 border-[var(--accent-ochre)] flex items-center justify-center shrink-0 shadow-md p-1 cursor-pointer active:scale-95 transition-transform"
+            >
+              <img id="festIcon" alt="" class="w-full h-full" />
+            </button>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <select
+                  id="festivalSelect"
+                  aria-label="Choose festival"
+                  class="text-[11px] font-black uppercase pl-2 pr-0 py-0.5 rounded-full bg-[var(--accent-ochre)] text-[var(--ink-espresso)] max-w-full shrink-0"
+                ></select>
+                <span id="festDates" class="text-[11px] font-semibold text-[var(--on-dark)] truncate"></span>
+              </div>
+              <h1 class="font-editorial text-lg sm:text-xl font-black leading-tight text-[var(--card-ivory)] truncate mt-0.5">
+                Sup' Planner
+              </h1>
+            </div>
+          </div>
+
+          <!-- Action Buttons: Guide & Install -->
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              data-action="open-guide"
+              class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-extrabold text-[var(--card-ivory)] flex items-center gap-1"
+            >
+              <span>?</span>
+              <span class="hidden sm:inline">Guide</span>
+            </button>
+            <button
+              type="button"
+              data-action="open-share-qr"
+              aria-label="Share app link and QR code"
+              title="Share this app"
+              class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-[var(--card-ivory)] flex items-center justify-center shrink-0"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <path d="M14 14h3v3h-3zM20 14v.01M14 20v.01M17 20h4v-3"></path>
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="openInstallBtn"
+              data-action="open-install"
+              class="px-2.5 py-2 rounded-xl bg-[var(--accent-ochre)] hover:bg-[#eab308] text-[var(--ink-espresso)] text-xs font-black flex items-center gap-1.5 shadow-sm"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="w-3.5 h-3.5 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3v12"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <path d="M5 21h14"></path>
+              </svg>
+              <span id="installBtnLabel">Install</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Melbourne Clock & Simulator Strip -->
+        <div class="mt-2.5 pt-2 border-t border-white/15 flex items-center justify-between gap-2 flex-nowrap text-xs">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <span
+              id="clockBadge"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 font-extrabold text-[var(--card-ivory)] shrink-0 whitespace-nowrap"
+            >
+              <span class="w-2 h-2 rounded-full bg-emerald-400 live-pulse-dot"></span>
+              <span id="melbourneClockText">Loading AEDT...</span>
+            </span>
+            <div id="liveStatusViewport" class="status-viewport">
+              <span id="liveStatusSummary" class="status-inner text-[11px] sm:text-xs font-semibold text-[var(--accent-ochre)]"
+                >Checking stage status...</span
+              >
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              id="toggleSimDrawerBtn"
+              data-action="toggle-sim-drawer"
+              class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-[11px] font-bold text-[var(--on-dark)]"
+            >
+              Time Sim
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Time Simulator Drawer -->
+        <div id="simDrawer" class="hidden mt-2.5 p-3 rounded-2xl bg-[#1A1310] border border-white/15">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div>
+              <div class="text-xs font-black text-[var(--accent-ochre)] uppercase tracking-wider">Festival Time Simulator</div>
+              <div class="text-[11px] text-[#D8C7B6]">Preview live progress bars &amp; past set fade-out through the night</div>
+            </div>
+            <button
+              type="button"
+              id="simToggleActiveBtn"
+              data-action="toggle-sim-active"
+              class="px-3 py-1.5 rounded-xl text-xs font-black bg-emerald-600 text-white"
+            >
+              Enable Sim
+            </button>
+          </div>
+
+          <div id="simDayButtons" class="grid grid-cols-4 gap-1.5 sm:gap-2 mb-3"></div>
+
+          <div class="bg-black/25 rounded-xl p-2.5 border border-white/10">
+            <div class="flex items-center justify-between text-[11px] font-bold text-[var(--on-dark)] mb-1.5">
+              <span id="simRangeStart">3:00 PM</span>
+              <span id="simCurrentReadout" class="text-[var(--accent-ochre)] font-black">Sat 4:10 PM</span>
+              <span id="simRangeEnd">7:00 AM+1</span>
+            </div>
+            <input type="range" id="simSlider" class="sim-range" min="0" max="1620" step="5" value="730" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="app-main app-wrap pt-3.5">
+      <!-- Festival countdown: Gates Open -> Smoking Ceremony -->
+      <section id="countdownCard" class="countdown-card mb-3.5" aria-label="Festival countdown">
+        <div class="flex items-start justify-between gap-2 flex-wrap">
+          <div class="min-w-0">
+            <div id="cdKicker" class="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-[var(--accent-ochre)]">
+              Countdown
+            </div>
+            <h2 id="cdTitle" class="font-editorial text-lg sm:text-2xl font-black leading-tight mt-0.5">Gates Open</h2>
+            <p id="cdSub" class="text-[11px] sm:text-xs font-semibold text-[var(--on-dark)] mt-0.5"></p>
+          </div>
+          <span
+            id="cdBadge"
+            class="text-[10px] sm:text-[11px] font-black px-2.5 py-1 rounded-full bg-[var(--accent-ochre)] text-[var(--ink-espresso)]"
+            >Melbourne time (AEDT)</span
+          >
+        </div>
+        <div class="cd-grid" role="timer" aria-live="off" aria-label="Time remaining">
+          <div class="cd-cell"><span id="cdDays" class="cd-num">0</span><span class="cd-lbl">Days</span></div>
+          <div class="cd-cell"><span id="cdHours" class="cd-num">00</span><span class="cd-lbl">Hours</span></div>
+          <div class="cd-cell"><span id="cdMins" class="cd-num">00</span><span class="cd-lbl">Mins</span></div>
+          <div class="cd-cell"><span id="cdSecs" class="cd-num">00</span><span class="cd-lbl">Secs</span></div>
+        </div>
+      </section>
+
+      <!-- Primary Mode Switcher: Timetable vs Customize Tags & Notes -->
+      <div class="top-view-switch grid-cols-3 gap-2 p-1.5 rounded-2xl bg-[#E7D8C3] border border-[#D4C3AA] mb-3.5 shadow-inner">
+        <button
+          type="button"
+          id="navScheduleBtn"
+          data-action="switch-view"
+          data-view="schedule"
+          class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition bg-[var(--ink-espresso)] text-[var(--card-ivory)] shadow-sm"
+        >
+          Timetable &amp; My Plan
+        </button>
+        <button
+          type="button"
+          id="navCustomizeBtn"
+          data-action="switch-view"
+          data-view="customize"
+          class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition text-[var(--ink-espresso)] hover:bg-white/50"
+        >
+          Customize Tags &amp; Notes
+        </button>
+        <button
+          type="button"
+          id="navInfoBtn"
+          data-action="switch-view"
+          data-view="info"
+          class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition text-[var(--ink-espresso)] hover:bg-white/50"
+        >
+          Info
+        </button>
+      </div>
+
+      <!-- View: timetable -->
+      <div id="scheduleView">
+        <!-- Day Switcher Tabs (All Days + Fri / Sat / Sun) -->
+        <div id="dayTabsBar" class="day-tabs-sticky grid grid-cols-4 gap-1.5 sm:gap-2 mb-1"></div>
+
+        <!-- Unified Legend & Multi-Select Filter Bar -->
+        <section
+          class="bg-[var(--card-ivory)] rounded-2xl border border-[var(--border-sand)] p-3 mb-3.5 shadow-sm"
+          aria-label="Priority Legend and Multi-Select Filters"
+        >
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-[11px] font-black uppercase tracking-wider text-[var(--ink-muted)]">
+              Filter &amp; Legend (Tap multiple)
+            </span>
+            <div class="flex items-center gap-1.5">
+              <span
+                id="myPlanCounter"
+                class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[var(--bg-sand)] border border-[var(--border-sand)] text-[var(--ink-espresso)]"
+              >
+                0 Hearted
+              </span>
+              <button
+                type="button"
+                id="toggleFiltersBtn"
+                data-action="toggle-filters"
+                aria-expanded="true"
+                aria-controls="legendFilterGrid"
+                class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[var(--ink-espresso)] text-[var(--card-ivory)]"
+              >
+                Filters
+              </button>
+            </div>
+          </div>
+
+          <div id="legendFilterGrid" class="pill-grid hidden">
+            <button type="button" data-action="toggle-filter" data-filter="all" id="chip-all" class="filter-chip active-all">
+              <span>All Sets</span>
+              <span id="count-all" class="opacity-80">(44)</span>
+            </button>
+
+            <button type="button" data-action="toggle-filter" data-filter="ticked" id="chip-ticked" class="filter-chip">
+              <span>♥ My Hearts</span>
+              <span id="count-ticked" class="opacity-80">(0)</span>
+            </button>
+
+            <button type="button" data-action="toggle-filter" data-filter="veryhigh" id="chip-veryhigh" class="filter-chip">
+              <span class="dot" style="background: #b45309"></span>
+              <span>The Boot (1 Max)</span>
+              <span id="count-veryhigh" class="opacity-80">(1)</span>
+            </button>
+
+            <button type="button" data-action="toggle-filter" data-filter="high" id="chip-high" class="filter-chip">
+              <span class="dot" style="background: #0f766e"></span>
+              <span>Front &amp; Centre</span>
+              <span id="count-high" class="opacity-80">(0)</span>
+            </button>
+
+            <button type="button" data-action="toggle-filter" data-filter="modhigh" id="chip-modhigh" class="filter-chip">
+              <span class="dot" style="background: #1d6fa5"></span>
+              <span>Worth a Wander</span>
+              <span id="count-modhigh" class="opacity-80">(0)</span>
+            </button>
+
+            <button type="button" data-action="toggle-filter" data-filter="neutral" id="chip-neutral" class="filter-chip">
+              <span class="dot" style="background: var(--tier-neutral-badge)"></span>
+              <span>Maybe / Wildcard</span>
+              <span id="count-neutral" class="opacity-80">(0)</span>
+            </button>
+
+            <button type="button" data-action="toggle-filter" data-filter="low" id="chip-low" class="filter-chip">
+              <span class="dot" style="background: #b91c1c"></span>
+              <span>Not My Vibe</span>
+              <span id="count-low" class="opacity-80">(0)</span>
+            </button>
+
+            <button type="button" data-action="toggle-filter" data-filter="break" id="chip-break" class="filter-chip">
+              <span class="dot" style="background: #3f6212"></span>
+              <span>Festival Traditions</span>
+              <span id="count-break" class="opacity-80">(0)</span>
+            </button>
+          </div>
+
+          <!-- Search Input inside Schedule -->
+          <div class="mt-2.5 relative">
+            <input
+              type="search"
+              id="scheduleSearchInput"
+              placeholder="Search artist, genre, or note..."
+              class="w-full pl-3.5 pr-9 py-2 rounded-xl bg-[var(--bg-sand)] border border-[var(--border-sand)] text-xs sm:text-sm font-semibold text-[var(--ink-espresso)] placeholder-[#7A6A5E] focus:outline-none focus:border-[var(--ink-espresso)]"
+            />
+            <button
+              type="button"
+              id="clearScheduleSearchBtn"
+              data-action="clear-schedule-search"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-black px-1.5 py-0.5 rounded bg-[var(--border-sand)] text-[var(--ink-espresso)]"
+            >
+              ✕
+            </button>
+          </div>
+        </section>
+
+        <!-- Active Day Banner -->
+        <div class="mb-3 px-3.5 py-2.5 rounded-2xl bg-[var(--bg-sand-deep)] border border-[var(--border-sand)]">
+          <h2 id="dayHeadingTitle" class="font-editorial text-base sm:text-lg font-black text-[var(--ink-espresso)]"></h2>
+          <p id="dayHeadingSubtitle" class="text-xs font-medium text-[var(--ink-muted)] mt-0.5"></p>
+        </div>
+
+        <!-- Rendered Set Cards Container -->
+        <div id="scheduleListContainer" class="card-grid"></div>
+      </div>
+
+      <!-- View: Tags & Notes -->
+      <div id="customizeView" class="hidden">
+        <section class="bg-[var(--card-ivory)] rounded-2xl border border-[var(--border-sand)] p-4 mb-3.5 shadow-sm">
+          <div class="flex items-start justify-between gap-3 flex-wrap">
+            <div>
+              <h2 class="font-editorial text-lg font-black text-[var(--ink-espresso)]">Customize Your Vibe &amp; Notes</h2>
+              <p class="text-xs text-[var(--ink-muted)] mt-0.5">
+                Everything saves locally on your device. Only <strong>1 act</strong> can hold <strong>The Boot</strong> across the whole
+                night.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 gap-2 w-full sm:w-auto">
+              <button
+                type="button"
+                data-action="prompt-blank-slate"
+                class="px-3 py-2 rounded-xl bg-[var(--bg-sand)] hover:bg-[var(--bg-sand-deep)] border border-[#C7B69E] text-xs font-extrabold text-[var(--ink-espresso)]"
+              >
+                Clear All Tags (Blank Slate)
+              </button>
+            </div>
+          </div>
+
+          <!-- Search inside Customize -->
+          <div class="mt-3 relative">
+            <input
+              type="search"
+              id="customSearchInput"
+              placeholder="Filter artists or genres to edit..."
+              class="w-full pl-3.5 pr-9 py-2 rounded-xl bg-[var(--bg-sand)] border border-[var(--border-sand)] text-xs sm:text-sm font-semibold text-[var(--ink-espresso)] placeholder-[#7A6A5E] focus:outline-none focus:border-[var(--ink-espresso)]"
+            />
+            <button
+              type="button"
+              id="clearCustomSearchBtn"
+              data-action="clear-custom-search"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-black px-1.5 py-0.5 rounded bg-[var(--border-sand)] text-[var(--ink-espresso)]"
+            >
+              ✕
+            </button>
+          </div>
+
+          <!-- Day Filter inside Customize View -->
+          <div class="mt-3 pt-3 border-t border-[#E6DACB]">
+            <span class="block text-[11px] font-black uppercase tracking-wider text-[var(--ink-muted)] mb-1.5">Filter Day:</span>
+            <div id="custDayButtons" class="pill-grid"></div>
+          </div>
+
+          <!-- Share / Backup & Import JSON Code Panel -->
+          <div class="mt-3 pt-3 border-t border-[#E6DACB]">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <h3 class="text-xs sm:text-sm font-black text-[var(--ink-espresso)]">Share / Backup JSON Code</h3>
+                <p class="text-[11px] text-[var(--ink-muted)]">
+                  Share your custom tags, notes &amp; hearted lineup with your crew, or paste a friend's JSON code below.
+                </p>
+              </div>
+              <button
+                type="button"
+                id="toggleSharePanelBtn"
+                data-action="toggle-share-panel"
+                class="px-3 py-1.5 rounded-xl bg-[#2B7A78] hover:bg-[#226260] text-white text-xs font-extrabold shadow-sm"
+              >
+                Show Share / Import Code
+              </button>
+            </div>
+
+            <div id="shareJsonPanel" class="hidden mt-3 p-3 rounded-2xl bg-[var(--bg-sand)] border border-[#CBB99F] space-y-2.5">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <label for="shareJsonTextarea" class="text-[11px] font-black text-[var(--ink-espresso)] uppercase tracking-wider">
+                    Your Export Code (or Paste Friend's JSON Here):
+                  </label>
+                  <span class="text-[10px] font-bold text-[var(--ink-muted)]">Key: <span id="festSaveKey"></span></span>
+                </div>
+                <textarea
+                  id="shareJsonTextarea"
+                  rows="4"
+                  placeholder='{"app":"mini-meredith-2026","ticks":[...],"custom":{...}}'
+                  class="w-full p-2.5 rounded-xl bg-[var(--card-ivory)] border border-[#CBB99F] font-mono text-[11px] leading-snug text-[var(--ink-espresso)] focus:outline-none focus:border-[var(--ink-espresso)] resize-y"
+                ></textarea>
+              </div>
+
+              <div class="flex items-center gap-2 flex-wrap">
+                <button
+                  type="button"
+                  data-action="refresh-share-json"
+                  class="px-3 py-2 rounded-xl bg-[var(--card-ivory)] hover:bg-[var(--bg-sand-deep)] border border-[#C7B69E] text-xs font-extrabold text-[var(--ink-espresso)]"
+                >
+                  Generate My Code
+                </button>
+                <button
+                  type="button"
+                  id="copyShareJsonBtn"
+                  data-action="copy-share-json"
+                  class="px-3 py-2 rounded-xl bg-[var(--ink-espresso)] hover:bg-[var(--ink-soft)] text-xs font-extrabold text-[var(--card-ivory)] shadow-sm"
+                >
+                  Copy Share Code
+                </button>
+                <button
+                  type="button"
+                  id="nativeShareJsonBtn"
+                  data-action="native-share-json"
+                  class="hidden px-3 py-2 rounded-xl bg-[#1D6FA5] hover:bg-[#175985] text-xs font-extrabold text-white shadow-sm"
+                >
+                  Share via App...
+                </button>
+                <button
+                  type="button"
+                  data-action="import-share-json"
+                  class="px-3.5 py-2 rounded-xl bg-[#4D7C4B] hover:bg-[#3D633B] text-xs font-black text-white shadow-sm"
+                >
+                  Load / Import JSON Code
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Rendered Customizer Cards -->
+        <div id="customizeListContainer" class="card-grid"></div>
+      </div>
+
+      <!-- View: map and info -->
+      <div id="infoView" class="hidden space-y-3.5">
+        <!-- Key info -->
+        <section class="space-y-2.5" aria-label="Key info">
+          <div class="px-1">
+            <h2 class="font-editorial text-lg font-black text-[var(--ink-espresso)]">Mini Meredith</h2>
+            <p class="text-xs text-[var(--ink-muted)]">Dogrock Winery • Held at the Supernatural Vineyard • Crowlands, VIC</p>
+          </div>
+          <div class="bg-[var(--card-ivory)] rounded-2xl border border-[var(--border-sand)] shadow-sm p-3.5 sm:p-4 text-xs sm:text-sm text-[var(--ink-body)] leading-relaxed">
+            <ul class="list-disc pl-4 space-y-1.5">
+              <li><strong>One stage</strong></li>
+              <li><strong>No roads</strong></li>
+              <li><strong>Couches in the vines</strong></li>
+              <li><strong>BYO</strong></li>
+              <li><strong>Good times</strong></li>
+            </ul>
+          </div>
+          <div class="bg-[var(--card-ivory)] rounded-2xl border border-[var(--border-sand)] shadow-sm p-3.5 sm:p-4 text-xs sm:text-sm text-[var(--ink-body)] leading-relaxed">
+            <ul id="keyTimesList" class="list-disc pl-4 space-y-1.5"></ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- Footer -->
+      <footer class="mt-8 pt-5 border-t border-[#D4C3AA] text-center text-xs text-[var(--ink-muted)] space-y-1.5">
+        <p>Built by <strong>DookScremp</strong> for Mini Meredith 🍇</p>
+        <p>Your hearts, tags and notes are saved only on this device.</p>
+        <p id="disclaimer" class="mx-auto max-w-md px-4 leading-relaxed">
+          <strong>Unofficial, fan-made tool.</strong> Not affiliated with or endorsed by MMF Pty Ltd.
+        </p>
+        <p class="pt-1">
+          <button
+            type="button"
+            data-action="open-share-qr"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--ink-espresso)] hover:bg-[var(--ink-soft)] border border-[var(--ink-espresso)] font-extrabold text-[var(--card-ivory)] shadow-sm transition"
+          >
+            <span>📲</span>
+            <span>Share this app (QR code)</span>
+          </button>
+        </p>
+        <p class="pt-1">
+          <a
+            id="feedbackLink"
+            href="#"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--card-ivory)] hover:bg-[var(--bg-sand-deep)] border border-[var(--border-sand)] font-extrabold text-[var(--ink-espresso)] shadow-sm transition"
+          >
+            <span>✉️</span>
+            <span>Email thanks, ideas or bugs</span>
+          </a>
+        </p>
+        <p class="pt-1">
+          <a id="licencesLink" href="../licences.txt" target="_blank" rel="noopener noreferrer" style="text-decoration: underline"
+            >Credits &amp; licences</a
+          ><span id="appVersion"></span>
+        </p>
+      </footer>
+    </main>
+
+    <!-- Bottom navigation (phones) -->
+    <nav class="bottom-nav" aria-label="Main views">
+      <button type="button" data-action="switch-view" data-view="schedule" class="bottom-nav-btn nav-active" id="bottomNavSchedule">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="4" width="18" height="17" rx="3"></rect>
+          <path d="M3 9h18M8 2v4M16 2v4"></path>
+        </svg>
+        <span>Timetable</span>
+      </button>
+      <button type="button" data-action="switch-view" data-view="customize" class="bottom-nav-btn" id="bottomNavCustomize">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path>
+        </svg>
+        <span>Tags &amp; Notes</span>
+      </button>
+      <button type="button" data-action="switch-view" data-view="info" class="bottom-nav-btn" id="bottomNavInfo">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 11v5M12 8v.01"></path>
+        </svg>
+        <span>Info</span>
+      </button>
+    </nav>
+
+    <!-- Offline download progress (thin strip above the bottom tabs) -->
+    <div id="saveBar" class="hidden">
+      <div id="saveBarTrack" role="progressbar" aria-label="Saving for offline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="saveBarFill"></div>
+      </div>
+      <span id="saveBarText" role="status"></span>
+      <span id="saveBarPercent" aria-hidden="true"></span>
+      <button type="button" data-action="close-save-bar" aria-label="Hide download progress">✕</button>
+    </div>
+
+    <!-- Install banner -->
+    <div
+      id="installBanner"
+      class="hidden rounded-2xl bg-[var(--ink-espresso)] text-[var(--card-ivory)] border-2 border-[var(--accent-ochre)] shadow-2xl p-3 flex items-center gap-3"
+      role="region"
+      aria-label="Install app"
+    >
+      <div class="min-w-0 flex-1">
+        <div id="installBannerTitle" class="text-xs font-black">Install for offline use</div>
+        <div id="installBannerSub" class="text-[11px] text-[var(--on-dark)] leading-snug">Works with zero reception.</div>
+      </div>
+      <button
+        type="button"
+        data-action="open-install"
+        class="px-3.5 py-2.5 rounded-xl bg-[var(--accent-ochre)] text-[var(--ink-espresso)] text-xs font-black shrink-0"
+      >
+        Install
+      </button>
+      <button
+        type="button"
+        data-action="dismiss-install-banner"
+        aria-label="Dismiss install banner"
+        class="w-8 h-8 rounded-full bg-white/10 text-sm font-black shrink-0"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div id="floatingActions">
+      <button type="button" id="scrollTopBtn" data-action="scroll-top" class="hidden" aria-label="Back to top">
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+      </button>
+      <button type="button" id="jumpNowBtn" data-action="jump-now" class="hidden" aria-label="Jump to live set">
+        <span class="w-2 h-2 rounded-full bg-white live-pulse-dot" aria-hidden="true"></span>
+        <span>Jump to Live</span>
+      </button>
+    </div>
+
+    <!-- Toast message -->
+    <div
+      id="toastBanner"
+      class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md px-4 py-3 rounded-2xl bg-[var(--ink-espresso)] text-[var(--card-ivory)] border-2 border-[var(--accent-ochre)] shadow-2xl text-xs sm:text-sm font-bold text-center"
+    >
+      Saved!
+    </div>
+
+    <!-- Dialog: confirm blank slate -->
+    <div id="confirmActionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <div class="modal-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-3">
+          <h3 id="confirmModalTitle" class="font-editorial text-lg sm:text-xl font-black text-[var(--ink-espresso)]">Confirm Action</h3>
+          <button
+            type="button"
+            data-action="close-confirm-modal"
+            class="w-8 h-8 rounded-full bg-[var(--bg-sand)] hover:bg-[var(--bg-sand-deep)] font-black text-sm text-[var(--ink-espresso)]"
+          >
+            ✕
+          </button>
+        </div>
+        <p id="confirmModalBody" class="text-xs sm:text-sm text-[var(--ink-muted)] mt-2.5 leading-relaxed">Are you sure?</p>
+        <div class="mt-5 flex items-center justify-end gap-2.5">
+          <button
+            type="button"
+            data-action="close-confirm-modal"
+            class="px-4 py-2.5 rounded-xl bg-[var(--bg-sand)] hover:bg-[var(--bg-sand-deep)] border border-[var(--border-sand)] text-xs sm:text-sm font-extrabold text-[var(--ink-espresso)]"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            id="confirmModalProceedBtn"
+            data-action="execute-confirmed-action"
+            class="px-4 py-2.5 rounded-xl bg-[#A8382B] hover:bg-[#8E2E23] text-xs sm:text-sm font-black text-[var(--card-ivory)] shadow-sm"
+          >
+            Confirm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dialog: help -->
+    <div id="guideModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+      <div class="modal-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-3 pb-3 border-b border-[var(--border-sand)]">
+          <div>
+            <span
+              class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-[var(--accent-ochre)] text-[var(--ink-espresso)]"
+              >Sup' Planner</span
+            >
+            <h3 id="guideModalTitle" class="font-editorial text-xl font-black text-[var(--ink-espresso)] mt-1">How to Use Sup' Planner</h3>
+          </div>
+          <button
+            type="button"
+            data-action="close-guide"
+            class="w-8 h-8 rounded-full bg-[var(--bg-sand)] hover:bg-[var(--bg-sand-deep)] font-black text-sm text-[var(--ink-espresso)]"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="mt-3.5 space-y-3.5 text-xs sm:text-sm text-[var(--ink-espresso)] leading-relaxed">
+          <div>
+            <h4 class="font-black text-sm mb-1">1. Color-Coded Priority System</h4>
+            <ul class="space-y-1.5 text-xs text-[#4A3D36]">
+              <li>
+                <strong>The Boot (1 Max — Amber):</strong> Your single unmissable set of the night. Only 1 act can hold The Boot at
+                a time.
+              </li>
+              <li><strong>Front &amp; Centre (Teal):</strong> Strong musical matches worth catching on the hill.</li>
+              <li><strong>Worth a Wander (Sky Blue):</strong> Fun, high-energy, or solid groove sets worth checking out.</li>
+              <li><strong>Maybe / Wildcard (Sand):</strong> Unrated acts (blank slate) or open-minded wildcards.</li>
+              <li><strong>Not My Vibe (Crimson):</strong> Harsh or low-fit sets—ideal camp/food breaks.</li>
+              <li>
+                <strong>Festival Traditions (Sage Green):</strong> the Smoking Ceremony.
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-black text-sm mb-1">2. Build Your Plan</h4>
+            <p class="text-xs text-[#4A3D36]">
+              Tap the heart on the right of any card to add it to <strong>My Hearts</strong>, then use the filter chips at the top (you can
+              select multiple tags at once) to view your personal clash-free run sheet.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-black text-sm mb-1">3. Make It Yours &amp; Share</h4>
+            <p class="text-xs text-[#4A3D36]">
+              Switch to <strong>Customize Tags &amp; Notes</strong> to tag artists, write multi-line camp notes, or export/import JSON
+              codes with your crew. Everything saves offline on your phone.
+            </p>
+          </div>
+        </div>
+
+        <p class="mt-4 text-center text-[11px] text-[var(--ink-muted)]">
+          Enjoying it?
+          <a href="https://paypal.me/dookscremp" target="_blank" rel="noopener noreferrer" style="text-decoration: underline"
+            >Shout DookScremp a Sup' tinny</a
+          >
+          (PayPal, optional)
+        </p>
+
+        <div class="mt-5 pt-3 border-t border-[var(--border-sand)] flex justify-end">
+          <button
+            type="button"
+            data-action="close-guide"
+            class="px-5 py-2.5 rounded-xl bg-[var(--ink-espresso)] text-[var(--card-ivory)] text-xs sm:text-sm font-black"
+          >
+            Got It — Back to Timetable
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dialog: install -->
+    <div id="installModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+      <div class="modal-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-3 pb-3 border-b border-[var(--border-sand)]">
+          <div>
+            <span
+              class="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#2B7A78] text-white"
+            >
+              <span>●</span>
+              <span>100% Offline Ready</span>
+            </span>
+            <h3 id="installModalTitle" class="font-editorial text-xl font-black text-[var(--ink-espresso)] mt-1">Install Offline App</h3>
+            <p class="text-[11px] text-[var(--ink-muted)] mt-0.5">
+              Saves every set &amp; your custom tags locally on your device for zero-signal use.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="closeInstallBtn"
+            data-action="close-install"
+            aria-label="Close Install Modal"
+            class="w-8 h-8 rounded-full bg-[var(--bg-sand)] hover:bg-[var(--bg-sand-deep)] font-black text-base text-[var(--ink-espresso)] flex items-center justify-center shrink-0"
+          >
+            ×
+          </button>
+        </div>
+
+        <!-- Native 1-Tap Prompt Banner -->
+        <div id="nativePromptWrap" class="hidden mt-3.5 p-3.5 rounded-2xl bg-[#FEF6E6] border-2 border-[#D97706]">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-black text-[#B45309] uppercase tracking-wider">1-Tap Direct Install Ready</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#B45309] text-white">Offline PWA</span>
+          </div>
+          <p class="text-xs text-[var(--ink-body)] mb-2.5">
+            Your browser supports direct Home Screen installation with full offline caching.
+          </p>
+          <button
+            type="button"
+            id="triggerNativeInstallBtn"
+            data-action="trigger-native-install"
+            class="w-full py-2.5 px-4 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-white font-black text-xs sm:text-sm shadow-sm"
+          >
+            Install App Now
+          </button>
+        </div>
+
+        <!-- Device & Browser Switcher Tabs -->
+        <div class="mt-3.5">
+          <div
+            id="installDetected"
+            class="mb-2 px-3 py-2 rounded-xl bg-[#EFF9F8] border border-[#0F766E] text-xs font-extrabold text-[#0F766E]"
+          >
+            Detecting your browser…
+          </div>
+          <div class="text-[10px] font-black uppercase tracking-wider text-[var(--ink-muted)] mb-1.5">
+            Not right? Pick your browser / device:
+          </div>
+          <div id="installEnvTabs" class="pill-grid">
+            <button
+              type="button"
+              data-action="switch-install-env"
+              data-env="ios-safari"
+              id="envTab-ios-safari"
+              class="px-2.5 py-2 rounded-xl text-[11px] font-extrabold border border-[var(--border-sand)] bg-[var(--bg-sand)] text-[var(--ink-espresso)]"
+            >
+              iPhone / iPad Safari
+            </button>
+            <button
+              type="button"
+              data-action="switch-install-env"
+              data-env="ios-other"
+              id="envTab-ios-other"
+              class="px-2.5 py-2 rounded-xl text-[11px] font-extrabold border border-[var(--border-sand)] bg-[var(--bg-sand)] text-[var(--ink-espresso)]"
+            >
+              iOS Chrome / Other
+            </button>
+            <button
+              type="button"
+              data-action="switch-install-env"
+              data-env="android-chrome"
+              id="envTab-android-chrome"
+              class="px-2.5 py-2 rounded-xl text-[11px] font-extrabold border border-[var(--border-sand)] bg-[var(--bg-sand)] text-[var(--ink-espresso)]"
+            >
+              Android Chrome / Edge
+            </button>
+            <button
+              type="button"
+              data-action="switch-install-env"
+              data-env="samsung-other"
+              id="envTab-samsung-other"
+              class="px-2.5 py-2 rounded-xl text-[11px] font-extrabold border border-[var(--border-sand)] bg-[var(--bg-sand)] text-[var(--ink-espresso)]"
+            >
+              Samsung / Firefox
+            </button>
+            <button
+              type="button"
+              data-action="switch-install-env"
+              data-env="desktop"
+              id="envTab-desktop"
+              class="px-2.5 py-2 rounded-xl text-[11px] font-extrabold border border-[var(--border-sand)] bg-[var(--bg-sand)] text-[var(--ink-espresso)]"
+            >
+              Desktop Chrome / Edge
+            </button>
+            <button
+              type="button"
+              data-action="switch-install-env"
+              data-env="desktop-other"
+              id="envTab-desktop-other"
+              class="px-2.5 py-2 rounded-xl text-[11px] font-extrabold border border-[var(--border-sand)] bg-[var(--bg-sand)] text-[var(--ink-espresso)]"
+            >
+              Mac Safari / Firefox
+            </button>
+            <button
+              type="button"
+              data-action="switch-install-env"
+              data-env="inapp"
+              id="envTab-inapp"
+              class="px-2.5 py-2 rounded-xl text-[11px] font-extrabold border border-[var(--border-sand)] bg-[var(--bg-sand)] text-[var(--ink-espresso)]"
+            >
+              FB / Insta / In-App
+            </button>
+          </div>
+        </div>
+
+        <div id="installInstructionsBody" class="mt-3 space-y-3 text-xs sm:text-sm text-[var(--ink-espresso)] leading-relaxed"></div>
+
+        <div class="mt-5 pt-3 border-t border-[var(--border-sand)] flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-[#4D7C4B]">✓ Offline cache active</span>
+          <button
+            type="button"
+            data-action="close-install"
+            class="px-5 py-2.5 rounded-xl bg-[var(--ink-espresso)] text-[var(--card-ivory)] text-xs sm:text-sm font-black"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dialog: share the app (QR code) -->
+    <div id="shareQrModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shareQrTitle">
+      <div class="modal-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-3 pb-3 border-b border-[var(--border-sand)]">
+          <div>
+            <span
+              class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-[var(--accent-ochre)] text-[var(--ink-espresso)]"
+              >Sup' Planner</span
+            >
+            <h3 id="shareQrTitle" class="font-editorial text-xl font-black text-[var(--ink-espresso)] mt-1">Share this app</h3>
+            <p class="text-[11px] text-[var(--ink-muted)] mt-0.5">Get your crew to scan this with their phone camera.</p>
+          </div>
+          <button
+            type="button"
+            data-action="close-share-qr"
+            aria-label="Close share dialog"
+            class="w-8 h-8 rounded-full bg-[var(--bg-sand)] hover:bg-[var(--bg-sand-deep)] font-black text-base text-[var(--ink-espresso)] flex items-center justify-center shrink-0"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="mt-4 flex justify-center">
+          <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-2xl overflow-hidden bg-white border-2 border-[var(--ink-espresso)] shadow-md">
+            <div id="shareQrBox" class="w-full h-full"></div>
+          </div>
+        </div>
+
+        <p class="mt-3 text-center text-xs sm:text-sm font-extrabold text-[var(--ink-espresso)] break-all select-all" id="shareQrUrl"></p>
+
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            id="copyShareLinkBtn"
+            data-action="copy-share-link"
+            class="px-4 py-2.5 rounded-xl bg-[var(--ink-espresso)] hover:bg-[var(--ink-soft)] text-xs sm:text-sm font-black text-[var(--card-ivory)] shadow-sm"
+          >
+            Copy Link
+          </button>
+          <button
+            type="button"
+            id="nativeShareLinkBtn"
+            data-action="native-share-link"
+            class="hidden px-4 py-2.5 rounded-xl bg-[#1D6FA5] hover:bg-[#175985] text-xs sm:text-sm font-black text-white shadow-sm"
+          >
+            Share via App…
+          </button>
+        </div>
+
+        <div class="mt-5 pt-3 border-t border-[var(--border-sand)] flex justify-end">
+          <button
+            type="button"
+            data-action="close-share-qr"
+            class="px-5 py-2.5 rounded-xl bg-[var(--bg-sand)] hover:bg-[var(--bg-sand-deep)] border border-[var(--border-sand)] text-xs sm:text-sm font-black text-[var(--ink-espresso)]"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- QR code generator by Kazuhiko Arase (MIT), then the app -->
+    <script src="../qrcode.js"></script>
+    <script src="../app.js"></script>
+  </body>
+</html>

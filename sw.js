@@ -10,17 +10,19 @@
 
 // Named after this folder, so two copies on one account never delete each other's offline files.
 const SCOPE = self.registration.scope;
-const CACHE = 'sup-planner-v59:' + SCOPE;
+const CACHE = 'sup-planner-v60:' + SCOPE;
 const NEXT = 'sup-planner-next:' + SCOPE; // a downloaded update, waiting for the next open
 const isMine = (k) =>
   k.endsWith(':' + SCOPE) || (k.startsWith('dookscremp-mmf26-') && SCOPE.endsWith('/mmf26/'));
 
 const url = (file) => new URL(file, SCOPE).href;
-const SHELL = ['', 'styles.css', 'app.js', 'qrcode.js'].map(url);
+// A folder with its own copy of the page can reuse this file: it says where the shared files are, and if there's no map.
+const SHARED = self.SUP_SHARED || '';
+const SHELL = ['', SHARED + 'styles.css', SHARED + 'app.js', SHARED + 'qrcode.js'].map(url);
 const COMPLETE = url('update-complete'); // marker: every SHELL file made it into NEXT
-const MAP = url('map.html');
+const MAP = self.SUP_NO_MAP ? '' : url('map.html');
 // Saved in the background: EXTRAS, fonts, the map, then EXTRAS_LAST. The 512px icons are left out: only installing needs them, with signal.
-const EXTRAS = ['manifest.webmanifest', 'icon.svg', 'licences.txt'].map(url);
+const EXTRAS = ['manifest.webmanifest', 'icon.svg', SHARED + 'licences.txt'].map(url);
 const EXTRAS_LAST = ['icon-192.png', 'apple-touch-icon.png'].map(url);
 const SAVED_LIST = url('saved-list'); // which of these files this version has already downloaded
 const FONT_CSS_URL =
@@ -96,7 +98,7 @@ async function saveFonts(cache, save, onSaved) {
 // Is everything people need with no signal here? (The app's own files always are, by the time this runs.)
 async function offlineReady(cache) {
   const list = await cache.match(url('festivals.json'));
-  if (!list || !(await cache.match(MAP))) return false;
+  if (!list || (MAP && !(await cache.match(MAP)))) return false;
   const { festivals } = await list.json();
   const files = await Promise.all(festivals.map((festival) => cache.match(url(festival.file))));
   return files.every(Boolean);
@@ -122,11 +124,13 @@ function saveExtras() {
       for (const address of EXTRAS) await save(address);
       await tell({ percent });
       await saveFonts(cache, save, (share) => {
-        percent += 57 * share;
+        percent += (MAP ? 57 : 96) * share;
         return tell({ percent });
       });
-      await tell({ percent, map: true });
-      await save(MAP);
+      if (MAP) {
+        await tell({ percent, map: true });
+        await save(MAP);
+      }
       await tell((await offlineReady(cache)) ? { ready: true } : { paused: true, percent });
       progress = null;
       for (const address of EXTRAS_LAST) await save(address); // icons: not needed to use the app
@@ -291,6 +295,10 @@ self.addEventListener('fetch', (event) => {
 
   // Analytics goes straight to the network, so every visit is counted.
   if (hostname === 'gc.zgo.at' || hostname.endsWith('.goatcounter.com')) return;
+
+  // A folder's address without its last "/": add it here, as the site's own redirect can't be passed on to the page
+  if (request.mode === 'navigate' && /\/[^/.]+$/.test(pathname))
+    return event.respondWith(Response.redirect(request.url.replace(pathname, pathname + '/')));
 
   const key = origin + pathname.replace(/index\.html$/, ''); // so ?ref=qr is the same page
   if (request.mode === 'navigate' && key === SCOPE) return openApp(event);
