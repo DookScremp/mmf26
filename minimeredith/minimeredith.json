@@ -27,28 +27,29 @@
     {
       "id": "thu",
       "date": "2026-12-31",
-      "subtitle": "3:00 PM to 3:20 AM • Held at the Supernatural Vineyard, Crowlands"
+      "subtitle": "4:00 PM to 3:10 AM • Held at the Supernatural Vineyard, Crowlands"
     }
   ],
   "keyTimes": [
     {
       "label": "Start",
-      "text": "Thursday 31 December at 3:00 PM, with the Smoking Ceremony."
+      "text": "Thursday 31 December at 4:00 PM, with the Welcome to Dogrock Country."
     },
     {
       "label": "Finish",
-      "text": "Friday 1 January at 3:20 AM."
+      "text": "Friday 1 January at 3:10 AM."
     }
   ],
   "sets": [
-    {"day": "thu", "start": "15:00", "end": "15:20", "name": "Smoking Ceremony", "genre": "Opening Ceremony", "type": "break"},
-    {"day": "thu", "start": "15:20", "end": "16:30", "name": "O Honey - Golden Plains Interstitial Sets 1-3", "genre": "Eclectic / Indie-Dance / Disco / Nostalgic Edits", "note": "Laid-back, fun, cheeky changeover energy keeping the Sup buzzing between bands.", "link": "https://on.soundcloud.com/TbhYcAqJzizAitEAv3"},
-    {"day": "thu", "start": "16:30", "end": "18:20", "name": "Zjoso - Live @ Golden Plains Festival March 2025", "genre": "Street Soul / Dub Reggae / Deep Techno", "note": "Deep, warm, hypnotic, and home-listening friendly with rich, soulful textures.", "link": "https://on.soundcloud.com/Y8PtJqFXTMMSVfFK7N"},
-    {"day": "thu", "start": "18:20", "end": "19:30", "name": "O Honey - Golden Plains Interstitial Sets 4-5", "genre": "Eclectic / Funk / Disco / House Edits", "note": "Upbeat, playful momentum bridging later sets without blowing out the room.", "link": "https://on.soundcloud.com/UCrOSCxmNrgsQt8vfJ"},
-    {"day": "thu", "start": "19:30", "end": "20:30", "name": "Adriana - Golden Plains 2025", "genre": "House / Latin-Percussive Club / Pop Edits", "note": "Uplifting, sunny, and celebratory with cheeky throwbacks and groove-heavy drops.", "link": "https://soundcloud.com/goodlucktoyourdad/golden-plains-2025-adriana"},
+    {"day": "thu", "start": "16:00", "end": "16:10", "name": "Welcome to Dogrock Country - by Glenn and Brett", "note": "A quick 10-minute kick-off and house rules yarn from Glenn and Brett to officially welcome everyone onto Dogrock Country and set the tone for the afternoon.", "type": "break"},
+    {"day": "thu", "start": "16:10", "end": "18:00", "name": "Zjoso - Live @ Golden Plains Festival March 2025", "genre": "Street Soul / Dub Reggae / Deep Techno", "note": "Deep, warm, hypnotic, and home-listening friendly with rich, soulful textures.", "link": "https://on.soundcloud.com/Y8PtJqFXTMMSVfFK7N"},
+    {"day": "thu", "start": "18:00", "end": "19:10", "name": "O Honey - Golden Plains Interstitial Sets 4-5", "genre": "Eclectic / Funk / Disco / House Edits", "note": "Upbeat, playful momentum bridging later sets without blowing out the room.", "link": "https://on.soundcloud.com/UCrOSCxmNrgsQt8vfJ"},
+    {"day": "thu", "start": "19:10", "end": "20:10", "name": "Adriana - Golden Plains 2025", "genre": "House / Latin-Percussive Club / Pop Edits", "note": "Uplifting, sunny, and celebratory with cheeky throwbacks and groove-heavy drops.", "link": "https://soundcloud.com/goodlucktoyourdad/golden-plains-2025-adriana"},
+    {"id": "smokingceremony-2", "day": "thu", "start": "20:10", "end": "20:30", "name": "Smoking Ceremony", "note": "A 20-minute gathering right when the whole crew is on site to cleanse the space, ground everyone for the night, and mark the shift from sunset warm-up into the late-night sets.", "type": "break"},
     {"day": "thu", "start": "20:30", "end": "22:20", "name": "Milo Eastwood @ Meredith Music Festival 2023", "genre": "Disco / House / Funk", "note": "Warm, joyful, and community-focused dancefloor grooves building to hands-in-the-air peaks.", "link": "https://on.soundcloud.com/rP3BicDtt6mvBbzoO2"},
     {"day": "thu", "start": "22:20", "end": "00:00", "name": "Ben Fester - Golden Plains '24 Closing", "genre": "Rolling House / Breaks / Disco", "note": "Classic 7 AM closing sprint; energetic, relentless, and driving right until the lights come up.", "link": "https://on.soundcloud.com/ZSNSzPOpBiO5X7xYID"},
     {"day": "thu", "start": "00:00", "end": "01:30", "name": "DJ Seinfeld @ Meredith Music Festival 2026", "genre": "House / Breakbeat / Lo-Fi House", "note": "Driving, euphoric, and emotional peak late-night pressure built for the amphitheatre.", "link": "https://on.soundcloud.com/6iBGHwIo571sLk2ymj"},
-    {"day": "thu", "start": "01:30", "end": "03:20", "name": "Sally C - Live @ Golden Plains Festival 2026", "genre": "90s House / Rave / Speed Garage", "note": "Unapologetic, pounding, high-octane peak-time club weapons from start to finish.", "link": "https://on.soundcloud.com/MGsvrtTwrZ8TzXGuuL"}
+    {"day": "thu", "start": "01:30", "end": "02:40", "name": "Soichi Terada Special Mix by La Mamie's", "genre": "House / Japanese House", "note": "Joyful, uplifting, classic Tokyo house grooves.", "link": "https://on.soundcloud.com/YPvqbNcwBEjJg6a8Q8"},
+    {"day": "thu", "start": "02:40", "end": "03:10", "name": "Vanessa Worm", "genre": "Brutal", "note": "GO TO BED", "link": "https://youtube.com/playlist?list=OLAK5uy_nTri2JA7Yj49yEO3B-Bwig1RmVEDRCnFM&si=HAA9v__Xv7n944M6"}
   ]
 }
