@@ -612,7 +612,9 @@
   function initMapCard() {
     var frame = document.getElementById('map3dFrame');
     if (!frame) return;
+    var hint = document.querySelector('#map3dOpen span');
     frame.addEventListener('load', function () {
+      if (frame.getAttribute('src')) hint.textContent = 'Tap to explore';
       sendMapMode();
     });
     function load() {
@@ -887,8 +889,30 @@
       }
 
       /* ---------- install: service worker, install button and instructions ---------- */
+      // Footer version: read from the saved copy's name (CACHE in sw.js), so there is only one number to change.
+      function showVersion() {
+        if (!window.caches) return;
+        var here = window.location.origin + window.location.pathname.replace(/[^/]*$/, '');
+        navigator.serviceWorker.ready
+          .then(function () {
+            return caches.keys();
+          })
+          .then(function (names) {
+            var versions = names
+              .map(function (name) {
+                var m = /^sup-planner-v(\d+):(.*)$/.exec(name);
+                return m && m[2] === here ? +m[1] : 0;
+              })
+              .filter(Boolean);
+            // two only while an update is still downloading: the lower one is in use
+            if (versions.length) byId('appVersion').textContent = ' • Version ' + Math.min.apply(null, versions);
+          })
+          .catch(function () {});
+      }
+
       function registerServiceWorker() {
         if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+        showVersion();
         // If a new service worker takes over while this page is open, reload once so the new version shows.
         var swHadController = !!navigator.serviceWorker.controller,
           swReloading = false;
@@ -913,8 +937,18 @@
               } catch (err) {}
             }
             check();
+            // The app is up: now fetch the fonts and map for offline use, picking up anything missed earlier
+            function saveExtras() {
+              navigator.serviceWorker.ready.then(function (r) {
+                if (r.active) r.active.postMessage({ saveExtras: true });
+              });
+            }
+            saveExtras();
+            window.addEventListener('online', saveExtras);
             document.addEventListener('visibilitychange', function () {
-              if (document.visibilityState === 'visible') check();
+              if (document.visibilityState !== 'visible') return;
+              check();
+              saveExtras();
             });
           })
           .catch(function () {});
