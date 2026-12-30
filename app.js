@@ -599,8 +599,7 @@
   function setMapFull(on) {
     var box = document.getElementById('map3dBox'),
       frame = document.getElementById('map3dFrame');
-    if (!box || !frame) return;
-    if (on && !frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src'));
+    if (!box || !frame || (on && box.classList.contains('loading'))) return; // nothing to explore yet
     box.classList.toggle('full', on);
     document.body.style.overflow = on ? 'hidden' : '';
     sendMapMode();
@@ -615,9 +614,15 @@
     var hint = document.querySelector('#map3dOpen span');
     frame.addEventListener('load', function () {
       if (frame.getAttribute('src')) {
-        hint.textContent = 'Tap to explore';
-        document.getElementById('mapStatus').textContent = 'Tap to explore in 2D or 3D.';
-        document.getElementById('map3dBox').classList.remove('loading');
+        // the map itself, or the "hasn't downloaded yet" page from sw.js?
+        var ready = !!(frame.contentDocument && frame.contentDocument.getElementById('gl'));
+        var box = document.getElementById('map3dBox');
+        box.classList.toggle('loading', !ready);
+        box.classList.toggle('missing', !ready);
+        hint.textContent = ready ? 'Tap to explore' : 'Loading map…';
+        document.getElementById('mapStatus').textContent = ready
+          ? 'Tap to explore in 2D or 3D.'
+          : 'Not downloaded yet.';
       }
       sendMapMode();
     });
@@ -914,6 +919,36 @@
           .catch(function () {});
       }
 
+      // The thin "Saving for offline" bar above the bottom tabs. sw.js says how far along it is.
+      var saveBarHidden = false,
+        saveBarTimer = null;
+      function showSaveBar(state) {
+        clearTimeout(saveBarTimer);
+        if (state.ready) saveBarHidden = false; // worth knowing, even if the bar was closed earlier
+        var on = !saveBarHidden;
+        show('saveBar', on);
+        document.body.classList.toggle('has-save-bar', on);
+        var percent = state.ready ? 100 : Math.round(state.percent);
+        var text = state.ready
+          ? 'Ready for offline ✓'
+          : state.paused
+            ? 'Paused, waiting for signal'
+            : state.map
+              ? 'Saving the map for offline…'
+              : 'Saving for offline…';
+        var label = byId('saveBarText');
+        if (label.textContent !== text) label.textContent = text; // screen readers hear each change once
+        byId('saveBarPercent').textContent = state.ready || state.paused ? '' : percent + '%';
+        byId('saveBarFill').style.width = percent + '%';
+        byId('saveBarTrack').setAttribute('aria-valuenow', percent);
+        if (state.ready) saveBarTimer = setTimeout(hideSaveBar, 5000);
+      }
+      function hideSaveBar() {
+        saveBarHidden = true;
+        show('saveBar', false);
+        document.body.classList.remove('has-save-bar');
+      }
+
       function registerServiceWorker() {
         if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
         showVersion();
@@ -941,12 +976,29 @@
               } catch (err) {}
             }
             check();
+            // A downloaded update can get stuck waiting behind the old version. Reopening the app at that moment could
+            // leave a blank page, so keep asking it to take over. (It stops being "waiting" once it has.)
+            setInterval(function () {
+              if (reg.waiting) reg.waiting.postMessage({ takeOver: true });
+            }, 1000);
             // The app is up: now fetch the fonts and map for offline use, picking up anything missed earlier
             function saveExtras() {
               navigator.serviceWorker.ready.then(function (r) {
                 if (r.active) r.active.postMessage({ saveExtras: true });
               });
             }
+            var retry = null;
+            navigator.serviceWorker.addEventListener('message', function (e) {
+              if (!e.data || !e.data.offline) return;
+              showSaveBar(e.data.offline);
+              clearTimeout(retry);
+              // weak signal doesn't always fire "online", so try again now and then
+              if (e.data.offline.paused)
+                retry = setTimeout(function again() {
+                  if (navigator.onLine && document.visibilityState === 'visible') saveExtras();
+                  else retry = setTimeout(again, 30000);
+                }, 30000);
+            });
             saveExtras();
             window.addEventListener('online', saveExtras);
             document.addEventListener('visibilitychange', function () {
@@ -2273,6 +2325,7 @@
           openConfirmModal('blank');
         },
         'close-confirm-modal': closeConfirmModal,
+        'close-save-bar': hideSaveBar,
         'execute-confirmed-action': executeConfirmedAction,
 
         'toggle-share-panel': toggleSharePanel,
@@ -2635,7 +2688,6 @@
           chooseFestival(sel.value);
         });
         el('festDates').textContent = FEST.range + " • The Sup'";
-        el('festFooter').textContent = FEST.fullName + ' • Meredith Supernatural Amphitheatre • ' + FEST.range;
         // assembled here so the address is not sitting in the page source for spam bots
         el('feedbackLink').href =
           'mailto:' +

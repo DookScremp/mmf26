@@ -10,7 +10,7 @@
 
 // Named after this folder, so two copies on one account never delete each other's offline files.
 const SCOPE = self.registration.scope;
-const CACHE = 'sup-planner-v57:' + SCOPE;
+const CACHE = 'sup-planner-v58:' + SCOPE;
 const NEXT = 'sup-planner-next:' + SCOPE; // a downloaded update, waiting for the next open
 const isMine = (k) =>
   k.endsWith(':' + SCOPE) || (k.startsWith('dookscremp-mmf26-') && SCOPE.endsWith('/mmf26/'));
@@ -19,9 +19,9 @@ const url = (file) => new URL(file, SCOPE).href;
 const SHELL = ['', 'styles.css', 'app.js', 'qrcode.js'].map(url);
 const COMPLETE = url('update-complete'); // marker: every SHELL file made it into NEXT
 const MAP = url('map.html');
-// Saved in the background, in this order. The 512px icons are left out: only installing needs them, with signal.
+// Saved in the background: EXTRAS, fonts, the map, then EXTRAS_LAST. The 512px icons are left out: only installing needs them, with signal.
 const EXTRAS = ['manifest.webmanifest', 'icon.svg', 'licences.txt'].map(url);
-const EXTRAS_LAST = [MAP, url('icon-192.png'), url('apple-touch-icon.png')];
+const EXTRAS_LAST = ['icon-192.png', 'apple-touch-icon.png'].map(url);
 const SAVED_LIST = url('saved-list'); // which of these files this version has already downloaded
 const FONT_CSS_URL =
   'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Inter:wght@400;500;600;700;800;900&display=swap';
@@ -29,30 +29,35 @@ const FONT_CSS_URL =
 // cache: 'no-cache' always checks with the site, but doesn't download a file again if the copy we have is current
 const latest = (address) => fetch(address, { cache: 'no-cache' });
 
-async function tellPages() {
+async function tellPages(message = { contentUpdated: true }) {
   const pages = await self.clients.matchAll({ type: 'window' });
-  pages.forEach((page) => page.postMessage({ contentUpdated: true }));
+  pages.forEach((page) => page.postMessage(message));
 }
 
 /* ---------- first download ---------- */
 
 const downloads = new Map(); // address -> promise, while a file is being saved
 
-// Returns save(address): downloads a file once per version. A patchy signal is fine, it is tried again later.
+// Returns save(address): downloads a file once per version and says if it is saved. A patchy signal is fine, it is
+// tried again later.
 async function saver(cache) {
   const list = await cache.match(SAVED_LIST);
   const done = new Set(list ? await list.json() : []);
   return (address, get = latest) => {
-    if (done.has(address)) return Promise.resolve();
+    if (done.has(address)) return Promise.resolve(true);
     const job = get(address)
       .then(async (response) => {
-        if (!response.ok) return;
+        if (!response.ok) return false;
         await cache.put(address, response);
         done.add(address);
         await cache.put(SAVED_LIST, new Response(JSON.stringify([...done])));
+        return true;
       })
-      .catch(() => {})
-      .then(() => downloads.delete(address));
+      .catch(() => false)
+      .then((ok) => {
+        downloads.delete(address);
+        return ok;
+      });
     downloads.set(address, job);
     return job;
   };
@@ -77,38 +82,69 @@ async function saveFestivals(cache, save) {
 
 // Google Fonts stylesheet and the font files it points at, minus alphabets the app doesn't use.
 // (latin-ext stays: the act Nū needs it.)
-async function saveFonts(cache, save) {
+async function saveFonts(cache, save, onSaved) {
   try {
     const get = (address) => fetch(address, { mode: 'cors' });
     await save(FONT_CSS_URL, get);
     const css = await (await cache.match(FONT_CSS_URL)).text();
     const wanted = css.replace(/\/\* (?!latin)[\w-]+ \*\/[^}]*}/g, '');
     const fonts = new Set(Array.from(wanted.matchAll(/url\((https:[^)]+)\)/g), (m) => m[1]));
-    for (const font of fonts) await save(font, get);
+    for (const font of fonts) if (await save(font, get)) await onSaved(1 / fonts.size);
   } catch (e) {}
 }
 
+// Is everything people need with no signal here? (The app's own files always are, by the time this runs.)
+async function offlineReady(cache) {
+  const list = await cache.match(url('festivals.json'));
+  if (!list || !(await cache.match(MAP))) return false;
+  const { festivals } = await list.json();
+  const files = await Promise.all(festivals.map((festival) => cache.match(url(festival.file))));
+  return files.every(Boolean);
+}
+
+// The page's "Saving for offline" bar shows only if something people need is missing, so not on ordinary updates.
+// Rough share of the download, in percent: set times and small files 4, fonts 57, map 39.
 let saving = null;
+let progress = null; // the last thing the bar was told
 function saveExtras() {
   if (!saving)
     saving = (async () => {
       const cache = await caches.open(CACHE);
+      const showBar = !(await offlineReady(cache));
+      const tell = async (state) => {
+        if (!showBar) return;
+        progress = { offline: state };
+        await tellPages(progress);
+      };
       const save = await saver(cache);
+      let percent = 4;
       await saveFestivals(cache, save);
       for (const address of EXTRAS) await save(address);
-      await saveFonts(cache, save);
-      for (const address of EXTRAS_LAST) await save(address);
+      await tell({ percent });
+      await saveFonts(cache, save, (share) => {
+        percent += 57 * share;
+        return tell({ percent });
+      });
+      await tell({ percent, map: true });
+      await save(MAP);
+      await tell((await offlineReady(cache)) ? { ready: true } : { paused: true, percent });
+      progress = null;
+      for (const address of EXTRAS_LAST) await save(address); // icons: not needed to use the app
     })()
       .catch(() => {})
       .then(() => {
         saving = null;
+        progress = null;
       });
   return saving;
 }
 
 // The page asks for this once it is up and running, and again when signal returns
 self.addEventListener('message', (event) => {
-  if (event.data && event.data.saveExtras) event.waitUntil(saveExtras());
+  if (event.data && event.data.takeOver) return self.skipWaiting();
+  if (!event.data || !event.data.saveExtras) return;
+  if (progress) event.waitUntil(tellPages(progress)); // already under way: catch this page up
+  event.waitUntil(saveExtras());
 });
 
 self.addEventListener('install', (event) => {

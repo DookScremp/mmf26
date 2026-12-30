@@ -74,16 +74,18 @@
       .note{font-size:11.5px;color:#b8cfc6;line-height:1.45}
       #btnCal{display:none!important}
       #elevStatus a{color:inherit;text-decoration:underline;pointer-events:auto}
-      body.preview .top,body.preview #compass,body.preview .rail,body.preview .sheet,body.preview #elevStatus{display:none!important}
+      body.preview .top,body.preview #compass,body.preview #views,body.preview .rail,body.preview .sheet,body.preview #elevStatus{display:none!important}
       body.full .top{right:96px}
       .top>*{min-width:0}.top input{min-width:0;width:100%}.top button{flex-shrink:0}
       #views{position:fixed;z-index:6;right:12px;top:calc(env(safe-area-inset-top) + 72px);display:flex;gap:2px;padding:3px;border-radius:23px;background:var(--mint);box-shadow:0 4px 14px rgba(0,0,0,.4)}
       #views button{border:0;border-radius:20px;background:none;color:var(--ink);font:800 13px/1 inherit;font-family:inherit;min-width:46px;height:38px;padding:0 13px;cursor:pointer}
       #views button.on{background:#009bff;color:#fff}
-      body.preview #views,body.preview
     </style>
   </head>
   <body>
+    <script>
+      /* inside the app: no buttons until it is opened full screen */ if (parent !== window) document.body.classList.add('preview');
+    </script>
     <div id="gl"></div>
     <div id="labels"></div>
     <div class="top">
