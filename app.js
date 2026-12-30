@@ -614,7 +614,10 @@
     if (!frame) return;
     var hint = document.querySelector('#map3dOpen span');
     frame.addEventListener('load', function () {
-      if (frame.getAttribute('src')) hint.textContent = 'Tap to explore';
+      if (frame.getAttribute('src')) {
+        hint.textContent = 'Tap to explore';
+        document.getElementById('map3dBox').classList.remove('loading');
+      }
       sendMapMode();
     });
     function load() {
