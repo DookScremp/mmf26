@@ -1851,7 +1851,11 @@
                   '" target="_blank" rel="noopener noreferrer" aria-label="Listen to ' +
                   escapeHtml(item.name) +
                   '">▶ ' +
-                  (/^https:\/\/([\w-]+\.)?soundcloud\.com\//.test(item.link) ? 'Listen on SoundCloud' : 'Listen') +
+                  (/^https:\/\/([\w-]+\.)?soundcloud\.com\//.test(item.link)
+                    ? 'Listen on SoundCloud'
+                    : /^https:\/\/([\w-]+\.)?(youtube\.com|youtu\.be)\//.test(item.link)
+                      ? 'Listen on YouTube'
+                      : 'Listen') +
                   '</a>'
                 : '') +
               '</div>' +
