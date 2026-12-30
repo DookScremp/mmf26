@@ -11,5 +11,14 @@
       "name": "Golden Plains XIX",
       "file": "gp27.json"
     }
+  ],
+  "links": [
+    {
+      "id": "minimeredith",
+      "name": "Mini Meredith",
+      "open": "minimeredith/",
+      "until": "2027-01-03T00:00:00+11:00",
+      "password": "98a3ca1b3926bd473f6def2d728d913f421b7c2a1eb2c4e04596043edf5402e4"
+    }
   ]
 }

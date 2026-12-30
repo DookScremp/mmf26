@@ -299,6 +299,28 @@ button {
   text-decoration-color: rgba(35, 26, 22, 0.45);
 }
 
+.over-page {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+.over-page h1 {
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+.over-page a {
+  justify-self: center;
+  margin-top: 0.5rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: 999px;
+  background: var(--ink-espresso);
+  color: var(--card-ivory);
+  font-weight: 800;
+}
+
 .set-link {
   display: inline-flex;
   align-items: center;

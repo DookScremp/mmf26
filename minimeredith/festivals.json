@@ -6,5 +6,20 @@
       "name": "Mini Meredith",
       "file": "minimeredith.json"
     }
+  ],
+  "until": "2027-01-03T00:00:00+11:00",
+  "links": [
+    {
+      "id": "mmf26",
+      "name": "Meredith 34",
+      "open": "../",
+      "choose": "mmf26"
+    },
+    {
+      "id": "gp27",
+      "name": "Golden Plains XIX",
+      "open": "../",
+      "choose": "gp27"
+    }
   ]
 }

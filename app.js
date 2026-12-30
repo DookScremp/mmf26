@@ -649,7 +649,7 @@
   }
 
   /* ================= the planner ================= */
-  function startApp(FEST, FESTIVALS) {
+  function startApp(FEST, FESTIVALS, LINKS) {
     try {
       /* ---------- settings for the chosen festival ---------- */
       var STORAGE_KEY = FEST.raw.savedAs || 'dookscremp_' + FEST.raw.id + '_v1';
@@ -2340,6 +2340,15 @@
           openConfirmModal('blank');
         },
         'close-confirm-modal': closeConfirmModal,
+        'lock-festival': function () {
+          try {
+            localStorage.removeItem(UNLOCKED_KEY + FEST.raw.id);
+          } catch (err) {}
+          window.location.href = '../';
+        },
+        'close-password': function () {
+          show('passwordModal', false);
+        },
         'close-save-bar': hideSaveBar,
         'execute-confirmed-action': executeConfirmedAction,
 
@@ -2460,6 +2469,7 @@
 
       document.addEventListener('keydown', function (e) {
         if (e.key !== 'Escape') return;
+        show('passwordModal', false);
         closeConfirmModal();
         ['guideModal', 'installModal', 'shareQrModal'].forEach(function (id) {
           show(id, false);
@@ -2701,10 +2711,49 @@
             escapeHtml(x.name) +
             '</option>'
           );
-        }).join('');
+        })
+          .concat(
+            LINKS.map(function (x, i) {
+              return '<option value="link:' + i + '">' + escapeHtml(x.name) + '</option>';
+            })
+          )
+          .join('');
         sel.addEventListener('change', function () {
-          chooseFestival(sel.value);
+          var link = LINKS[sel.value.replace(/^link:/, '')];
+          if (!link || sel.value.indexOf('link:') !== 0) return chooseFestival(sel.value);
+          sel.value = FEST.raw.id; // so the menu is right if they come back with the back button
+          if (isLocked(link)) return askPassword(link);
+          openLink(link);
         });
+        // the Lock button, on a password festival's own page, once this phone has been let in
+        try {
+          show('lockWrap', !!localStorage.getItem(UNLOCKED_KEY + FEST.raw.id));
+        } catch (err) {}
+        function openLink(link) {
+          if (link.choose) remember(CHOICE_KEY, link.choose);
+          window.location.href = link.open;
+        }
+        function askPassword(link) {
+          el('passwordTitle').textContent = link.name;
+          el('passwordError').textContent = '';
+          el('passwordInput').value = '';
+          show('passwordModal', true);
+          el('passwordInput').focus();
+          el('passwordForm').onsubmit = function (e) {
+            e.preventDefault();
+            sha256(el('passwordInput').value.trim().toLowerCase())
+              .then(function (hash) {
+                if (hash !== link.password) throw new Error('wrong password');
+                remember(UNLOCKED_KEY + link.id, hash);
+                show('passwordModal', false);
+                openLink(link);
+              })
+              .catch(function () {
+                el('passwordError').textContent = 'That password isn\'t right. Try again.';
+                el('passwordInput').select();
+              });
+          };
+        }
         el('festDates').textContent = (ONE_DAY ? FEST.days[0].short : FEST.range) + ' • ' + (FEST.raw.place || "The Sup'");
         // assembled here so the address is not sitting in the page source for spam bots
         el('feedbackLink').href =
@@ -2826,10 +2875,45 @@
     e.preventDefault();
     earlyInstallEvent = e;
   });
-  function chooseFestival(id) {
+  function remember(key, value) {
     try {
-      localStorage.setItem(CHOICE_KEY, id);
+      localStorage.setItem(key, value);
     } catch (err) {}
+  }
+  // Festivals that live in another folder ("links" in festivals.json). "until" is when one disappears.
+  // "password" is the SHA-256 of a password asked for once per phone. It only guards the menu: the page itself is public.
+  var UNLOCKED_KEY = 'dookscremp_unlocked_';
+  function isOver(x) {
+    return !!x.until && Date.now() >= Date.parse(x.until);
+  }
+  function linksToShow(index) {
+    return (index.links || []).filter(function (x) {
+      return !isOver(x);
+    });
+  }
+  function isLocked(link) {
+    try {
+      return !!link.password && localStorage.getItem(UNLOCKED_KEY + link.id) !== link.password;
+    } catch (err) {
+      return true;
+    }
+  }
+  function sha256(text) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (bytes) {
+      return Array.from(new Uint8Array(bytes), function (b) {
+        return b.toString(16).padStart(2, '0');
+      }).join('');
+    });
+  }
+  function showOver(name) {
+    document.documentElement.classList.remove('booting');
+    document.title = name;
+    document.body.innerHTML =
+      '<div class="over-page"><h1></h1><p>This page is no longer available.</p><a href="../">Open Sup\' Planner</a></div>';
+    document.querySelector('.over-page h1').textContent = name + ' has finished';
+  }
+  function chooseFestival(id) {
+    remember(CHOICE_KEY, id);
     window.location.href = window.location.pathname; // drops any ?f= so the new choice applies
   }
   function getJson(file) {
@@ -2866,6 +2950,12 @@
   getJson('festivals.json')
     .then(function (index) {
       LIST = index.festivals;
+      if (isOver(index)) return showOver(LIST[0].name);
+      if (index.until) {
+        setInterval(function () {
+          if (isOver(index)) window.location.reload(); // still open when time runs out
+        }, 60000);
+      }
       var wanted = new URLSearchParams(window.location.search).get('f');
       if (!wanted) {
         try {
@@ -2888,7 +2978,7 @@
         } catch (err) {
           throw new Error(pick.file + ': ' + err.message);
         }
-        startApp(fest, LIST);
+        startApp(fest, LIST, linksToShow(index));
         document.documentElement.classList.remove('booting');
       });
     })
