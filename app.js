@@ -1274,6 +1274,11 @@
           tab.setAttribute('aria-pressed', isSel ? 'true' : 'false');
         });
 
+        // iPhones keep a Home Screen app's saved plan and offline files apart from the browser's
+        var iosSteps = [
+          'Open it from your Home Screen <strong>once while you have signal</strong>, so it saves for offline use.',
+          'Already hearted acts here? The new app starts empty. Here, go to <strong>Tags &amp; Notes</strong> → <strong>Show Share / Import Code</strong> → <strong>Copy Share Code</strong>. In the new app, open the same box, paste over the code there and tap <strong>Load / Import JSON Code</strong>. Do this for each festival.'
+        ];
         var html = '';
         if (selectedEnv === 'inapp') {
           var isAndroid = client.os === 'android';
@@ -1305,14 +1310,14 @@
           html = installCard('iPhone / iPad — Safari:', [
             'Tap the <strong>Share</strong> button (square with an up arrow) in the toolbar.',
             'Scroll down and tap <strong>Add to Home Screen</strong>. (Keep <strong>Open as Web App</strong> switched on.)',
-            'Tap <strong>Add</strong> in the top-right. Open it from your Home Screen.'
-          ]);
+            'Tap <strong>Add</strong> in the top-right.'
+          ].concat(iosSteps));
         } else if (selectedEnv === 'ios-other') {
           html =
             installCard('iPhone / iPad — Chrome, Edge, Firefox:', [
               'iOS 16.4+ : tap <strong>Share</strong> (or the <strong>•••</strong> menu) → <strong>Add to Home Screen</strong> → <strong>Add</strong>.',
               'No <strong>Add to Home Screen</strong> option? Copy the link below and open it in <strong>Safari</strong>, then use Share → Add to Home Screen.'
-            ]) +
+            ].concat(iosSteps)) +
             '<button type="button" id="copyAppUrlBtn" data-action="copy-app-url" class="w-full py-2.5 px-3 rounded-xl bg-[var(--ink-espresso)] hover:bg-[var(--ink-soft)] text-[var(--card-ivory)] text-xs font-black shadow-sm">Copy App Link for Safari</button>';
         } else if (selectedEnv === 'samsung-other') {
           html = installCard('Samsung Internet / Firefox / other Android browsers:', [
@@ -1818,6 +1823,12 @@
           dayShort[d.id] = d.name.slice(0, 3) + ' ' + d.dom;
         });
 
+        // iPhones and iPads have no corner handle to drag
+        var resizeTip =
+          detectClient().os === 'ios'
+            ? ''
+            : '<span class="text-[10px] font-semibold text-[#7A6A5E]">Drag bottom-right corner to resize</span>';
+
         var htmlParts = filtered.map(function (item) {
           var currentTier = state.tiers[item.id] || item.tier;
           var currentNote = Object.prototype.hasOwnProperty.call(state.notes, item.id)
@@ -1870,7 +1881,7 @@
             '<label for="note-area-' +
             item.id +
             '" class="block text-[11px] font-extrabold text-[var(--ink-muted)]">Personal Note:</label>' +
-            '<span class="text-[10px] font-semibold text-[#7A6A5E]">Drag bottom-right corner to resize</span>' +
+            resizeTip +
             '</div>' +
             '<textarea id="note-area-' +
             item.id +

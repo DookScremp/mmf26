@@ -2072,7 +2072,13 @@ function startGPS() {
     },
     (e) => {
       $('gpsStatus').textContent = 'GPS: ' + e.message;
-      banner('GPS: ' + e.message);
+      if (e.code !== e.PERMISSION_DENIED) return banner('GPS: ' + e.message);
+      // refused: stop, so the next tap on the button asks again
+      navigator.geolocation.clearWatch(watch);
+      watch = null;
+      follow = false;
+      $('btnMe').classList.remove('on');
+      banner('Location is off for this app. Allow it in your phone\'s settings, then tap the button again.', 7000);
     },
     { enableHighAccuracy: true, maximumAge: 2000 },
   );
