@@ -225,6 +225,8 @@
       [1, 'rgba(8,2,0,.85)']
     ]);
     g.fillRect(0, 0, 1000, 1900);
+    g.globalCompositeOperation = 'source-over';
+    drawEyes(g, rnd);
     return c;
   }
 
@@ -298,48 +300,7 @@
       g.fill();
       line([s * 34, 76, s * 47, 92, s * 32, 104], 4, 'rgba(50,16,8,.55)');
     });
-    // eyes
     [-1, 1].forEach(function (s) {
-      g.save();
-      g.translate(s * 88, 6);
-      g.scale(s, 1);
-      function lids() {
-        g.beginPath();
-        g.moveTo(-54, 12);
-        g.quadraticCurveTo(-14, -34, 58, -10);
-        g.quadraticCurveTo(14, 32, -54, 12);
-        g.closePath();
-      }
-      lids();
-      g.fillStyle = '#e9d3b4';
-      g.fill();
-      g.save();
-      g.clip();
-      g.fillStyle = stops(g.createRadialGradient(0, -2, 3, 0, -2, 25), [
-        [0, '#ffd257'],
-        [0.55, '#e07a12'],
-        [1, '#4a1503']
-      ]);
-      g.beginPath();
-      g.arc(0, -2, 25, 0, 7);
-      g.fill();
-      g.fillStyle = '#080101';
-      g.beginPath();
-      g.arc(0, -2, 9.5, 0, 7);
-      g.fill();
-      g.fillStyle = '#fff6df';
-      g.beginPath();
-      g.arc(-8 * s, -10, 4.5, 0, 7);
-      g.fill();
-      g.fillStyle = 'rgba(30,6,2,.55)'; // heavy upper lid shadow
-      g.fillRect(-60, -40, 130, 25);
-      g.restore();
-      lids();
-      g.strokeStyle = '#160403';
-      g.lineWidth = 6;
-      g.stroke();
-      line([-54, 12, -14, -36, 66, -14], 11, '#120303');
-      g.restore();
       // brows: hundreds of angry little hairs
       for (var i = 0; i < 95; i++) {
         var p = i / 95,
@@ -349,6 +310,112 @@
       }
     });
     g.restore();
+  }
+
+  // Drawn last, so they burn through the shadow: black eyeballs, slit pupils, bleeding at the corners
+  function drawEyes(g, rnd) {
+    [-1, 1].forEach(function (s) {
+      var i, a;
+      g.save();
+      g.translate(500 + s * 116, 378);
+      g.scale(s * 1.42, 1.42);
+      g.lineCap = 'round';
+      function lids() {
+        g.beginPath();
+        g.moveTo(-52, 20); // inner corner, dragged down into a glare
+        g.bezierCurveTo(-30, -14, 14, -40, 62, -26);
+        g.bezierCurveTo(44, 16, -8, 40, -52, 20);
+        g.closePath();
+      }
+      // black rot around the socket
+      g.save();
+      g.scale(1, 0.72);
+      g.fillStyle = stops(g.createRadialGradient(4, 0, 18, 4, 0, 88), [
+        [0, 'rgba(6,0,0,1)'],
+        [0.6, 'rgba(14,2,1,.85)'],
+        [1, 'rgba(20,4,2,0)']
+      ]);
+      g.beginPath();
+      g.arc(4, 0, 88, 0, 7);
+      g.fill();
+      g.restore();
+      // black tears
+      for (i = 0; i < 7; i++) {
+        var x = -46 + i * 14 + rnd() * 8,
+          y = 22 + rnd() * 6;
+        g.strokeStyle = i % 3 ? 'rgba(10,1,1,.9)' : 'rgba(120,8,4,.9)';
+        g.lineWidth = 2 + rnd() * 3.5;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.quadraticCurveTo(x + rnd() * 10 - 5, y + 20, x + rnd() * 8 - 4, y + 26 + rnd() * 52);
+        g.stroke();
+      }
+      g.save();
+      lids();
+      g.clip();
+      g.fillStyle = '#080001';
+      g.fillRect(-70, -50, 150, 100);
+      // veins
+      for (i = 0; i < 46; i++) {
+        a = rnd() * Math.PI * 2;
+        g.strokeStyle = 'rgba(' + Math.round(150 + rnd() * 90) + ',16,8,.85)';
+        g.lineWidth = 0.6 + rnd() * 1.6;
+        g.beginPath();
+        g.moveTo(Math.cos(a) * 70, Math.sin(a) * 46);
+        g.quadraticCurveTo(Math.cos(a + 0.35) * 46, Math.sin(a + 0.35) * 34, Math.cos(a + 0.1) * 26, Math.sin(a + 0.1) * 26);
+        g.stroke();
+      }
+      // burning iris
+      g.fillStyle = stops(g.createRadialGradient(2, -2, 2, 2, -2, 29), [
+        [0, '#fffbd0'],
+        [0.3, '#ffd21f'],
+        [0.65, '#ff5a00'],
+        [0.9, '#a80800'],
+        [1, '#200000']
+      ]);
+      g.beginPath();
+      g.arc(2, -2, 29, 0, 7);
+      g.fill();
+      for (i = 0; i < 44; i++) {
+        a = (i / 44) * Math.PI * 2;
+        g.strokeStyle = i % 2 ? 'rgba(90,6,0,.6)' : 'rgba(255,240,130,.55)';
+        g.lineWidth = 1.3;
+        g.beginPath();
+        g.moveTo(2 + Math.cos(a) * 9, -2 + Math.sin(a) * 9);
+        g.lineTo(2 + Math.cos(a) * 26, -2 + Math.sin(a) * 26);
+        g.stroke();
+      }
+      // slit pupil
+      g.fillStyle = '#000';
+      g.beginPath();
+      g.moveTo(2, -31);
+      g.quadraticCurveTo(10, -2, 2, 28);
+      g.quadraticCurveTo(-6, -2, 2, -31);
+      g.fill();
+      g.restore();
+      // raw red rim under a heavy black lid
+      lids();
+      g.strokeStyle = '#8f0f06';
+      g.lineWidth = 5;
+      g.stroke();
+      g.strokeStyle = '#050000';
+      g.lineWidth = 9;
+      g.beginPath();
+      g.moveTo(-58, 23);
+      g.bezierCurveTo(-32, -18, 14, -45, 72, -32);
+      g.stroke();
+      // glow
+      g.globalCompositeOperation = 'lighter';
+      g.fillStyle = stops(g.createRadialGradient(2, -2, 0, 2, -2, 78), [
+        [0, 'rgba(255,120,20,.55)'],
+        [0.4, 'rgba(255,50,5,.22)'],
+        [1, 'rgba(255,20,0,0)']
+      ]);
+      g.beginPath();
+      g.arc(2, -2, 78, 0, 7);
+      g.fill();
+      g.restore();
+    });
   }
 
   /* ---------- the red and black rifts ---------- */
@@ -599,7 +666,7 @@
       dust.forEach(function (d) {
         var y = H * (1.05 - ((d[1] + t * 0.5 * d[2]) % 1.1)),
           r = 50 + d[2] * 70;
-        g.globalAlpha = 0.24 * up * Math.pow(1 - lunge, 3);
+        g.globalAlpha = 0.1 * up * Math.pow(1 - lunge, 3);
         g.drawImage(puff, d[0] * W + Math.sin(t * 2 + d[3]) * 30 - r, y - r, r * 2, r * 2);
       });
       g.globalAlpha = 1;
