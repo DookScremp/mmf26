@@ -955,6 +955,119 @@
         document.body.classList.remove('has-save-bar');
       }
 
+      /* ---------- updates: don't interrupt, and come back to the same place ---------- */
+      // Mid-typing, or something is open over the page (a dialog, the big map, an easter egg)
+      function isBusy() {
+        var focused = document.activeElement;
+        return (
+          (!!focused && focused.matches('textarea, input:not([type="range"])')) ||
+          !!document.querySelector(
+            '.modal-backdrop:not(.hidden), #map3dBox.full, #laserCanvas, #longBlink, #wormShow, #smokeShow, #dogPop'
+          )
+        );
+      }
+
+      var PLACE_KEY = 'sup_place_' + FEST.raw.id;
+      // The top card on screen, so the place still matches if a new version changes what's above it
+      function topCard() {
+        var below = byId('appHeader').getBoundingClientRect().bottom;
+        return Array.from(document.querySelectorAll('article[data-item-id], [data-note-id]')).filter(function (el) {
+          var box = el.getBoundingClientRect();
+          return box.height && box.bottom > Math.max(0, below) && box.top < window.innerHeight;
+        })[0];
+      }
+      function cardKey(el) {
+        return el.getAttribute('data-item-id') || 'note:' + el.getAttribute('data-note-id');
+      }
+      function rememberPlace() {
+        var card = topCard();
+        try {
+          sessionStorage.setItem(
+            PLACE_KEY,
+            JSON.stringify({
+              at: Date.now(),
+              view: activeView,
+              day: activeDay,
+              customDay: customDayFilter,
+              filters: Array.from(activeFilters),
+              filtersOpen: !byId('legendFilterGrid').classList.contains('hidden'),
+              search: byId('scheduleSearchInput').value,
+              customSearch: byId('customSearchInput').value,
+              sim: simActive ? [simDay, simMinutes] : null,
+              simOpen: !byId('simDrawer').classList.contains('hidden'),
+              info: Array.from(document.querySelectorAll('details.info-card'), function (d) {
+                return d.open;
+              }),
+              scroll: window.scrollY,
+              card: card ? cardKey(card) : '',
+              cardTop: card ? card.getBoundingClientRect().top : 0
+            })
+          );
+        } catch (err) {}
+      }
+      // Only after a refresh in the last 10 minutes. Opening the app normally still starts at the top.
+      function returnToPlace() {
+        var place = null;
+        try {
+          place = JSON.parse(sessionStorage.getItem(PLACE_KEY));
+          sessionStorage.removeItem(PLACE_KEY);
+        } catch (err) {}
+        var visit = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if (!place || !visit || visit.type !== 'reload' || Date.now() - place.at > 600000) return;
+
+        if (DAY_KEYS.indexOf(place.day) !== -1) activeDay = place.day;
+        if (DAY_KEYS.indexOf(place.customDay) !== -1) customDayFilter = place.customDay;
+        activeFilters = new Set(place.filters);
+        byId('scheduleSearchInput').value = place.search;
+        byId('customSearchInput').value = place.customSearch;
+        show('clearScheduleSearchBtn', !!place.search.trim());
+        show('clearCustomSearchBtn', !!place.customSearch.trim());
+        if (place.filtersOpen === byId('legendFilterGrid').classList.contains('hidden')) toggleFilterPanel();
+        show('simDrawer', place.simOpen);
+        if (place.sim) {
+          simActive = true;
+          simDay = place.sim[0];
+          simMinutes = place.sim[1];
+          syncSimControlsUI();
+        }
+        document.querySelectorAll('details.info-card').forEach(function (d, i) {
+          if (i < place.info.length) d.open = place.info[i];
+        });
+        showView(VIEWS[place.view] ? place.view : 'schedule');
+        updateHeaderHeightVar();
+
+        // Fonts can arrive a moment later and move things, so line it up again unless they've started scrolling
+        var moved = false;
+        ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach(function (type) {
+          window.addEventListener(
+            type,
+            function () {
+              moved = true;
+            },
+            { once: true, passive: true }
+          );
+        });
+        function lineUp() {
+          if (moved) return;
+          var card = Array.from(document.querySelectorAll('article[data-item-id], [data-note-id]')).filter(function (el) {
+            return cardKey(el) === place.card && el.getBoundingClientRect().height;
+          })[0];
+          var root = document.documentElement;
+          root.style.scrollBehavior = 'auto'; // jump there, don't glide
+          window.scrollTo(0, card ? window.scrollY + card.getBoundingClientRect().top - place.cardTop : place.scroll);
+          root.style.scrollBehavior = '';
+        }
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        lineUp();
+        requestAnimationFrame(lineUp);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(lineUp);
+        window.addEventListener('load', function () {
+          lineUp();
+          if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+        });
+      }
+      window.addEventListener('pagehide', rememberPlace);
+
       function registerServiceWorker() {
         if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
         showVersion();
@@ -967,10 +1080,14 @@
             return;
           }
           swReloading = true;
-          showToast('Updated — reloading…');
-          setTimeout(function () {
-            window.location.reload();
-          }, 900);
+          (function whenFree() {
+            if (isBusy()) return setTimeout(whenFree, 1000);
+            showToast('Updated — reloading…');
+            setTimeout(function () {
+              if (isBusy()) whenFree();
+              else window.location.reload();
+            }, 900);
+          })();
         });
         navigator.serviceWorker
           .register('sw.js')
@@ -2853,6 +2970,7 @@
       activeDay = 'all';
       renderAll();
       updateCountdown();
+      returnToPlace();
       updateSimAvailability();
       setInterval(function () {
         updateCountdown();

@@ -52,7 +52,8 @@ The home-screen icon (`icon-*.png`, `apple-touch-icon.png`, `manifest.webmanifes
 
 ## Updates
 The app opens from its saved copy, then checks for newer files. If it finds any, it refreshes itself,
-or shows "Update ready" if you are already using it.
+or shows "Update ready" if you are already using it. After refreshing it goes back to the same screen and place, and it
+waits if you are typing or have something open.
 `index.html`, `styles.css`, `app.js` and `qrcode.js` are swapped together, so upload related changes in one commit.
 Raise the number in the `CACHE` name in `sw.js` with every release. The footer shows it, so you can tell which version a phone has.
 Each phone then checks every file but only downloads the ones that changed.
