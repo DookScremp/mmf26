@@ -10,7 +10,7 @@
 
 // Named after this folder, so two copies on one account never delete each other's offline files.
 const SCOPE = self.registration.scope;
-const CACHE = 'sup-planner-v64:' + SCOPE;
+const CACHE = 'sup-planner-v65:' + SCOPE;
 const NEXT = 'sup-planner-next:' + SCOPE; // a downloaded update, waiting for the next open
 const isMine = (k) =>
   k.endsWith(':' + SCOPE) || (k.startsWith('dookscremp-mmf26-') && SCOPE.endsWith('/mmf26/'));
